@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tombola</title>
+<meta name="claude:search" content="Tombola da giocare in gruppo con i telefoni: un telefono fa da tabellone ed estrae i numeri da 1 a 90, ogni giocatore riceve le sue cartelle sul proprio telefono e segna i numeri. Riconosce ambo, terno, quaterna, cinquina e tombola. Cartelle bianche su fondo rosso, stile gioco di Natale, simile a una bingo app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#c8102e,#3b0910);--bg2:light-dark(#a50d26,#2a060b);
+--card:light-dark(#fffdf8,#1d1a19);--ink:light-dark(#1a1414,#f5eeee);--on:#fff;
+--line:light-dark(#e3d6d6,#3a3232);--gold:#ffc72c;--mute:light-dark(#7a6a6a,#a99a9a);--chip:#c8102e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,9vw,52px)}
+h2{font-size:22px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.stato{font-size:14px;background:var(--bg2);padding:6px 12px;border-radius:99px}
+.stato.ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#5fe08a;margin-right:7px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--card);color:var(--ink)}
+button.pri{background:var(--gold);color:#1a1414}
+button.sec{background:transparent;color:var(--on);border:2px solid rgba(255,255,255,.55)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{min-height:44px;border-radius:12px;border:0;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+label{display:block;font-weight:700;margin:14px 0 6px}
+.scelta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.scelta button{text-align:left;padding:20px;min-height:140px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+.scelta button b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:26px}
+.scelta button span{font-weight:500;color:var(--mute)}
+.pan{background:var(--bg2);border-radius:18px;padding:16px;margin:14px 0}
+.riga{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.riga>*{flex:1 1 auto}
+.nota{font-size:14px;opacity:.85;margin:8px 0 0}
+/* cartelle */
+.cart{background:var(--card);color:var(--ink);border-radius:16px;padding:10px;margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cart h3{margin:2px 4px 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.cart h3 em{font-style:normal;color:var(--chip);font-weight:800}
+.griglia{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.c{aspect-ratio:1/1.15;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,4.6vw,24px);background:light-dark(#f4ecec,#2a2525);border:0;padding:0;min-height:0;color:var(--ink);position:relative}
+.c.v{background:transparent}
+.c.x{background:var(--chip);color:#fff;border-radius:50%;transform:scale(.92)}
+.c.e:not(.x){box-shadow:inset 0 0 0 3px var(--gold)}
+.ultimo{display:flex;align-items:center;gap:14px}
+.palla{width:84px;height:84px;border-radius:50%;background:var(--gold);color:#1a1414;display:grid;place-items:center;font-family:"Alfa Slab One",Georgia,serif;font-size:38px;flex:none;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12)}
+.palla.vuota{background:rgba(255,255,255,.18);color:var(--on)}
+.prec{display:flex;gap:6px;flex-wrap:wrap}
+.prec i{font-style:normal;font-weight:800;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px}
+/* tabellone */
+.tab{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;background:var(--card);padding:8px;border-radius:16px}
+.tab div{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:clamp(12px,3.4vw,18px);color:var(--mute);border-radius:6px}
+.tab div.x{background:var(--chip);color:#fff}
+.tab div.u{background:var(--gold);color:#1a1414}
+.tab div:nth-child(10n+5){margin-right:4px}
+.tab div:nth-child(30n+21),.tab div:nth-child(30n+22),.tab div:nth-child(30n+23),.tab div:nth-child(30n+24),.tab div:nth-child(30n+25),.tab div:nth-child(30n+26),.tab div:nth-child(30n+27),.tab div:nth-child(30n+28),.tab div:nth-child(30n+29),.tab div:nth-child(30n+30){margin-bottom:5px}
+.palla.gr{width:min(46vw,190px);height:min(46vw,190px);font-size:min(22vw,92px)}
+.estr{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.estr button.pri{font-size:22px;padding:16px 34px;min-height:64px}
+/* avvisi */
+#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:var(--gold);color:#1a1414;font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(40px,13vw,72px);padding:18px 34px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:.25s;z-index:9;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast small{display:block;font:800 16px Nunito,sans-serif}
+dialog{border:0;border-radius:18px;padding:20px;max-width:340px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .riga{margin-top:16px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:0}
+.sw input{width:24px;height:24px;min-height:0;accent-color:var(--gold)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Tombola</h1>
+  <span id="stato" class="stato">Mi collego…</span>
+</header>
+
+<section id="vInizio">
+  <p>Un telefono fa da <b>tabellone</b> ed estrae i numeri. Tutti gli altri prendono le <b>cartelle</b> sul proprio telefono.</p>
+  <div class="scelta">
+    <button id="goGioca"><b>Gioco con le cartelle</b><span>Prendo da 1 a 6 cartelle e segno i numeri</span></button>
+    <button id="goTab"><b>Faccio il tabellone</b><span>Estraggo i numeri per tutti (un solo telefono)</span></button>
+  </div>
+</section>
+
+<section id="vNuovo" hidden>
+  <div class="pan">
+    <h2>Le tue cartelle</h2>
+    <label for="nome">Come ti chiami?</label>
+    <input id="nome" maxlength="24" autocomplete="off" placeholder="Il tuo nome">
+    <label for="quante">Quante cartelle vuoi?</label>
+    <select id="quante"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+    <div class="riga" style="margin-top:16px"><button class="sec" id="indietro1">Indietro</button><button class="pri" id="dammi">Dammi le cartelle</button></div>
+  </div>
+</section>
+
+<section id="vGioco" hidden>
+  <div class="pan">
+    <div class="ultimo">
+      <div id="gPalla" class="palla vuota">–</div>
+      <div>
+        <div id="gTitolo"><b>Ultimo numero</b></div>
+        <div id="gPrec" class="prec"></div>
+      </div>
+    </div>
+    <p id="gNota" class="nota"></p>
+    <label class="sw" id="autoBox"><input type="checkbox" id="auto" checked> Segna da solo i numeri estratti</label>
+  </div>
+  <div id="cartelle"></div>
+  <div class="riga"><button class="sec" id="cambia">Cambia cartelle</button><button class="sec" id="pulisci">Togli tutti i segni</button></div>
+</section>
+
+<section id="vTab" hidden>
+  <div class="pan estr">
+    <div id="tPalla" class="palla gr vuota">–</div>
+    <div id="tConta">Nessun numero estratto</div>
+    <button class="pri" id="estrai">Estrai</button>
+    <div class="riga" style="width:100%"><button class="sec" id="annulla">Annulla l'ultimo</button><button class="sec" id="nuova">Nuova partita</button></div>
+    <label class="sw"><input type="checkbox" id="voce" checked> Leggi il numero ad alta voce</label>
+    <p id="tNota" class="nota"></p>
+  </div>
+  <div id="tab" class="tab"></div>
+  <div class="riga" style="margin-top:14px"><button class="sec" id="esciTab">Torna all'inizio</button></div>
+</section>
+</main>
+
+<div id="toast"></div>
+<dialog id="dlg"><p id="dlgTxt"></p><div class="riga"><button id="dlgNo">No</button><button class="pri" id="dlgSi">Sì</button></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='tombola-v1';
+const PREMI=['','','Ambo','Terno','Quaterna','Cinquina'];
+let S={ruolo:'',nome:'',cartelle:[],segni:[],auto:true,voce:true,premio:0,partita:'',estrattiLoc:[],partitaLoc:''};
+let estratti=[],partita='',db=null,collegato=false,scrive=false;
+
+/* ---------- salvataggio locale ---------- */
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function carica(d){
+  let x=d&&d.ruolo!==undefined?d:null;
+  if(!x){try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  if(x)S=Object.assign(S,x);
+}
+
+/* ---------- cartelle ---------- */
+const rnd=n=>Math.floor(Math.random()*n);
+const mescola=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function nuovaCartella(){
+  let righe,conta;
+  do{
+    righe=[0,1,2].map(()=>mescola([0,1,2,3,4,5,6,7,8]).slice(0,5));
+    conta=Array(9).fill(0);righe.forEach(r=>r.forEach(c=>conta[c]++));
+  }while(conta.some(x=>x===0));
+  const g=[0,1,2].map(()=>Array(9).fill(0));
+  for(let c=0;c<9;c++){
+    const lo=c===0?1:c*10,hi=c===8?90:c*10+9;
+    const pool=[];for(let n=lo;n<=hi;n++)pool.push(n);
+    const num=mescola(pool).slice(0,conta[c]).sort((a,b)=>a-b);
+    let k=0;for(let r=0;r<3;r++)if(righe[r].includes(c))g[r][c]=num[k++];
+  }
+  return g;
+}
+
+/* ---------- viste ---------- */
+function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;window.scrollTo(0,0)}
+function vai(){
+  if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
+  else if(S.ruolo==='gioca'&&S.cartelle.length){mostra('vGioco');disegnaGioco()}
+  else if(S.ruolo==='gioca'){mostra('vNuovo');$('nome').value=S.nome||''}
+  else mostra('vInizio');
+}
+function stato(){
+  const s=$('stato');
+  if(collegato){s.textContent='Collegato';s.classList.add('ok')}
+  else{s.textContent='Mi collego…';s.classList.remove('ok')}
+  s.hidden=!collegato&&prova;
+}
+let prova=false;
+
+/* ---------- giocatore ---------- */
+function livello(g,segni){
+  let best=0,tot=0;
+  g.forEach(r=>{const k=r.filter(n=>n&&segni.includes(n)).length;tot+=k;if(k>best)best=k});
+  return tot===15?6:best;
+}
+function nomePremio(l){return l===6?'Tombola!':l>=2?PREMI[l]+'!':''}
+function disegnaGioco(){
+  const segni=S.segni,set=new Set(estratti);
+  $('cartelle').innerHTML=S.cartelle.map((g,i)=>{
+    const l=livello(g,segni);
+    return `<div class="cart"><h3><span>${i===0&&S.nome?esc(S.nome)+' · ':''}Cartella ${i+1}</span><em>${nomePremio(l)}</em></h3><div class="griglia">${
+      g.flat().map(n=>n?`<button class="c${segni.includes(n)?' x':''}${set.has(n)?' e':''}" data-n="${n}" aria-pressed="${segni.includes(n)}">${n}</button>`:'<div class="c v"></div>').join('')
+    }</div></div>`}).join('');
+  ultimo('g');
+  $('auto').checked=S.auto;
+  $('autoBox').hidden=!collegato;
+  $('gNota').textContent=collegato
+    ?(estratti.length?'I numeri arrivano dal tabellone. Tocca un numero per segnarlo o togliere il segno.':'Aspettiamo il primo numero dal tabellone.')
+    :'Ascolta i numeri chiamati dal tabellone e tocca quelli che hai per segnarli. Toccali di nuovo per togliere il segno.';
+}
+function ultimo(p){
+  const u=estratti[estratti.length-1];
+  const b=$(p+'Palla');b.textContent=u||'–';b.classList.toggle('vuota',!u);
+  if(p==='g'){
+    document.querySelector('#vGioco .ultimo').hidden=!collegato;
+    $('gPrec').innerHTML=estratti.slice(-6,-1).reverse().map(n=>`<i>${n}</i>`).join('');
+    $('gTitolo').innerHTML=collegato?`<b>Ultimo numero</b> · ${estratti.length} su 90`:'<b>Senza tabellone collegato</b>';
+  }
+}
+function controllaPremio(){
+  const l=Math.max(0,...S.cartelle.map(g=>livello(g,S.segni)));
+  if(l>S.premio){S.premio=l;avviso(nomePremio(l),S.nome?S.nome:'')}
+  else if(l<S.premio)S.premio=l;
+}
+function segnaEstratti(){
+  if(!S.auto)return;
+  const tutti=new Set(S.cartelle.flat(2));
+  estratti.forEach(n=>{if(tutti.has(n)&&!S.segni.includes(n))S.segni.push(n)});
+}
+let tt;
+function avviso(t,s){const e=$('toast');e.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- tabellone ---------- */
+function disegnaTab(){
+  const set=new Set(estratti),u=estratti[estratti.length-1];
+  let h='';for(let n=1;n<=90;n++)h+=`<div class="${n===u?'u':set.has(n)?'x':''}">${n}</div>`;
+  $('tab').innerHTML=h;
+  ultimo('t');
+  $('tConta').textContent=estratti.length?`${estratti.length} numeri estratti, ne restano ${90-estratti.length}`:'Nessun numero estratto';
+  $('estrai').disabled=estratti.length>=90;
+  $('voce').checked=S.voce;
+  $('tNota').textContent=scrive?'Collegato: i giocatori vedono ogni numero sul loro telefono.'
+    :'Leggi ogni numero ad alta voce: i giocatori lo segnano sul loro telefono.';
+}
+function parla(n){
+  if(!S.voce)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(n));u.lang='it-IT';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
+}
+async function pubblica(){
+  S.estrattiLoc=estratti.slice();S.partitaLoc=partita;salva();
+  if(!db||!scrive)return;
+  try{await db.doc('partita/corrente').set({estratti,partita,t:Date.now()})}
+  catch(e){scrive=false;disegnaTab()}
+}
+function estrai(){
+  const resto=[];for(let n=1;n<=90;n++)if(!estratti.includes(n))resto.push(n);
+  if(!resto.length)return;
+  const n=resto[rnd(resto.length)];
+  estratti=[...estratti,n];disegnaTab();parla(n);pubblica();
+}
+
+/* ---------- conferma ---------- */
+function chiedi(t,ok){
+  const d=$('dlg');$('dlgTxt').textContent=t;
+  $('dlgSi').onclick=()=>{d.close();ok()};$('dlgNo').onclick=()=>d.close();
+  if(d.showModal)d.showModal();else ok();
+}
+
+/* ---------- collegamento ---------- */
+function applica(dati){
+  const nuovaP=dati.partita||'';
+  const prima=estratti.length;
+  estratti=Array.isArray(dati.estratti)?dati.estratti.filter(n=>Number.isInteger(n)&&n>=1&&n<=90):[];
+  if(S.ruolo==='gioca'){
+    if(nuovaP!==S.partita){S.partita=nuovaP;S.segni=[];S.premio=0}
+    segnaEstratti();controllaPremio();salva();
+    if(!$('vGioco').hidden)disegnaGioco();
+    if(estratti.length>prima&&!$('vGioco').hidden&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+  }
+}
+async function collega(){
+  try{db=(await window.claude?.use?.('db'))||null}catch(e){db=null}
+  prova=true;
+  if(!db){stato();if(S.ruolo==='tab')disegnaTab();if(S.ruolo==='gioca'&&!$('vGioco').hidden)disegnaGioco();return}
+  const timer=setTimeout(()=>{if(!collegato){stato()}},10000);
+  db.doc('partita/corrente').onSnapshot(snap=>{
+    clearTimeout(timer);
+    collegato=true;stato();
+    if(S.ruolo==='tab'){
+      if(snap.metadata&&snap.metadata.fromCache)return;
+      if(!primaLettura){primaLettura=true;
+        if(snap.exists){const d=snap.data();estratti=(d.estratti||[]).slice();partita=d.partita||''}
+        provaScrittura();
+      }
+      disegnaTab();return;
+    }
+    if(snap.exists)applica(snap.data());else applica({estratti:[],partita:''});
+  },err=>{clearTimeout(timer);collegato=false;stato()});
+}
+let primaLettura=false;
+async function provaScrittura(){
+  if(!partita)partita=String(Date.now());
+  try{await db.doc('partita/corrente').set({estratti,partita,t:Date.now()});scrive=true}
+  catch(e){scrive=false}
+  disegnaTab();
+}
+async function diventaTab(){
+  S.ruolo='tab';salva();
+  estratti=S.estrattiLoc||[];partita=S.partitaLoc||'';
+  mostra('vTab');disegnaTab();
+  if(db&&collegato&&!primaLettura){
+    try{const snap=await db.doc('partita/corrente').get();
+      if(snap.exists){const d=snap.data();estratti=(d.estratti||[]).slice();partita=d.partita||''}
+      primaLettura=true;provaScrittura();
+    }catch(e){}
+  }else if(db&&primaLettura)provaScrittura();
+}
+
+/* ---------- eventi ---------- */
+$('goGioca').onclick=()=>{S.ruolo='gioca';salva();vai()};
+$('goTab').onclick=diventaTab;
+$('indietro1').onclick=()=>{S.ruolo='';salva();vai()};
+$('dammi').onclick=()=>{
+  S.nome=$('nome').value.trim();
+  const q=+$('quante').value||1;
+  S.cartelle=Array.from({length:q},nuovaCartella);S.segni=[];S.premio=0;
+  segnaEstratti();controllaPremio();salva();mostra('vGioco');disegnaGioco();
+};
+$('cartelle').onclick=e=>{
+  const b=e.target.closest('button.c');if(!b)return;
+  const n=+b.dataset.n,i=S.segni.indexOf(n);
+  if(i>=0)S.segni.splice(i,1);else S.segni.push(n);
+  controllaPremio();salva();disegnaGioco();
+};
+$('auto').onchange=e=>{S.auto=e.target.checked;segnaEstratti();controllaPremio();salva();disegnaGioco()};
+$('cambia').onclick=()=>chiedi('Vuoi buttare queste cartelle e prenderne di nuove?',()=>{S.cartelle=[];S.segni=[];S.premio=0;salva();vai()});
+$('pulisci').onclick=()=>chiedi('Tolgo tutti i segni dalle tue cartelle?',()=>{S.segni=[];S.premio=0;salva();disegnaGioco()});
+$('estrai').onclick=estrai;
+$('annulla').onclick=()=>{if(!estratti.length)return;chiedi(`Annullo l'ultimo numero estratto (${estratti[estratti.length-1]})?`,()=>{estratti=estratti.slice(0,-1);disegnaTab();pubblica()})};
+$('nuova').onclick=()=>chiedi('Inizio una nuova partita? Il tabellone si svuota e i segni dei giocatori si azzerano.',()=>{estratti=[];partita=String(Date.now());disegnaTab();pubblica()});
+$('voce').onchange=e=>{S.voce=e.target.checked;salva()};
+$('esciTab').onclick=()=>{S.ruolo='';salva();vai()};
+
+/* ---------- avvio ---------- */
+function avvia(d){carica(d);estratti=S.ruolo==='tab'?(S.estrattiLoc||[]):[];partita=S.partitaLoc||'';vai();stato();collega()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(avvia):avvia(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
