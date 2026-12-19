@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tombola</title>
-<meta name="claude:search" content="Tombola da giocare in gruppo con i telefoni: un telefono fa da tabellone ed estrae i numeri da 1 a 90, ogni giocatore riceve le sue cartelle sul proprio telefono e segna i numeri. Riconosce ambo, terno, quaterna, cinquina e tombola. Cartelle bianche su fondo rosso, stile gioco di Natale, simile a una bingo app.">
+<meta name="description" content="Tombola da giocare in gruppo con i telefoni: un telefono fa da tabellone, ognuno segna i numeri sulle sue cartelle e il tabellone vede i premi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,6 @@
 --bg:light-dark(#c8102e,#3b0910);--bg2:light-dark(#a50d26,#2a060b);
 --card:light-dark(#fffdf8,#1d1a19);--ink:light-dark(#1a1414,#f5eeee);--on:#fff;
 --line:light-dark(#e3d6d6,#3a3232);--gold:#ffc72c;--mute:light-dark(#7a6a6a,#a99a9a);--chip:#c8102e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,.big{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
@@ -21,13 +20,16 @@ h2{font-size:22px}
 main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .stato{font-size:14px;background:var(--bg2);padding:6px 12px;border-radius:99px}
-.stato.ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#5fe08a;margin-right:7px}
+.stato::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbb;margin-right:7px}
+.stato.ok::before{background:#5fe08a}
+.stato.ko::before{background:var(--gold)}
 button,input,select{font:inherit;font-size:16px}
 button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--card);color:var(--ink)}
 button.pri{background:var(--gold);color:#1a1414}
 button.sec{background:transparent;color:var(--on);border:2px solid rgba(255,255,255,.55)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select{min-height:44px;border-radius:12px;border:0;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+#codice{text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px}
 label{display:block;font-weight:700;margin:14px 0 6px}
 .scelta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
 .scelta button{text-align:left;padding:20px;min-height:140px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
@@ -37,39 +39,52 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .riga{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .riga>*{flex:1 1 auto}
 .nota{font-size:14px;opacity:.85;margin:8px 0 0}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:10px 0 0}
+.sw input{width:24px;height:24px;min-height:0;accent-color:var(--gold);flex:none}
 /* cartelle */
 .cart{background:var(--card);color:var(--ink);border-radius:16px;padding:10px;margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .cart h3{margin:2px 4px 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
 .cart h3 em{font-style:normal;color:var(--chip);font-weight:800}
 .griglia{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-.c{aspect-ratio:1/1.15;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,4.6vw,24px);background:light-dark(#f4ecec,#2a2525);border:0;padding:0;min-height:0;color:var(--ink);position:relative}
+.c{aspect-ratio:1/1.15;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,4.6vw,24px);background:light-dark(#f4ecec,#2a2525);border:0;padding:0;min-height:0;color:var(--ink)}
 .c.v{background:transparent}
 .c.x{background:var(--chip);color:#fff;border-radius:50%;transform:scale(.92)}
-.c.e:not(.x){box-shadow:inset 0 0 0 3px var(--gold)}
-.ultimo{display:flex;align-items:center;gap:14px}
-.palla{width:84px;height:84px;border-radius:50%;background:var(--gold);color:#1a1414;display:grid;place-items:center;font-family:"Alfa Slab One",Georgia,serif;font-size:38px;flex:none;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12)}
-.palla.vuota{background:rgba(255,255,255,.18);color:var(--on)}
-.prec{display:flex;gap:6px;flex-wrap:wrap}
-.prec i{font-style:normal;font-weight:800;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px}
+.vinti{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.vinti i{font-style:normal;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px}
 /* tabellone */
+.cod{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cod .big{font-size:40px;letter-spacing:.12em;color:var(--gold)}
+.palla{border-radius:50%;background:var(--gold);color:#1a1414;display:grid;place-items:center;font-family:"Alfa Slab One",Georgia,serif;flex:none;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12);width:min(46vw,190px);height:min(46vw,190px);font-size:min(22vw,92px)}
+.palla.vuota{background:rgba(255,255,255,.18);color:var(--on)}
+.estr{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.estr button.pri{font-size:22px;padding:16px 34px;min-height:64px}
 .tab{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;background:var(--card);padding:8px;border-radius:16px}
 .tab div{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:clamp(12px,3.4vw,18px);color:var(--mute);border-radius:6px}
 .tab div.x{background:var(--chip);color:#fff}
 .tab div.u{background:var(--gold);color:#1a1414}
 .tab div:nth-child(10n+5){margin-right:4px}
 .tab div:nth-child(30n+21),.tab div:nth-child(30n+22),.tab div:nth-child(30n+23),.tab div:nth-child(30n+24),.tab div:nth-child(30n+25),.tab div:nth-child(30n+26),.tab div:nth-child(30n+27),.tab div:nth-child(30n+28),.tab div:nth-child(30n+29),.tab div:nth-child(30n+30){margin-bottom:5px}
-.palla.gr{width:min(46vw,190px);height:min(46vw,190px);font-size:min(22vw,92px)}
-.estr{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.estr button.pri{font-size:22px;padding:16px 34px;min-height:64px}
+.premi{display:grid;gap:6px;margin-top:10px}
+.premi button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:rgba(255,255,255,.1);color:var(--on);font-weight:700}
+.premi button b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
+.premi button.si{background:var(--gold);color:#1a1414}
+.gioc{display:grid;gap:8px;margin-top:10px}
+.g{background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px}
+.g .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.g .t b{font-size:18px;overflow-wrap:anywhere}
+.g .t em{font-style:normal;font-weight:800;color:var(--chip);white-space:nowrap}
+.g .s{font-size:14px;color:var(--mute)}
+.g .w{font-size:14px;font-weight:800;color:#b25b00;margin-top:2px}
+.barra{height:8px;border-radius:99px;background:light-dark(#f0e4e4,#2a2525);margin-top:6px;overflow:hidden}
+.barra span{display:block;height:100%;background:var(--chip);border-radius:99px}
+.vuoto{opacity:.8;font-size:15px;margin:8px 0 0}
 /* avvisi */
-#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:var(--gold);color:#1a1414;font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(40px,13vw,72px);padding:18px 34px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:.25s;z-index:9;text-align:center}
+#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:var(--gold);color:#1a1414;font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(40px,13vw,72px);padding:18px 34px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:.25s;z-index:9;text-align:center;max-width:92vw}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#toast small{display:block;font:800 16px Nunito,sans-serif}
+#toast small{display:block;font:800 17px Nunito,sans-serif}
 dialog{border:0;border-radius:18px;padding:20px;max-width:340px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog .riga{margin-top:16px}
-.sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:0}
-.sw input{width:24px;height:24px;min-height:0;accent-color:var(--gold)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
@@ -78,14 +93,14 @@ dialog .riga{margin-top:16px}
 <main>
 <header>
   <h1>Tombola</h1>
-  <span id="stato" class="stato">Mi collego…</span>
+  <span id="stato" class="stato" hidden></span>
 </header>
 
 <section id="vInizio">
-  <p>Un telefono fa da <b>tabellone</b> ed estrae i numeri. Tutti gli altri prendono le <b>cartelle</b> sul proprio telefono.</p>
+  <p>Un telefono fa da <b>tabellone</b> ed estrae i numeri. Tutti gli altri prendono le <b>cartelle</b> sul proprio telefono e segnano i numeri che sentono.</p>
   <div class="scelta">
     <button id="goGioca"><b>Gioco con le cartelle</b><span>Prendo da 1 a 6 cartelle e segno i numeri</span></button>
-    <button id="goTab"><b>Faccio il tabellone</b><span>Estraggo i numeri per tutti (un solo telefono)</span></button>
+    <button id="goTab"><b>Faccio il tabellone</b><span>Estraggo i numeri e vedo i premi di tutti (un solo telefono)</span></button>
   </div>
 </section>
 
@@ -94,6 +109,9 @@ dialog .riga{margin-top:16px}
     <h2>Le tue cartelle</h2>
     <label for="nome">Come ti chiami?</label>
     <input id="nome" maxlength="24" autocomplete="off" placeholder="Il tuo nome">
+    <label for="codice">Codice del tabellone</label>
+    <input id="codice" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
+    <p class="nota">Lo trovi sul telefono di chi fa il tabellone. Se hai aperto il link che ti hanno mandato, è già scritto.</p>
     <label for="quante">Quante cartelle vuoi?</label>
     <select id="quante"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
     <div class="riga" style="margin-top:16px"><button class="sec" id="indietro1">Indietro</button><button class="pri" id="dammi">Dammi le cartelle</button></div>
@@ -102,28 +120,35 @@ dialog .riga{margin-top:16px}
 
 <section id="vGioco" hidden>
   <div class="pan">
-    <div class="ultimo">
-      <div id="gPalla" class="palla vuota">–</div>
-      <div>
-        <div id="gTitolo"><b>Ultimo numero</b></div>
-        <div id="gPrec" class="prec"></div>
-      </div>
-    </div>
-    <p id="gNota" class="nota"></p>
-    <label class="sw" id="autoBox"><input type="checkbox" id="auto" checked> Segna da solo i numeri estratti</label>
+    <p style="margin:0"><b>Ascolta i numeri chiamati dal tabellone e tocca quelli che hai.</b> Toccali di nuovo per togliere il segno.</p>
+    <div id="gVinti" class="vinti"></div>
+    <label class="sw"><input type="checkbox" id="gSuono" checked> Suono e voce quando fai un premio</label>
   </div>
   <div id="cartelle"></div>
   <div class="riga"><button class="sec" id="cambia">Cambia cartelle</button><button class="sec" id="pulisci">Togli tutti i segni</button></div>
 </section>
 
 <section id="vTab" hidden>
+  <div class="pan cod">
+    <div><div class="nota" style="margin:0">Codice partita</div><div id="tCodice" class="big">----</div></div>
+    <button class="pri" id="condividi">Manda il link ai giocatori</button>
+  </div>
   <div class="pan estr">
-    <div id="tPalla" class="palla gr vuota">–</div>
+    <div id="tPalla" class="palla vuota">–</div>
     <div id="tConta">Nessun numero estratto</div>
     <button class="pri" id="estrai">Estrai</button>
     <div class="riga" style="width:100%"><button class="sec" id="annulla">Annulla l'ultimo</button><button class="sec" id="nuova">Nuova partita</button></div>
     <label class="sw"><input type="checkbox" id="voce" checked> Leggi il numero ad alta voce</label>
-    <p id="tNota" class="nota"></p>
+    <label class="sw" style="margin-top:0"><input type="checkbox" id="tSuono" checked> Suono e voce quando qualcuno fa un premio</label>
+  </div>
+  <div class="pan">
+    <h2>Premi</h2>
+    <div id="premi" class="premi"></div>
+    <p class="nota">Tocca un premio vinto se lo vuoi togliere (per esempio dopo un controllo).</p>
+  </div>
+  <div class="pan">
+    <h2 id="gTitolo">Giocatori</h2>
+    <div id="gioc" class="gioc"></div>
   </div>
   <div id="tab" class="tab"></div>
   <div class="riga" style="margin-top:14px"><button class="sec" id="esciTab">Torna all'inizio</button></div>
@@ -133,24 +158,27 @@ dialog .riga{margin-top:16px}
 <div id="toast"></div>
 <dialog id="dlg"><p id="dlgTxt"></p><div class="riga"><button id="dlgNo">No</button><button class="pri" id="dlgSi">Sì</button></div></dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='tombola-v1';
-const PREMI=['','','Ambo','Terno','Quaterna','Cinquina'];
-let S={ruolo:'',nome:'',cartelle:[],segni:[],auto:true,voce:true,premio:0,partita:'',estrattiLoc:[],partitaLoc:''};
-let estratti=[],partita='',db=null,collegato=false,scrive=false;
+const KEY='tombola-v2';
+const BROKER='wss://broker.hivemq.com:8884/mqtt';
+const RADICE='tombola-mb89/v1/';
+const NOMI=['','','Ambo','Terno','Quaterna','Cinquina','Tombola'];
+let S={ruolo:'',nome:'',pid:'',codice:'',cartelle:[],segni:[],premio:0,partita:'',gSuono:true,
+       tCodice:'',estratti:[],tPartita:'',premi:{},visti:{},voce:true,tSuono:true,vinti:{}};
+let cli=null,collegato=false,G={};
 
 /* ---------- salvataggio locale ---------- */
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-function carica(d){
-  let x=d&&d.ruolo!==undefined?d:null;
-  if(!x){try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
-  if(x)S=Object.assign(S,x);
-}
+function carica(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}}
+const rnd=n=>Math.floor(Math.random()*n);
+const id8=()=>Math.random().toString(36).slice(2,10);
+function nuovoCodice(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[rnd(L.length)];return c}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- cartelle ---------- */
-const rnd=n=>Math.floor(Math.random()*n);
 const mescola=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function nuovaCartella(){
   let righe,conta;
@@ -167,182 +195,278 @@ function nuovaCartella(){
   }
   return g;
 }
+function livello(g,segni){
+  let best=0,tot=0;
+  g.forEach(r=>{const k=r.filter(n=>n&&segni.includes(n)).length;tot+=k;if(k>best)best=k});
+  return tot===15?6:best;
+}
+const livMax=(cartelle,segni)=>Math.max(0,...cartelle.map(g=>livello(g,segni)));
+const nomePremio=l=>l>=2?NOMI[l]+'!':'';
+
+/* ---------- suono e voce ---------- */
+let actx=null;
+function audio(){
+  if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)try{actx=new A()}catch(e){}}
+  if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
+  return actx;
+}
+document.addEventListener('pointerdown',audio,true);
+function suona(l){
+  const a=audio();if(!a)return;
+  const note=l>=6?[523,659,784,1047,784,1047,1319]:[523,659,784,1047,1319].slice(0,Math.max(2,l));
+  let t=a.currentTime+.03;
+  note.forEach((f,i)=>{
+    const o=a.createOscillator(),g=a.createGain(),d=i===note.length-1?.5:.22;
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);t+=.15;
+  });
+}
+function dici(testo,taglia){
+  if(!('speechSynthesis' in window))return;
+  try{if(taglia)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(testo);u.lang='it-IT';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+let tt;
+function avviso(t,s){const e=$('toast');e.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
+function vibra(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 
 /* ---------- viste ---------- */
 function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;window.scrollTo(0,0)}
 function vai(){
   if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
   else if(S.ruolo==='gioca'&&S.cartelle.length){mostra('vGioco');disegnaGioco()}
-  else if(S.ruolo==='gioca'){mostra('vNuovo');$('nome').value=S.nome||''}
+  else if(S.ruolo==='gioca'){mostra('vNuovo');$('nome').value=S.nome||'';$('codice').value=S.codice||''}
   else mostra('vInizio');
+  stato();
 }
 function stato(){
-  const s=$('stato');
-  if(collegato){s.textContent='Collegato';s.classList.add('ok')}
-  else{s.textContent='Mi collego…';s.classList.remove('ok')}
-  s.hidden=!collegato&&prova;
+  const s=$('stato'),cod=S.ruolo==='tab'?S.tCodice:S.ruolo==='gioca'&&S.cartelle.length?S.codice:'';
+  s.hidden=!cod;
+  s.classList.toggle('ok',collegato);s.classList.toggle('ko',!collegato&&!!cli);
+  s.textContent=!cod?'':collegato?`Collegato · ${cod}`:`Mi collego · ${cod}`;
 }
-let prova=false;
+
+/* ---------- collegamento (senza account) ---------- */
+function collega(){
+  if(cli){try{cli.end(true)}catch(e){}cli=null}
+  collegato=false;G={};
+  const cod=S.ruolo==='tab'?S.tCodice:S.ruolo==='gioca'&&S.cartelle.length?S.codice:'';
+  if(!cod||!window.mqtt){stato();return}
+  const base=RADICE+cod+'/';
+  try{cli=mqtt.connect(BROKER,{clientId:'tb'+id8(),keepalive:30,reconnectPeriod:2500,connectTimeout:10000,clean:true})}catch(e){cli=null;stato();return}
+  const mio=cli;
+  mio.on('connect',()=>{
+    if(mio!==cli)return;
+    collegato=true;stato();
+    if(S.ruolo==='tab'){mio.subscribe(base+'g/+',{qos:0});pubblicaStato();ridisegna()}
+    else{mio.subscribe(base+'stato',{qos:0});pubblicaGioc()}
+  });
+  mio.on('close',()=>{if(mio!==cli)return;collegato=false;stato()});
+  mio.on('offline',()=>{if(mio!==cli)return;collegato=false;stato()});
+  mio.on('message',(top,msg)=>{
+    if(mio!==cli)return;
+    let d;try{d=JSON.parse(msg.toString())}catch(e){return}
+    if(!d||typeof d!=='object')return;
+    if(S.ruolo==='tab'&&top.startsWith(base+'g/'))riceviGioc(top.slice((base+'g/').length),d);
+    else if(S.ruolo==='gioca'&&top===base+'stato')riceviStato(d);
+  });
+}
+function pubblica(sotto,d){
+  if(!cli)return;
+  const cod=S.ruolo==='tab'?S.tCodice:S.codice;
+  try{cli.publish(RADICE+cod+'/'+sotto,JSON.stringify(d),{qos:0,retain:true})}catch(e){}
+}
 
 /* ---------- giocatore ---------- */
-function livello(g,segni){
-  let best=0,tot=0;
-  g.forEach(r=>{const k=r.filter(n=>n&&segni.includes(n)).length;tot+=k;if(k>best)best=k});
-  return tot===15?6:best;
+let tPub;
+function pubblicaGioc(){
+  clearTimeout(tPub);
+  tPub=setTimeout(()=>pubblica('g/'+S.pid,{nome:S.nome,partita:S.partita,cartelle:S.cartelle,segni:S.segni,t:Date.now()}),150);
 }
-function nomePremio(l){return l===6?'Tombola!':l>=2?PREMI[l]+'!':''}
+function riceviStato(d){
+  const p=typeof d.partita==='string'?d.partita:'';
+  if(p&&p!==S.partita){
+    const cera=S.partita&&S.segni.length;
+    S.partita=p;
+    if(cera){S.segni=[];S.premio=0;avviso('Nuova partita','I segni sono stati tolti')}
+    salva();pubblicaGioc();
+  }
+  S.vinti=d.premi&&typeof d.premi==='object'?d.premi:{};
+  salva();
+  if(!$('vGioco').hidden)disegnaGioco();
+}
 function disegnaGioco(){
-  const segni=S.segni,set=new Set(estratti);
+  const segni=S.segni;
   $('cartelle').innerHTML=S.cartelle.map((g,i)=>{
     const l=livello(g,segni);
     return `<div class="cart"><h3><span>${i===0&&S.nome?esc(S.nome)+' · ':''}Cartella ${i+1}</span><em>${nomePremio(l)}</em></h3><div class="griglia">${
-      g.flat().map(n=>n?`<button class="c${segni.includes(n)?' x':''}${set.has(n)?' e':''}" data-n="${n}" aria-pressed="${segni.includes(n)}">${n}</button>`:'<div class="c v"></div>').join('')
+      g.flat().map(n=>n?`<button class="c${segni.includes(n)?' x':''}" data-n="${n}" aria-pressed="${segni.includes(n)}">${n}</button>`:'<div class="c v"></div>').join('')
     }</div></div>`}).join('');
-  ultimo('g');
-  $('auto').checked=S.auto;
-  $('autoBox').hidden=!collegato;
-  $('gNota').textContent=collegato
-    ?(estratti.length?'I numeri arrivano dal tabellone. Tocca un numero per segnarlo o togliere il segno.':'Aspettiamo il primo numero dal tabellone.')
-    :'Ascolta i numeri chiamati dal tabellone e tocca quelli che hai per segnarli. Toccali di nuovo per togliere il segno.';
+  $('gSuono').checked=S.gSuono;
+  const v=[2,3,4,5,6].filter(l=>S.vinti[l]&&S.vinti[l].nome!==undefined);
+  $('gVinti').innerHTML=v.map(l=>`<i>${NOMI[l]}: ${esc(S.vinti[l].nome||'senza nome')}</i>`).join('');
 }
-function ultimo(p){
-  const u=estratti[estratti.length-1];
-  const b=$(p+'Palla');b.textContent=u||'–';b.classList.toggle('vuota',!u);
-  if(p==='g'){
-    document.querySelector('#vGioco .ultimo').hidden=!collegato;
-    $('gPrec').innerHTML=estratti.slice(-6,-1).reverse().map(n=>`<i>${n}</i>`).join('');
-    $('gTitolo').innerHTML=collegato?`<b>Ultimo numero</b> · ${estratti.length} su 90`:'<b>Senza tabellone collegato</b>';
-  }
+function controllaPremio(daTocco){
+  const l=livMax(S.cartelle,S.segni);
+  if(l>S.premio){
+    S.premio=l;
+    if(l>=2){
+      const gia=S.vinti[l]&&S.vinti[l].pid!==S.pid?'Già fatto da '+(S.vinti[l].nome||'un altro'):S.nome;
+      avviso(nomePremio(l),gia);vibra([80,60,80]);
+      if(daTocco&&S.gSuono){suona(l);dici(NOMI[l]+'!',true)}
+    }
+  }else if(l<S.premio)S.premio=l;
 }
-function controllaPremio(){
-  const l=Math.max(0,...S.cartelle.map(g=>livello(g,S.segni)));
-  if(l>S.premio){S.premio=l;if(l>=2)avviso(nomePremio(l),S.nome?S.nome:'')}
-  else if(l<S.premio)S.premio=l;
-}
-function segnaEstratti(){
-  if(!S.auto)return;
-  const tutti=new Set(S.cartelle.flat(2));
-  estratti.forEach(n=>{if(tutti.has(n)&&!S.segni.includes(n))S.segni.push(n)});
-}
-let tt;
-function avviso(t,s){const e=$('toast');e.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- tabellone ---------- */
+function partitaNuova(){S.tPartita=id8();S.estratti=[];S.premi={};S.visti={}}
+function pubblicaStato(){
+  salva();
+  pubblica('stato',{partita:S.tPartita,n:S.estratti.length,premi:S.premi,t:Date.now()});
+}
+const numeri=a=>Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=1&&n<=90):[];
+function riceviGioc(pid,d){
+  if(!/^[a-z0-9]{1,12}$/.test(pid))return;
+  const cartelle=Array.isArray(d.cartelle)?d.cartelle.slice(0,6).filter(g=>Array.isArray(g)&&g.length===3&&g.every(r=>Array.isArray(r)&&r.length===9)).map(g=>g.map(r=>r.map(n=>Number.isInteger(n)&&n>=1&&n<=90?n:0))):[];
+  G[pid]={nome:String(d.nome||'').slice(0,24),partita:typeof d.partita==='string'?d.partita:'',cartelle,segni:numeri(d.segni).slice(0,90),t:+d.t||0};
+  premiDi(pid);
+  ridisegna();
+}
+function valido(p){
+  if(p.partita&&p.partita!==S.tPartita)return null;
+  const set=new Set(S.estratti);
+  const buoni=p.segni.filter(n=>set.has(n)),fuori=p.segni.filter(n=>!set.has(n));
+  return{buoni,fuori,l:livMax(p.cartelle,buoni),lTutti:livMax(p.cartelle,p.segni)};
+}
+function premiDi(pid){
+  const p=G[pid];if(!p)return;
+  const v=valido(p);if(!v)return;
+  const prima=S.visti[pid]||0;
+  if(v.l<=prima)return;
+  S.visti[pid]=v.l;
+  const nuovi=[];
+  for(let l=Math.max(2,prima+1);l<=v.l;l++)if(!S.premi[l]){S.premi[l]={pid,nome:p.nome||'Senza nome',t:Date.now()};nuovi.push(l)}
+  pubblicaStato();
+  if(nuovi.length){
+    const l=nuovi[nuovi.length-1],chi=p.nome||'Qualcuno';
+    avviso(NOMI[l]+'!',chi);vibra([80,60,80]);
+    if(S.tSuono){suona(l);dici(nuovi.map(k=>`${chi} ha fatto ${NOMI[k].toLowerCase()}`).join('. '),false)}
+  }
+}
+let rf=0;
+function ridisegna(){if(rf)return;rf=requestAnimationFrame(()=>{rf=0;if(!$('vTab').hidden){disegnaPremi();disegnaGiocatori()}})}
+function disegnaPremi(){
+  $('premi').innerHTML=[2,3,4,5,6].map(l=>{
+    const p=S.premi[l];
+    return `<button data-l="${l}" class="${p?'si':''}" ${p?'':'disabled'}><b>${NOMI[l]}</b><span>${p?esc(p.nome):'ancora nessuno'}</span></button>`;
+  }).join('');
+}
+function disegnaGiocatori(){
+  const vecchio=Date.now()-3*3600e3;
+  const lista=Object.entries(G).map(([pid,p])=>({pid,p,v:valido(p)})).filter(x=>x.v||x.p.t>vecchio);
+  lista.sort((a,b)=>((b.v?b.v.l:-1)-(a.v?a.v.l:-1))||((b.v?b.v.buoni.length:0)-(a.v?a.v.buoni.length:0))||a.p.nome.localeCompare(b.p.nome));
+  $('gTitolo').textContent=lista.length?`Giocatori (${lista.length})`:'Giocatori';
+  if(!lista.length){$('gioc').innerHTML=`<p class="vuoto">${collegato?'Nessuno ancora. Manda il link: i giocatori compaiono qui appena prendono le cartelle.':'Mi sto collegando…'}</p>`;return}
+  $('gioc').innerHTML=lista.map(({p,v})=>{
+    const nc=p.cartelle.length,tot=nc*15;
+    if(!v)return `<div class="g"><div class="t"><b>${esc(p.nome||'Senza nome')}</b><em></em></div><div class="s">${nc} cartell${nc===1?'a':'e'} · aspetto che si aggiorni alla nuova partita</div></div>`;
+    const best=Math.min(5,v.l===6?5:v.l),pct=tot?Math.round(v.buoni.length/tot*100):0;
+    const lab=v.l>=2?NOMI[v.l]:v.l===1?'1 numero in riga':'';
+    return `<div class="g"><div class="t"><b>${esc(p.nome||'Senza nome')}</b><em>${lab}</em></div>
+      <div class="s">${nc} cartell${nc===1?'a':'e'} · ${v.buoni.length} numeri segnati su ${tot} · riga migliore ${best} su 5</div>
+      <div class="barra"><span style="width:${pct}%"></span></div>
+      ${v.fuori.length?`<div class="w">⚠ Ha segnato numeri non ancora usciti: ${v.fuori.sort((a,b)=>a-b).join(', ')}</div>`:''}</div>`;
+  }).join('');
+}
 function disegnaTab(){
-  const set=new Set(estratti),u=estratti[estratti.length-1];
+  const set=new Set(S.estratti),u=S.estratti[S.estratti.length-1];
   let h='';for(let n=1;n<=90;n++)h+=`<div class="${n===u?'u':set.has(n)?'x':''}">${n}</div>`;
   $('tab').innerHTML=h;
-  ultimo('t');
-  $('tConta').textContent=estratti.length?`${estratti.length} numeri estratti, ne restano ${90-estratti.length}`:'Nessun numero estratto';
-  $('estrai').disabled=estratti.length>=90;
-  $('voce').checked=S.voce;
-  $('tNota').textContent=scrive?'Collegato: i giocatori vedono ogni numero sul loro telefono.'
-    :'Leggi ogni numero ad alta voce: i giocatori lo segnano sul loro telefono.';
-}
-function parla(n){
-  if(!S.voce)return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(n));u.lang='it-IT';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
-}
-async function pubblica(){
-  S.estrattiLoc=estratti.slice();S.partitaLoc=partita;salva();
-  if(!db||!scrive)return;
-  try{await db.doc('partita/corrente').set({estratti,partita,t:Date.now()})}
-  catch(e){scrive=false;disegnaTab()}
+  const b=$('tPalla');b.textContent=u||'–';b.classList.toggle('vuota',!u);
+  $('tConta').textContent=S.estratti.length?`${S.estratti.length} numeri estratti, ne restano ${90-S.estratti.length}`:'Nessun numero estratto';
+  $('estrai').disabled=S.estratti.length>=90;
+  $('voce').checked=S.voce;$('tSuono').checked=S.tSuono;
+  $('tCodice').textContent=S.tCodice;
+  disegnaPremi();disegnaGiocatori();
 }
 function estrai(){
-  const resto=[];for(let n=1;n<=90;n++)if(!estratti.includes(n))resto.push(n);
+  const resto=[];for(let n=1;n<=90;n++)if(!S.estratti.includes(n))resto.push(n);
   if(!resto.length)return;
   const n=resto[rnd(resto.length)];
-  estratti=[...estratti,n];disegnaTab();parla(n);pubblica();
+  S.estratti=[...S.estratti,n];salva();disegnaTab();
+  if(S.voce)dici(String(n),true);
+  pubblicaStato();
+  Object.keys(G).forEach(premiDi);ridisegna();
 }
+function linkGiocatori(){return location.origin+location.pathname+'?c='+S.tCodice}
 
 /* ---------- conferma ---------- */
 function chiedi(t,ok){
   const d=$('dlg');$('dlgTxt').textContent=t;
   $('dlgSi').onclick=()=>{d.close();ok()};$('dlgNo').onclick=()=>d.close();
-  if(d.showModal)d.showModal();else ok();
-}
-
-/* ---------- collegamento ---------- */
-function applica(dati){
-  const nuovaP=dati.partita||'';
-  const prima=estratti.length;
-  estratti=Array.isArray(dati.estratti)?dati.estratti.filter(n=>Number.isInteger(n)&&n>=1&&n<=90):[];
-  if(S.ruolo==='gioca'){
-    if(nuovaP!==S.partita){S.partita=nuovaP;S.segni=[];S.premio=0}
-    segnaEstratti();controllaPremio();salva();
-    if(!$('vGioco').hidden)disegnaGioco();
-    if(estratti.length>prima&&!$('vGioco').hidden&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
-  }
-}
-async function collega(){
-  try{db=(await window.claude?.use?.('db'))||null}catch(e){db=null}
-  prova=true;
-  if(!db){stato();if(S.ruolo==='tab')disegnaTab();if(S.ruolo==='gioca'&&!$('vGioco').hidden)disegnaGioco();return}
-  const timer=setTimeout(()=>{if(!collegato){stato()}},10000);
-  db.doc('partita/corrente').onSnapshot(snap=>{
-    clearTimeout(timer);
-    collegato=true;stato();
-    if(S.ruolo==='tab'){
-      if(snap.metadata&&snap.metadata.fromCache)return;
-      if(!primaLettura){primaLettura=true;
-        if(snap.exists){const d=snap.data();estratti=(d.estratti||[]).slice();partita=d.partita||''}
-        provaScrittura();
-      }
-      disegnaTab();return;
-    }
-    if(snap.exists)applica(snap.data());else applica({estratti:[],partita:''});
-  },err=>{clearTimeout(timer);collegato=false;stato()});
-}
-let primaLettura=false;
-async function provaScrittura(){
-  if(!partita)partita=String(Date.now());
-  try{await db.doc('partita/corrente').set({estratti,partita,t:Date.now()});scrive=true}
-  catch(e){scrive=false}
-  disegnaTab();
-}
-async function diventaTab(){
-  S.ruolo='tab';salva();
-  estratti=S.estrattiLoc||[];partita=S.partitaLoc||'';
-  mostra('vTab');disegnaTab();
-  if(db&&collegato&&!primaLettura){
-    try{const snap=await db.doc('partita/corrente').get();
-      if(snap.exists){const d=snap.data();estratti=(d.estratti||[]).slice();partita=d.partita||''}
-      primaLettura=true;provaScrittura();
-    }catch(e){}
-  }else if(db&&primaLettura)provaScrittura();
+  if(d.showModal)d.showModal();else if(confirm(t))ok();
 }
 
 /* ---------- eventi ---------- */
 $('goGioca').onclick=()=>{S.ruolo='gioca';salva();vai()};
-$('goTab').onclick=diventaTab;
+$('goTab').onclick=()=>{
+  S.ruolo='tab';
+  if(!S.tCodice)S.tCodice=nuovoCodice();
+  if(!S.tPartita)partitaNuova();
+  salva();vai();collega();
+};
 $('indietro1').onclick=()=>{S.ruolo='';salva();vai()};
+$('codice').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)};
 $('dammi').onclick=()=>{
-  S.nome=$('nome').value.trim();
-  const q=+$('quante').value||1;
-  S.cartelle=Array.from({length:q},nuovaCartella);S.segni=[];S.premio=0;
-  segnaEstratti();controllaPremio();salva();mostra('vGioco');disegnaGioco();
+  const nome=$('nome').value.trim(),cod=$('codice').value.trim().toUpperCase();
+  if(!nome){$('nome').focus();avviso('Il nome?','Serve al tabellone per sapere chi sei');return}
+  const vai2=()=>{
+    if(cod!==S.codice){S.partita='';S.vinti={}}
+    S.nome=nome;S.codice=cod;if(!S.pid)S.pid=id8();
+    const q=+$('quante').value||1;
+    S.cartelle=Array.from({length:q},nuovaCartella);S.segni=[];S.premio=0;
+    salva();mostra('vGioco');disegnaGioco();collega();stato();
+  };
+  if(cod.length!==4)chiedi('Senza il codice di 4 lettere il tabellone non vede le tue cartelle. Giochi lo stesso?',vai2);else vai2();
 };
 $('cartelle').onclick=e=>{
   const b=e.target.closest('button.c');if(!b)return;
   const n=+b.dataset.n,i=S.segni.indexOf(n);
   if(i>=0)S.segni.splice(i,1);else S.segni.push(n);
-  controllaPremio();salva();disegnaGioco();
+  controllaPremio(true);salva();disegnaGioco();pubblicaGioc();
 };
-$('auto').onchange=e=>{S.auto=e.target.checked;segnaEstratti();controllaPremio();salva();disegnaGioco()};
-$('cambia').onclick=()=>chiedi('Vuoi buttare queste cartelle e prenderne di nuove?',()=>{S.cartelle=[];S.segni=[];S.premio=0;salva();vai()});
-$('pulisci').onclick=()=>chiedi('Tolgo tutti i segni dalle tue cartelle?',()=>{S.segni=[];S.premio=0;salva();disegnaGioco()});
+$('gSuono').onchange=e=>{S.gSuono=e.target.checked;salva()};
+$('cambia').onclick=()=>chiedi('Vuoi buttare queste cartelle e prenderne di nuove?',()=>{S.cartelle=[];S.segni=[];S.premio=0;salva();vai();collega()});
+$('pulisci').onclick=()=>chiedi('Tolgo tutti i segni dalle tue cartelle?',()=>{S.segni=[];S.premio=0;salva();disegnaGioco();pubblicaGioc()});
 $('estrai').onclick=estrai;
-$('annulla').onclick=()=>{if(!estratti.length)return;chiedi(`Annullo l'ultimo numero estratto (${estratti[estratti.length-1]})?`,()=>{estratti=estratti.slice(0,-1);disegnaTab();pubblica()})};
-$('nuova').onclick=()=>chiedi('Inizio una nuova partita? Il tabellone si svuota e i segni dei giocatori si azzerano.',()=>{estratti=[];partita=String(Date.now());disegnaTab();pubblica()});
+$('annulla').onclick=()=>{if(!S.estratti.length)return;chiedi(`Annullo l'ultimo numero estratto (${S.estratti[S.estratti.length-1]})?`,()=>{S.estratti=S.estratti.slice(0,-1);salva();disegnaTab();pubblicaStato()})};
+$('nuova').onclick=()=>chiedi('Inizio una nuova partita? Il tabellone si svuota, i premi si azzerano e i segni dei giocatori si tolgono.',()=>{partitaNuova();salva();disegnaTab();pubblicaStato()});
 $('voce').onchange=e=>{S.voce=e.target.checked;salva()};
-$('esciTab').onclick=()=>{S.ruolo='';salva();vai()};
+$('tSuono').onchange=e=>{S.tSuono=e.target.checked;salva()};
+$('premi').onclick=e=>{
+  const b=e.target.closest('button[data-l]');if(!b)return;
+  const l=+b.dataset.l,p=S.premi[l];if(!p)return;
+  chiedi(`Tolgo ${NOMI[l].toLowerCase()} a ${p.nome}? Il prossimo che lo fa lo vince.`,()=>{delete S.premi[l];pubblicaStato();disegnaPremi()});
+};
+$('condividi').onclick=async()=>{
+  const url=linkGiocatori();
+  const testo='Giochiamo a tombola: apri il link, scrivi il tuo nome e prendi le cartelle.';
+  if(navigator.share){try{await navigator.share({title:'Tombola',text:testo,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(testo+' '+url);avviso('Link copiato','Incollalo nel gruppo')}
+  catch(e){avviso(S.tCodice,'Fai aprire il sito e scrivere questo codice')}
+};
+$('esciTab').onclick=()=>{S.ruolo='';salva();vai();collega()};
 
 /* ---------- avvio ---------- */
-function avvia(d){carica(d);estratti=S.ruolo==='tab'?(S.estrattiLoc||[]):[];partita=S.partitaLoc||'';vai();stato();collega()}
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(avvia):avvia(window.claude?.hot?.data??null);
+carica();
+const qc=new URLSearchParams(location.search).get('c');
+if(qc&&/^[A-Za-z]{4}$/.test(qc)&&S.ruolo!=='tab'){
+  const c=qc.toUpperCase();
+  if(c!==S.codice){S.codice=c;S.partita='';S.vinti={}}
+  if(!S.ruolo)S.ruolo='gioca';
+  salva();
+}
+vai();collega();
 }
 </script>
 </body>
