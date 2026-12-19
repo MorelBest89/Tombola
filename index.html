@@ -216,7 +216,7 @@ function ultimo(p){
 }
 function controllaPremio(){
   const l=Math.max(0,...S.cartelle.map(g=>livello(g,S.segni)));
-  if(l>S.premio){S.premio=l;avviso(nomePremio(l),S.nome?S.nome:'')}
+  if(l>S.premio){S.premio=l;if(l>=2)avviso(nomePremio(l),S.nome?S.nome:'')}
   else if(l<S.premio)S.premio=l;
 }
 function segnaEstratti(){
