@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il giro dei brindisi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b12">
+<meta property="og:title" content="Il giro dei brindisi · Lupus in fabula · Capodanno 2027">
+<meta property="og:description" content="Pesca una carta, la voce la legge a tutti, poi passa il telefono.">
+<meta name="description" content="Gioco di brindisi per adulti con un telefono solo: si pesca una carta, la voce la legge a tutti e il telefono passa di mano. Con carte piccanti e modalità senza alcol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--notte:#1a0b12;--vino:#5a2430;--oro:#e2b96a;--oro2:#f1ddc9;--crema:#fffaf3;--ink:#2a1218;--giallo:#ffd84a;--tit:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--notte);color:#fff;font:800 22px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:10px 14px 48px}
+h1{font:700 clamp(46px,13vw,84px)/1 var(--tit);margin:6px 0 0;text-align:center;color:#fff}
+.data{color:var(--oro);text-align:center;font-size:19px;margin-top:6px}
+p{margin:12px 0}
+.intro{text-align:center;color:var(--oro2);font-size:22px}
+.cima{display:flex;justify-content:flex-end;margin-bottom:6px}
+.lingua{display:flex}
+.lingua button{min-height:52px;padding:8px 18px;border-radius:99px 0 0 99px;background:transparent;color:var(--oro2);border:2px solid rgba(226,185,106,.7);font-size:19px;box-shadow:none;width:auto}
+.lingua button+button{border-radius:0 99px 99px 0;border-left:0}
+.lingua button[aria-pressed=true]{background:var(--oro);color:var(--ink)}
+button,select{font:inherit}
+button{border:0;border-radius:18px;padding:12px 18px;font-weight:900;cursor:pointer;background:var(--crema);color:var(--ink);min-height:64px;font-size:24px;width:100%}
+button.pri{background:linear-gradient(#ffe588,var(--giallo));color:#000;box-shadow:0 6px 0 #a57d12;min-height:112px;font-size:clamp(30px,8.5vw,44px);line-height:1.1;border-radius:24px}
+button.pri:active{transform:translateY(4px);box-shadow:0 2px 0 #a57d12}
+button.sec{background:transparent;color:#fff;border:3px solid rgba(226,185,106,.8)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.pila{display:grid;gap:14px;margin-top:16px}
+.pan{background:rgba(90,36,48,.5);border:1px solid rgba(226,185,106,.5);border-radius:18px;padding:14px;margin:18px 0}
+summary{cursor:pointer;font-size:26px;color:var(--oro)}
+ol{margin:10px 0 0;padding-left:28px;color:#fff}
+li{margin:8px 0}
+.sw{display:flex;align-items:center;gap:14px;margin:14px 0 0}
+.sw input{width:38px;height:38px;accent-color:var(--giallo);flex:none}
+label.l{display:block;margin:16px 0 6px}
+select{width:100%;min-height:64px;border-radius:14px;border:3px solid var(--oro);padding:8px 12px;background:var(--crema);color:#000;font-size:24px;font-weight:800;color-scheme:light}
+.nota{text-align:center;color:var(--oro2);font-size:20px;margin-top:16px}
+.calici{display:block;width:150px;margin:6px auto 4px}
+.num{text-align:center;color:var(--oro2);font-size:20px;margin:0 0 8px}
+.carta{background:var(--crema);color:#000;border:4px solid var(--oro);border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:entra .28s ease-out}
+@keyframes entra{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.tipo{font-size:clamp(22px,6vw,30px);text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;color:#000;background:var(--giallo)}
+.carta[data-k=sfi] .tipo{background:#ffb15e}
+.carta[data-k=reg] .tipo{background:#9fd6ff}
+.carta[data-k=tut] .tipo{background:#b9f0a8}
+.carta[data-k=mai] .tipo{background:#e6c3ff}
+.carta[data-k=sce] .tipo{background:#ffd0d0}
+.carta .a{font:900 clamp(32px,8.8vw,54px)/1.16 Nunito,sans-serif;overflow-wrap:anywhere;padding:18px 12px 6px}
+.carta .b{font-size:clamp(21px,5.6vw,28px);color:#5a2430;font-style:italic;line-height:1.2;padding:6px 12px 16px}
+.carta .dura{background:#12324a;color:#fff;font-size:clamp(20px,5.4vw,26px);padding:8px}
+.pep{display:inline-block;margin-left:8px}
+.pen{background:#000;border:4px dashed var(--giallo);border-radius:16px;padding:14px 12px;text-align:center;margin-top:14px}
+.pen small{display:block;color:var(--giallo);font-size:21px;text-transform:uppercase;letter-spacing:.04em}
+.pen .a{font-size:clamp(26px,7.2vw,38px);line-height:1.18;margin-top:4px}
+.pen .b{font-size:clamp(19px,5vw,24px);color:var(--oro2);font-style:italic;margin-top:8px;line-height:1.2}
+.reg{background:#12324a;border:3px solid #9fd6ff;border-radius:16px;padding:12px;margin-top:14px}
+.reg h2{margin:0 0 6px;font-size:22px;color:#9fd6ff;text-transform:uppercase;letter-spacing:.04em}
+.reg div{font-size:clamp(22px,6vw,28px);line-height:1.2;padding:8px 0;border-top:1px solid rgba(159,214,255,.4)}
+.reg div:first-of-type{border-top:0}
+.reg span{display:block;color:#9fd6ff;font-size:19px}
+.finita{background:#3a2a05;border:3px solid var(--giallo);border-radius:14px;padding:10px 12px;margin-top:14px;font-size:clamp(20px,5.4vw,26px);line-height:1.2;text-align:center}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="cima"><div class="lingua" role="group" aria-label="Lingua / Language"><button id="lIt">Italiano</button><button id="lEn">English</button></div></div>
+
+<section id="vCasa">
+  <svg class="calici" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#e2b96a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 22h44l-6 46a16 16 0 0 1-32 0z" transform="rotate(-14 60 60)"/><path d="M60 84v40M42 126h36" transform="rotate(-14 60 60)"/><path d="M118 22h44l-6 46a16 16 0 0 1-32 0z" transform="rotate(14 140 60)"/><path d="M140 84v40M122 126h36" transform="rotate(14 140 60)"/></g><path d="M47 44h30l-3 22a12 12 0 0 1-24 0z" fill="#ffd84a" transform="rotate(-14 60 60)"/><path d="M123 44h30l-3 22a12 12 0 0 1-24 0z" fill="#ffd84a" transform="rotate(14 140 60)"/><g fill="#fff"><circle cx="100" cy="14" r="4"/><circle cx="88" cy="28" r="3"/><circle cx="113" cy="30" r="3"/></g></svg>
+  <div class="data" data-t>Lupus in fabula · Capodanno 2027</div>
+  <h1 data-t>Il giro dei brindisi</h1>
+  <p class="intro" data-t>Pesca una carta: la voce la legge a tutti. Poi passa il telefono a sinistra.</p>
+  <div class="pila">
+    <button class="pri" id="via" data-t>Pesca una carta</button>
+    <button class="sec" id="capo" data-t hidden>Ricomincia da capo</button>
+  </div>
+  <p class="nota" id="conta"></p>
+  <details class="pan">
+    <summary data-t>Come si gioca</summary>
+    <ol>
+      <li data-t>Mettetevi in cerchio, ognuno con il suo bicchiere. Volume del telefono al massimo, silenzioso tolto.</li>
+      <li data-t>Chi ha il telefono preme «Pesca una carta»: la voce la legge a tutti.</li>
+      <li data-t>Si fa quello che dice la carta. «Tu» è sempre chi ha il telefono in mano.</li>
+      <li data-t>Le carte Regola valgono per le sei carte successive e restano scritte in basso.</li>
+      <li data-t>Poi il telefono passa a sinistra e si pesca la carta dopo.</li>
+    </ol>
+  </details>
+  <div class="pan">
+    <label class="sw" style="margin-top:0"><input type="checkbox" id="picc"> <span data-t>Anche le carte piccanti</span></label>
+    <label class="sw"><input type="checkbox" id="noalc"> <span data-t>Senza alcol: pegni al posto dei sorsi</span></label>
+    <label class="sw"><input type="checkbox" id="voce"> <span data-t>La voce legge le carte</span></label>
+    <label class="l" for="voceL" data-t>Lingua della voce</label>
+    <select id="voceL"><option value="due">Italiano + English</option><option value="it">Italiano</option><option value="en">English</option></select>
+  </div>
+  <p class="nota" data-t>Sorsi piccoli. Chi guida gioca con acqua o analcolico: le carte valgono lo stesso.</p>
+</section>
+
+<section id="vCarta" hidden>
+  <p class="num" id="num"></p>
+  <div id="finite"></div>
+  <div class="carta" id="carta"></div>
+  <div class="pen" id="penBox" hidden></div>
+  <div class="pila">
+    <button class="pri" id="prossima" data-t>Prossima carta</button>
+    <button class="sec" id="ripeti">🔊 <span data-t>Ripeti a voce</span></button>
+  </div>
+  <div class="reg" id="regBox" hidden></div>
+  <div class="pila"><button class="sec" id="casa" data-t>Torna all'inizio</button></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const QS=new URLSearchParams(location.search);
+/* ?muto=1 spegne suoni e voce: serve solo per le prove */
+const MUTO=QS.get('muto')==='1';
+const KEY='brindisi-2027',DURATA=6,MAXREG=3;
+
+/* ---------- carte: [italiano, inglese, tipo, 1 = piccante] ----------
+   tipo: chi = tocca a chi…, sce = scegli tu, sfi = sfida, reg = regola, tut = tutti, mai = non ho mai
+   segnaposto: {b1} beve un sorso, {bp} bevono, {b2} bevi, {bv} bevete, {d1} beve due sorsi, {d2} bevi due sorsi, {tre} tre sorsi */
+const K=[
+["Chi ha i calzini spaiati, o è senza calzini, {b1}.","Anyone with odd socks, or no socks, {b1}.","chi"],
+["Chi è arrivato per ultimo stasera {b1}.","Whoever arrived last tonight {b1}.","chi"],
+["Chi ha il telefono con meno batteria {b1}.","Whoever has the lowest phone battery {b1}.","chi"],
+["Il più giovane e il più vecchio del villaggio {bp} insieme.","The youngest and the oldest in the village {bp} together.","chi"],
+["Chi ha già fatto il bis di qualcosa stasera {b1}.","Anyone who has had seconds tonight {b1}.","chi"],
+["Chi indossa qualcosa di rosso {b1}.","Anyone wearing something red {b1}.","chi"],
+["Chi porta gli occhiali {b1}.","Anyone wearing glasses {b1}.","chi"],
+["Chi è nato d'estate {b1}.","Anyone born in summer {b1}.","chi"],
+["Chi ha guardato il telefono negli ultimi cinque minuti {b1}.","Anyone who has checked their phone in the last five minutes {b1}.","chi"],
+["Chi ha un tatuaggio {b1}.","Anyone with a tattoo {b1}.","chi"],
+["Chi ha il bicchiere vuoto lo riempie e {b1}.","Anyone with an empty glass fills it and {b1}.","chi"],
+["Chi non ha ancora un buon proposito per il 2027 {b1}.","Anyone without a New Year's resolution for 2027 {b1}.","chi"],
+["Chi ha cambiato lavoro o casa nel 2026 {b1}.","Anyone who changed job or home in 2026 {b1}.","chi"],
+["Chi ha fratelli o sorelle {b1}.","Anyone with brothers or sisters {b1}.","chi"],
+["Chi è stato all'estero nel 2026 {b1}.","Anyone who went abroad in 2026 {b1}.","chi"],
+["Chi è seduto alla destra di chi ha il telefono {b1}.","The person sitting to the right of whoever holds the phone {b1}.","chi"],
+["Chi ha il nome più lungo {b1}.","Whoever has the longest first name {b1}.","chi"],
+["Chi stasera ha già detto «sono pieno» {b1}.","Anyone who has already said \"I'm full\" tonight {b1}.","chi"],
+["Chi ha un animale in casa {b1}.","Anyone with a pet at home {b1}.","chi"],
+["Chi si è svegliato più tardi stamattina {b1}.","Whoever woke up latest this morning {b1}.","chi"],
+["Chi ha barba o baffi {b1}.","Anyone with a beard or a moustache {b1}.","chi"],
+["Chi porta un anello {b1}.","Anyone wearing a ring {b1}.","chi"],
+
+["Scegli chi {b1}.","Choose who {b1}.","sce"],
+["Scegli due persone: {bp} insieme, guardandosi negli occhi.","Choose two people: they {bp} together, looking each other in the eye.","sce"],
+["Hai {tre} da distribuire come vuoi.","You have {tre} to hand out as you like.","sce"],
+["Chi sta di fronte a te {b1}.","The person opposite you {b1}.","sce"],
+["Tu e chi sta alla tua sinistra {bv}.","You and the person on your left {bv}.","sce"],
+["Indica chi secondo te ha mangiato di più stasera: quella persona {b1}.","Point at whoever you think has eaten the most tonight: that person {b1}.","sce"],
+["Scegli chi fa un brindisi di dieci secondi in tuo onore. Poi {bv} tutti e due.","Choose someone to make a ten-second toast in your honour. Then you both {bv}.","sce"],
+["Di' un numero da 1 a 13 e conta in senso orario partendo da te: chi esce {b1}.","Say a number from 1 to 13 and count clockwise starting with yourself: whoever you land on {b1}.","sce"],
+["Scegli la persona più elegante della serata: quella persona {b1} e ringrazia.","Pick the best-dressed person of the night: that person {b1} and says thank you.","sce"],
+["Passa il telefono a chi vuoi: quella persona {b1} e pesca la prossima carta.","Hand the phone to anyone you like: that person {b1} and draws the next card.","sce"],
+["Scegli chi dovrà versare da bere a tutti al prossimo brindisi.","Choose who has to pour for everyone at the next toast.","sce"],
+
+["Di' tre capitali europee in cinque secondi, altrimenti {b2}.","Name three European capitals in five seconds, or {b2}.","sfi"],
+["Conta all'indietro da 20 a 1 in dieci secondi, altrimenti {b2}.","Count backwards from 20 to 1 in ten seconds, or {b2}.","sfi"],
+["Scioglilingua: di' tre volte di fila «trentatré trentini entrarono a Trento». Se sbagli, {b2}.","Tongue twister: say \"red lorry, yellow lorry\" five times fast. If you slip, {b2}.","sfi"],
+["Fai ridere chi sta alla tua destra in dieci secondi, senza toccarlo. Se non ride, {b2}.","Make the person on your right laugh within ten seconds, no touching. If they don't laugh, {b2}.","sfi"],
+["Resta su una gamba sola fino alla prossima carta. Se appoggi il piede, {b2}.","Stand on one leg until the next card. If you put your foot down, {b2}.","sfi"],
+["Di' il nome di tutti i presenti in dieci secondi, altrimenti {b2}.","Say everyone's name in ten seconds, or {b2}.","sfi"],
+["Sasso, carta, forbice con chi sta di fronte a te: chi perde {b1}.","Rock, paper, scissors with the person opposite you: the loser {b1}.","sfi"],
+["Gara di serietà: tu e chi sta alla tua sinistra vi dite a turno «ti voglio bene, ma non posso ridere». Chi ride per primo {b1}.","Straight-face contest: you and the person on your left take turns saying \"I love you, but I can't laugh\". Whoever laughs first {b1}.","sfi"],
+["Imita un altro invitato. Se il villaggio indovina chi è in dieci secondi, la persona imitata {b1}; altrimenti {b2}.","Imitate another guest. If the village guesses who within ten seconds, the person you imitated {b1}; otherwise you {b2}.","sfi"],
+["Canta il ritornello di una canzone a scelta. Se nessuno la riconosce, {b2}.","Sing the chorus of any song. If nobody recognises it, {b2}.","sfi"],
+["Di' cinque cose che si trovano in un frigorifero in cinque secondi, altrimenti {b2}.","Name five things you find in a fridge in five seconds, or {b2}.","sfi"],
+["Racconta una barzelletta. Se nessuno ride, {b2}.","Tell a joke. If nobody laughs, {b2}.","sfi"],
+["Di' una parola: a giro ognuno ne dice una che fa rima. Chi si blocca o ripete {b1}.","Say a word: going round, everyone says one that rhymes. Whoever gets stuck or repeats one {b1}.","sfi"],
+["Categoria a giro: marche di birra. Chi si blocca o ripete {b1}.","Category round: beer brands. Whoever gets stuck or repeats one {b1}.","sfi"],
+["Categoria a giro: cose che si dicono a mezzanotte di Capodanno. Chi si blocca {b1}.","Category round: things people say at midnight on New Year's Eve. Whoever gets stuck {b1}.","sfi"],
+["Di' il mese di compleanno di chi sta alla tua destra. Se sbagli, {b2}.","Name the birthday month of the person on your right. If you're wrong, {b2}.","sfi"],
+["Contate a giro partendo da te: al posto dei multipli di 3 si dice «lupo». Chi sbaglia {b1}.","Count round the table starting with you: say \"wolf\" instead of every multiple of 3. Whoever slips {b1}.","sfi"],
+["Ulula per cinque secondi. Il villaggio vota: se l'ululato non convince, {b2}.","Howl for five seconds. The village votes: if the howl doesn't convince, {b2}.","sfi"],
+["Fai un brindisi che contenga le parole «lupo», «lenticchie» e «2027». Se ne dimentichi una, {b2}.","Make a toast that includes the words \"wolf\", \"lentils\" and \"2027\". If you forget one, {b2}.","sfi"],
+["Il pavimento è lava: l'ultimo che alza i piedi da terra {b1}.","The floor is lava: the last one to lift their feet off the ground {b1}.","sfi"],
+["Tutti si toccano il naso: l'ultimo che lo fa {b1}.","Everyone touches their nose: the last one to do it {b1}.","sfi"],
+
+["Vietato dire i nomi dei presenti. Chi sbaglia {b1}.","No saying anyone's first name. Whoever slips {b1}.","reg"],
+["Vietato dire «sì» e «no». Chi sbaglia {b1}.","No saying \"yes\" or \"no\". Whoever slips {b1}.","reg"],
+["Il bicchiere si tiene solo con la mano sinistra. Chi sbaglia {b1}.","Glasses may only be held in the left hand. Whoever forgets {b1}.","reg"],
+["Vietato indicare con il dito: si indica con il gomito. Chi sbaglia {b1}.","No pointing with a finger: point with your elbow. Whoever slips {b1}.","reg"],
+["Prima di ogni sorso bisogna dire «alla salute del lupo». Chi se ne dimentica {b1}.","Before every sip you must say \"to the wolf's health\". Whoever forgets {b1}.","reg"],
+["Chi ha pescato questa carta è il Sindaco: quando alza il bicchiere, tutti devono alzarlo. L'ultimo {b1}.","Whoever drew this card is the Mayor: when the Mayor raises a glass, everyone must raise theirs. The last one {b1}.","reg"],
+["Vietato dire «bere», «bevi» e «bicchiere». Chi sbaglia {b1}.","No saying \"drink\", \"sip\" or \"glass\". Whoever slips {b1}.","reg"],
+["Ogni frase deve finire con «nel villaggio». Chi se ne dimentica {b1}.","Every sentence must end with \"in the village\". Whoever forgets {b1}.","reg"],
+["Vietate le parolacce. Chi sbaglia {b1}.","No swearing. Whoever slips {b1}.","reg"],
+["Scegli un compagno di brindisi: finché vale questa regola, ogni volta che tocca a te tocca anche a lui o a lei.","Pick a toasting partner: while this rule lasts, whenever it's on you, it's on them too.","reg"],
+["Tutti parlano con l'accento di un'altra regione. Chi torna al suo {b1}.","Everyone speaks in a different accent. Whoever drops it {b1}.","reg"],
+["Vietato toccarsi la faccia. Chi lo fa {b1}.","No touching your face. Whoever does {b1}.","reg"],
+["Vietato fare domande. Chi ne fa una {b1}.","No asking questions. Whoever asks one {b1}.","reg"],
+
+["Brindisi generale al villaggio: in alto i bicchieri!","A toast to the whole village: glasses up!","tut"],
+["Le donne {bp}.","The women {bp}.","tut"],
+["Gli uomini {bp}.","The men {bp}.","tut"],
+["Brindisi a chi ha cucinato: in alto i bicchieri per i padroni di casa!","A toast to the cooks: glasses up for the hosts!","tut"],
+["Chi è in coppia {b1}; chi è single brinda alla libertà.","Anyone in a couple {b1}; the singles toast to freedom.","tut"],
+["A giro, ognuno dice una cosa bella del suo 2026. Chi non ne trova {b1}.","Going round, everyone says one good thing about their 2026. Anyone who can't find one {b1}.","tut"],
+["Al tre, tutti indicano chi secondo loro farà più tardi stanotte: il più indicato {b1}.","On three, everyone points at who they think will stay up latest tonight: the most pointed-at {b1}.","tut"],
+["Al tre, tutti indicano il più ritardatario del gruppo: il più indicato {b1}.","On three, everyone points at the least punctual person here: the most pointed-at {b1}.","tut"],
+["Al tre, tutti indicano chi ha la risata più contagiosa: il più indicato {b1}.","On three, everyone points at whoever has the most contagious laugh: the most pointed-at {b1}.","tut"],
+["Brindisi al 2027: a giro, ognuno dice una sola parola di augurio. Chi ne dice due {b1}.","A toast to 2027: going round, everyone says a single word as a wish. Anyone who says two {b1}.","tut"],
+
+["dormito in macchina","slept in a car","mai"],
+["mandato un messaggio alla persona sbagliata","sent a message to the wrong person","mai"],
+["finto di stare male per non andare al lavoro","pretended to be ill to skip work","mai"],
+["dimenticato un compleanno importante","forgotten an important birthday","mai"],
+["riciclato un regalo","re-gifted a present","mai"],
+["fatto il bagno di notte al mare o al lago","gone swimming at night in the sea or a lake","mai"],
+["cantato al karaoke","sung karaoke","mai"],
+["preso una multa","been given a fine","mai"],
+["pianto per un film nell'ultimo anno","cried at a film in the past year","mai"],
+["perso un treno o un aereo","missed a train or a plane","mai"],
+["passato il Capodanno addormentato prima di mezzanotte","fallen asleep before midnight on New Year's Eve","mai"],
+
+["baciato qualcuno il giorno stesso in cui l'ho conosciuto","kissed someone on the day I met them","mai",1],
+["fatto il bagno senza costume","gone skinny-dipping","mai",1],
+["mandato una foto osé","sent a saucy photo","mai",1],
+["spiato il telefono del partner","snooped on a partner's phone","mai",1],
+["avuto una cotta per un collega","had a crush on a colleague","mai",1],
+["baciato qualcuno che è in questa stanza","kissed someone who is in this room","mai",1],
+["fatto finta di dormire per dire «stasera no»","pretended to be asleep to say \"not tonight\"","mai",1],
+["usato un'app di incontri","used a dating app","mai",1],
+["fatto l'amore in macchina","made love in a car","mai",1],
+["fatto qualcosa di spinto in un luogo pubblico","done something naughty in a public place","mai",1],
+["avuto un'amicizia «con benefici»","had a friend with benefits","mai",1],
+["mentito sul numero dei miei ex","lied about how many exes I have","mai",1],
+["baciato due persone nella stessa sera","kissed two people on the same night","mai",1],
+["mandato un messaggio piccante alla persona sbagliata","sent a saucy message to the wrong person","mai",1],
+["fatto uno spogliarello, anche per scherzo","done a striptease, even as a joke","mai",1],
+
+["Chi ha baciato più di dieci persone nella vita {b1}.","Anyone who has kissed more than ten people {b1}.","chi",1],
+["Chi ha fatto colpo su qualcuno nel 2026 {b1}.","Anyone who made a conquest in 2026 {b1}.","chi",1],
+["Chi dorme senza pigiama {b1}.","Anyone who sleeps without pyjamas {b1}.","chi",1],
+["Chi ha avuto un'avventura in vacanza {b1}.","Anyone who has had a holiday fling {b1}.","chi",1],
+["Chi ha fatto la prima mossa con il partner di adesso {b1}.","Anyone who made the first move with their current partner {b1}.","chi",1],
+["Chi ha mai rimorchiato a una festa di Capodanno {b1}.","Anyone who has ever pulled at a New Year's Eve party {b1}.","chi",1],
+["Chi stasera indossa intimo rosso {b1}.","Anyone wearing red underwear tonight {b1}.","chi",1],
+["Scegli una persona: racconta il suo appuntamento peggiore, oppure {b1}.","Choose someone: they tell us about their worst date, or that person {b1}.","sce",1],
+["Dai un bacio sulla guancia a chi vuoi, oppure {b2}.","Kiss anyone you like on the cheek, or {b2}.","sce",1],
+["Scegli due persone: ognuna dice la cosa più attraente dell'altra, poi {bp}.","Choose two people: each says the most attractive thing about the other, then they {bp}.","sce",1],
+["Chi sta alla tua sinistra ti fa una domanda piccante: rispondi sinceramente, oppure {d2}.","The person on your left asks you a spicy question: answer honestly, or {d2}.","sce",1],
+["Fai un complimento audace a chi sta alla tua sinistra. Se arrossisci, {b2}.","Pay a daring compliment to the person on your left. If you blush, {b2}.","sfi",1],
+["Sussurra qualcosa all'orecchio di chi sta alla tua destra: se ride, {bv} tutti e due.","Whisper something in the ear of the person on your right: if they laugh, you both {bv}.","sfi",1],
+["Di' la peggiore frase per rimorchiare che conosci. Se nessuno ride, {b2}.","Say the worst chat-up line you know. If nobody laughs, {b2}.","sfi",1],
+["Il villaggio ti fa una domanda piccante: rispondi sinceramente, oppure {d2}.","The village asks you a spicy question: answer honestly, or {d2}.","sfi",1],
+["Descrivi il tuo bacio perfetto in cinque parole. Se ne usi di più, {b2}.","Describe your perfect kiss in five words. If you use more, {b2}.","sfi",1],
+["Fai il tuo sguardo più seducente a chi sta di fronte a te. Se ride, {b2}.","Give your most seductive look to the person opposite you. If they laugh, {b2}.","sfi",1],
+["Di' tre nomignoli da innamorati in cinque secondi, altrimenti {b2}.","Say three lovers' pet names in five seconds, or {b2}.","sfi",1],
+["Racconta il posto più strano dove hai dato un bacio, oppure {d2}.","Tell us the strangest place you've ever kissed someone, or {d2}.","sfi",1],
+["Leggi ad alta voce, con voce sensuale, l'ultimo messaggio che hai ricevuto. Oppure {d2}.","Read out the last message you received, in a sultry voice. Or {d2}.","sfi",1],
+["Al tre, tutti indicano chi secondo loro bacia meglio: il più indicato {b1}.","On three, everyone points at who they think is the best kisser: the most pointed-at {b1}.","tut",1],
+["Le coppie si danno un bacio; chi non è in coppia {b1}.","Couples kiss; anyone not in a couple {b1}.","tut",1],
+["Al tre, tutti indicano chi secondo loro ha più segreti: il più indicato {d1}.","On three, everyone points at who they think has the most secrets: the most pointed-at {d1}.","tut",1],
+["Al tre, tutti indicano il più malizioso del villaggio: il più indicato {b1}.","On three, everyone points at the naughtiest person in the village: the most pointed-at {b1}.","tut",1],
+["Al tre, tutti indicano chi avrebbe più storie piccanti da raccontare: il più indicato {d1}.","On three, everyone points at whoever would have the most spicy stories to tell: the most pointed-at {d1}.","tut",1],
+["Ogni frase deve finire con «a letto». Chi se ne dimentica {b1}.","Every sentence must end with \"in bed\". Whoever forgets {b1}.","reg",1]
+];
+/* ---------- pegni per chi gioca senza alcol: [italiano, inglese] ---------- */
+const PG=[
+["Fai cinque saltelli.","Do five little jumps."],
+["Ulula alla luna.","Howl at the moon."],
+["Fai il verso di un animale scelto dal villaggio.","Make the sound of an animal chosen by the village."],
+["Di' una cosa bella a chi sta alla tua destra.","Say something nice to the person on your right."],
+["Canta due righe di una canzone.","Sing two lines of a song."],
+["Parla come un robot fino alla prossima carta.","Talk like a robot until the next card."],
+["Fai un inchino a tutto il villaggio.","Take a bow to the whole village."],
+["Balla dieci secondi senza musica.","Dance for ten seconds with no music."],
+["Racconta una figuraccia in dieci parole.","Describe an embarrassing moment in ten words."],
+["Fai un brindisi in rima con l'acqua.","Make a rhyming toast with water."],
+["Imita chi sta alla tua sinistra.","Imitate the person on your left."],
+["Versa da bere a chi te lo chiede fino alla prossima carta.","Pour drinks for anyone who asks until the next card."]
+];
+const TOK={
+ it:{b1:["beve un sorso","paga pegno"],bp:["bevono un sorso","pagano pegno"],b2:["bevi un sorso","paghi pegno"],bv:["bevete un sorso","pagate pegno"],d1:["beve due sorsi","paga pegno"],d2:["bevi due sorsi","paghi pegno"],tre:["tre sorsi","tre pegni"]},
+ en:{b1:["takes a sip","does a forfeit"],bp:["take a sip","do a forfeit"],b2:["take a sip","do a forfeit"],bv:["take a sip","do a forfeit"],d1:["takes two sips","does a forfeit"],d2:["take two sips","do a forfeit"],tre:["three sips","three forfeits"]}
+};
+const TIPI={chi:["Tocca a chi…","It's on whoever…"],sce:["Scegli tu","Your choice"],sfi:["Sfida","Challenge"],reg:["Regola","Rule"],tut:["Tutti insieme","Everyone"],mai:["Non ho mai","Never have I ever"]};
+const EN={"Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","Il giro dei brindisi":"The toasting round","Pesca una carta: la voce la legge a tutti. Poi passa il telefono a sinistra.":"Draw a card: the voice reads it to everyone. Then pass the phone to the left.","Pesca una carta":"Draw a card","Ricomincia da capo":"Start over","Come si gioca":"How to play","Mettetevi in cerchio, ognuno con il suo bicchiere. Volume del telefono al massimo, silenzioso tolto.":"Sit in a circle, each with a glass. Phone volume all the way up, silent mode off.","Chi ha il telefono preme «Pesca una carta»: la voce la legge a tutti.":"Whoever holds the phone taps \"Draw a card\": the voice reads it to everyone.","Si fa quello che dice la carta. «Tu» è sempre chi ha il telefono in mano.":"Do what the card says. \"You\" is always whoever is holding the phone.","Le carte Regola valgono per le sei carte successive e restano scritte in basso.":"Rule cards last for the next six cards and stay listed at the bottom.","Poi il telefono passa a sinistra e si pesca la carta dopo.":"Then the phone goes to the left and the next card is drawn.","Anche le carte piccanti":"Include the spicy cards","Senza alcol: pegni al posto dei sorsi":"Alcohol-free: forfeits instead of sips","La voce legge le carte":"The voice reads the cards","Lingua della voce":"Voice language","Sorsi piccoli. Chi guida gioca con acqua o analcolico: le carte valgono lo stesso.":"Small sips. Anyone driving plays with water or a soft drink: the cards still count.","Prossima carta":"Next card","Ripeti a voce":"Say it again","Torna all'inizio":"Back to start"};
+let S={lang:'',picc:true,noalc:false,voce:true,voceL:'due',usate:[],n:0,regole:[],cur:null,pegno:null};
+const T=s=>S.lang==='en'&&EN[s]||s;
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function carica(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+  if(!Array.isArray(S.usate))S.usate=[];if(!Array.isArray(S.regole))S.regole=[];
+  S.regole=S.regole.filter(r=>r&&K[r.i]&&K[r.i][2]==='reg'&&r.rest>0);
+  if(!K[S.cur])S.cur=null;if(!PG[S.pegno])S.pegno=null}
+const rnd=n=>Math.floor(Math.random()*n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let finite=[];
+
+/* testo di una carta in una lingua, con i sorsi o i pegni al posto dei segnaposto */
+function testo(i,l){
+  const c=K[i],q=l==='en'?1:0;let s=c[q];
+  if(c[2]==='mai')s=q?`Never have I ever ${s}. Anyone who has {b1}.`:`Non ho mai ${s}. Chi l'ha fatto {b1}.`;
+  return s.replace(/\{(\w+)\}/g,(m,k)=>TOK[l][k][S.noalc?1:0]);
+}
+const altra=()=>S.lang==='en'?'it':'en';
+const mia=()=>S.lang==='en'?'en':'it';
+function lingua(){
+  document.documentElement.lang=S.lang;
+  for(const e of document.querySelectorAll('[data-t]')){e._o??=e.innerHTML;e.innerHTML=T(e._o)}
+  $('lIt').setAttribute('aria-pressed',S.lang!=='en');$('lEn').setAttribute('aria-pressed',S.lang==='en');
+  document.title=T('Il giro dei brindisi');
+  disegna();
+}
+function mostra(v){for(const s of['vCasa','vCarta'])$(s).hidden=s!==v;window.scrollTo(0,0)}
+function restano(){return K.filter((c,i)=>(S.picc||!c[3])&&!S.usate.includes(i)).length}
+function disegna(){
+  const en=S.lang==='en';
+  $('picc').checked=S.picc;$('noalc').checked=S.noalc;$('voce').checked=S.voce;$('voceL').value=S.voceL;
+  $('capo').hidden=!S.n;
+  $('conta').textContent=en?`Cards drawn: ${S.n} · Cards left: ${restano()}`:`Carte pescate: ${S.n} · Carte rimaste: ${restano()}`;
+  if(S.cur==null)return;
+  const c=K[S.cur],k=c[2];
+  $('num').textContent=(en?'Card ':'Carta ')+S.n;
+  $('carta').dataset.k=k;
+  $('carta').innerHTML=`<div class="tipo">${esc(TIPI[k][en?1:0])}${c[3]?'<span class="pep" aria-hidden="true">🌶️</span>':''}</div>`
+    +`<div class="a">${esc(testo(S.cur,mia()))}</div><div class="b">${esc(testo(S.cur,altra()))}</div>`
+    +(k==='reg'?`<div class="dura">${en?`Lasts for the next ${DURATA} cards`:`Vale per le prossime ${DURATA} carte`}</div>`:'');
+  $('finite').innerHTML=finite.map(i=>`<div class="finita">${en?'Rule over: ':'Regola finita: '}${esc(testo(i,mia()))}</div>`).join('');
+  const p=S.noalc&&S.pegno!=null?PG[S.pegno]:null;
+  $('penBox').hidden=!p;
+  if(p)$('penBox').innerHTML=`<small>${en?'Forfeit for this card':'Pegno di questa carta'}</small><div class="a">${esc(p[en?1:0])}</div><div class="b">${esc(p[en?0:1])}</div>`;
+  const altre=S.regole.filter(r=>r.i!==S.cur);
+  $('regBox').hidden=!altre.length;
+  $('regBox').innerHTML=`<h2>${en?'Rules in force':'Regole in vigore'}</h2>`+altre.map(r=>`<div>${esc(testo(r.i,mia()))}<span>${en?(r.rest===1?'1 more card':`${r.rest} more cards`):(r.rest===1?'ancora 1 carta':`ancora ${r.rest} carte`)}</span></div>`).join('');
+}
+
+/* ---------- suono e voce ---------- */
+let actx=null;
+function audio(){
+  if(MUTO)return null;
+  if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)try{actx=new A()}catch(e){}}
+  if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
+  return actx;
+}
+document.addEventListener('pointerdown',audio,true);
+function cin(){
+  const a=audio();if(!a)return;
+  [1568,2093].forEach((f,j)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+j*.09;
+    o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+    o.connect(g).connect(a.destination);o.start(t);o.stop(t+.55)});
+}
+function zitto(){if('speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}}
+function dici(t,l){
+  if(MUTO||!S.voce||!('speechSynthesis' in window))return;
+  try{const u=new SpeechSynthesisUtterance(t);u.lang=l==='en'?'en-GB':'it-IT';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+function frase(l){
+  const en=l==='en',c=K[S.cur],k=c[2];let s='';
+  if(finite.length)s+=en?'A rule is over. ':'Una regola è finita. ';
+  if(k!=='mai')s+=TIPI[k][en?1:0].replace('…','')+'. ';
+  s+=testo(S.cur,l);
+  if(k==='reg')s+=en?` This rule lasts for the next ${DURATA} cards.`:` La regola vale per le prossime ${DURATA} carte.`;
+  if(S.noalc&&S.pegno!=null)s+=(en?' Forfeit for this card: ':' Pegno di questa carta: ')+PG[S.pegno][en?1:0];
+  return s;
+}
+function parla(){
+  zitto();if(S.cur==null)return;
+  if(S.voceL!=='en')dici(frase('it'),'it');
+  if(S.voceL!=='it')dici(frase('en'),'en');
+}
+
+/* ---------- il gioco ---------- */
+function pesca(){
+  const tutte=K.map((c,i)=>i).filter(i=>S.picc||!K[i][3]);
+  let pool=tutte.filter(i=>!S.usate.includes(i));
+  if(!pool.length){S.usate=[];pool=tutte}
+  /* le regole scadono prima di pescare; con tre regole in vigore non ne esce una quarta */
+  S.regole.forEach(r=>r.rest--);
+  finite=S.regole.filter(r=>r.rest<=0).map(r=>r.i);
+  S.regole=S.regole.filter(r=>r.rest>0);
+  if(S.regole.length>=MAXREG){const p=pool.filter(i=>K[i][2]!=='reg');if(p.length)pool=p}
+  const i=pool[rnd(pool.length)];
+  S.usate.push(i);S.n++;S.cur=i;
+  if(K[i][2]==='reg')S.regole.push({i,rest:DURATA});
+  S.pegno=rnd(PG.length);
+  salva();disegna();mostra('vCarta');
+  /* fa ripartire l'animazione d'ingresso */
+  const c=$('carta');c.style.animation='none';void c.offsetWidth;c.style.animation='';
+  cin();parla();
+}
+function casa(){zitto();finite=[];disegna();mostra('vCasa')}
+function daCapo(){S.usate=[];S.n=0;S.regole=[];S.cur=null;S.pegno=null;finite=[];salva();disegna()}
+
+/* ---------- eventi ---------- */
+$('via').onclick=pesca;
+$('prossima').onclick=pesca;
+$('ripeti').onclick=parla;
+$('casa').onclick=casa;
+$('capo').onclick=daCapo;
+$('picc').onchange=e=>{S.picc=e.target.checked;salva();disegna()};
+$('noalc').onchange=e=>{S.noalc=e.target.checked;salva();disegna()};
+$('voce').onchange=e=>{S.voce=e.target.checked;salva()};
+$('voceL').onchange=e=>{S.voceL=e.target.value;salva()};
+$('lIt').onclick=()=>{S.lang='it';salva();lingua()};
+$('lEn').onclick=()=>{S.lang='en';salva();lingua()};
+
+carica();
+if(!S.lang)S.lang=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en';
+lingua();
+}
+</script>
+</body>
+</html>
