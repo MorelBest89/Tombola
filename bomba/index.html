@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La bomba del villaggio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b12">
+<meta property="og:title" content="La bomba del villaggio · Lupus in fabula · Capodanno 2027">
+<meta property="og:description" content="Di' una parola e passa il telefono, prima che scoppi.">
+<meta name="description" content="Gioco di gruppo con un telefono solo: la voce dice una categoria, ognuno dice una parola e passa il telefono. Quando scoppia, chi ce l'ha in mano paga pegno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--notte:#1a0b12;--vino:#5a2430;--oro:#e2b96a;--oro2:#f1ddc9;--crema:#fffaf3;--ink:#2a1218;--sangue:#a3201f;--giallo:#ffd84a;--tit:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--notte);color:#fff;font:800 22px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;transition:background .12s}
+body.tac{background:#2a0d14}
+body.bum{animation:bum 1.2s ease-out}
+@keyframes bum{0%{background:#fff}12%{background:#ffb02e}40%{background:#c0261c}100%{background:var(--notte)}}
+main{max-width:720px;margin:0 auto;padding:10px 14px 48px}
+h1{font:700 clamp(46px,13vw,84px)/1 var(--tit);margin:6px 0 0;text-align:center;color:#fff}
+.data{color:var(--oro);text-align:center;font-size:19px;margin-top:6px}
+p{margin:12px 0}
+.intro{text-align:center;color:var(--oro2);font-size:22px}
+.cima{display:flex;justify-content:flex-end;margin-bottom:6px}
+.lingua{display:flex}
+.lingua button{min-height:52px;padding:8px 18px;border-radius:99px 0 0 99px;background:transparent;color:var(--oro2);border:2px solid rgba(226,185,106,.7);font-size:19px;box-shadow:none}
+.lingua button+button{border-radius:0 99px 99px 0;border-left:0}
+.lingua button[aria-pressed=true]{background:var(--oro);color:var(--ink)}
+button,select{font:inherit}
+button{border:0;border-radius:18px;padding:12px 18px;font-weight:900;cursor:pointer;background:var(--crema);color:var(--ink);min-height:64px;font-size:24px;width:100%}
+button.pri{background:linear-gradient(#ffe588,var(--giallo));color:#000;box-shadow:0 6px 0 #a57d12;min-height:112px;font-size:clamp(30px,8.5vw,44px);line-height:1.1;border-radius:24px}
+button.pri:active{transform:translateY(4px);box-shadow:0 2px 0 #a57d12}
+button.sec{background:transparent;color:#fff;border:3px solid rgba(226,185,106,.8)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.pila{display:grid;gap:14px;margin-top:16px}
+.pan{background:rgba(90,36,48,.5);border:1px solid rgba(226,185,106,.5);border-radius:18px;padding:14px;margin:18px 0}
+summary{cursor:pointer;font-size:26px;color:var(--oro)}
+ol{margin:10px 0 0;padding-left:28px;color:#fff}
+li{margin:8px 0}
+.sw{display:flex;align-items:center;gap:14px;margin:14px 0 0}
+.sw input{width:38px;height:38px;accent-color:var(--giallo);flex:none}
+label.l{display:block;margin:16px 0 6px}
+select{width:100%;min-height:64px;border-radius:14px;border:3px solid var(--oro);padding:8px 12px;background:var(--crema);color:#000;font-size:24px;font-weight:800;color-scheme:light}
+.eti{text-align:center;color:var(--oro);font-size:24px;margin:8px 0 8px;letter-spacing:.04em;text-transform:uppercase}
+.carta{background:var(--crema);color:#000;border:4px solid var(--oro);border-radius:14px;padding:20px 12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.carta .a{font:900 clamp(40px,11.5vw,72px)/1.12 Nunito,sans-serif;overflow-wrap:anywhere}
+.carta .b{font-size:clamp(22px,6vw,30px);color:#5a2430;margin-top:12px;font-style:italic;line-height:1.2}
+.tic .carta .a{font-size:clamp(34px,9.5vw,58px)}
+.bomba{display:block;width:min(64vw,300px);margin:6px auto 4px;transition:transform .09s ease-out;transform-origin:50% 60%}
+.bomba.t{transform:scale(1.1) rotate(-3deg)}
+.bomba .sc{transform-box:fill-box;transform-origin:50% 50%;animation:sc .35s linear infinite alternate}
+@keyframes sc{from{transform:scale(.7) rotate(0)}to{transform:scale(1.25) rotate(40deg)}}
+.piccola{width:150px}
+.passa{text-align:center;font-size:clamp(28px,7.5vw,40px);line-height:1.15;color:var(--giallo);margin:10px 0 12px}
+.bumT{font:900 clamp(96px,30vw,190px)/1 Nunito,sans-serif;text-align:center;color:var(--giallo);text-shadow:0 0 40px #ff7a2e;margin:0}
+.chi{text-align:center;font-size:clamp(26px,7vw,36px);line-height:1.2;margin:6px 0 16px}
+.pen{background:#000;border:4px dashed var(--giallo);border-radius:16px;padding:16px 12px;text-align:center}
+.pen small{display:block;color:var(--giallo);font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.pen .a{font-size:clamp(30px,8.5vw,46px);line-height:1.18;margin-top:6px}
+.pen .b{font-size:clamp(20px,5.5vw,26px);color:var(--oro2);font-style:italic;margin-top:10px;line-height:1.2}
+.conta{text-align:center;color:var(--oro2);font-size:20px;margin-top:16px}
+#cielo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="cima"><div class="lingua" role="group" aria-label="Lingua / Language"><button id="lIt">Italiano</button><button id="lEn">English</button></div></div>
+
+<section id="vCasa">
+  <svg class="bomba piccola" viewBox="0 0 200 200" aria-hidden="true"><path d="M118 62c6-22 22-34 44-34" fill="none" stroke="#e2b96a" stroke-width="8" stroke-linecap="round"/><rect x="92" y="48" width="40" height="26" rx="6" fill="#5a2430" stroke="#e2b96a" stroke-width="4"/><circle cx="100" cy="122" r="66" fill="#0d0508" stroke="#e2b96a" stroke-width="5"/><path d="M62 104a44 44 0 0 1 30-30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/><path class="sc" d="m166 10 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="#ffd84a"/></svg>
+  <div class="data" data-t>Lupus in fabula · Capodanno 2027</div>
+  <h1 data-t>La bomba del villaggio</h1>
+  <p class="intro" data-t>La voce dice una categoria. Di' una parola e passa il telefono, prima che scoppi.</p>
+  <div class="pila"><button class="pri" id="via" data-t>Estrai la categoria</button></div>
+  <details class="pan">
+    <summary data-t>Come si gioca</summary>
+    <ol>
+      <li data-t>Mettetevi in cerchio. Alzate al massimo il volume del telefono e togliete il silenzioso.</li>
+      <li data-t>Premi «Estrai la categoria»: la voce la dice a tutti.</li>
+      <li data-t>Premi «Accendi la miccia». Chi ha il telefono dice una parola della categoria e lo passa a sinistra.</li>
+      <li data-t>Vietato ripetere una parola già detta. Finché non ti viene in mente niente, la bomba resta a te.</li>
+      <li data-t>Quando scoppia, chi ha il telefono in mano paga pegno. Il giro dopo riparte da lui.</li>
+    </ol>
+  </details>
+  <div class="pan">
+    <label class="sw" style="margin-top:0"><input type="checkbox" id="picc"> <span data-t>Anche le categorie piccanti</span></label>
+    <label class="sw"><input type="checkbox" id="pen"> <span data-t>Penitenza a chi salta in aria</span></label>
+    <label class="sw"><input type="checkbox" id="voce"> <span data-t>La voce dice categoria e penitenza</span></label>
+    <label class="l" for="voceL" data-t>Lingua della voce</label>
+    <select id="voceL"><option value="due">Italiano + English</option><option value="it">Italiano</option><option value="en">English</option></select>
+    <label class="l" for="dur" data-t>Quanto dura la miccia</label>
+    <select id="dur"><option value="c" data-t>Corta: da 15 a 35 secondi</option><option value="m" data-t>Media: da 25 a 55 secondi</option><option value="l" data-t>Lunga: da 40 a 80 secondi</option></select>
+  </div>
+  <p class="conta" id="conta"></p>
+</section>
+
+<section id="vCat" hidden>
+  <div class="eti" data-t>Categoria</div>
+  <div class="carta" id="cat1"></div>
+  <div class="pila">
+    <button class="pri" id="accendi" data-t>Accendi la miccia</button>
+    <button class="sec" id="ripeti">🔊 <span data-t>Ripeti a voce</span></button>
+    <button class="sec" id="cambia" data-t>Cambia categoria</button>
+    <button class="sec" id="casa1" data-t>Torna all'inizio</button>
+  </div>
+</section>
+
+<section id="vTic" class="tic" hidden>
+  <svg class="bomba" id="bomba" viewBox="0 0 200 200" aria-hidden="true"><path d="M118 62c6-22 22-34 44-34" fill="none" stroke="#e2b96a" stroke-width="8" stroke-linecap="round"/><rect x="92" y="48" width="40" height="26" rx="6" fill="#5a2430" stroke="#e2b96a" stroke-width="4"/><circle cx="100" cy="122" r="66" fill="#0d0508" stroke="#e2b96a" stroke-width="5"/><path d="M62 104a44 44 0 0 1 30-30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/><path class="sc" d="m166 10 5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="#ffd84a"/></svg>
+  <p class="passa" data-t>Di' una parola e passa la bomba!</p>
+  <div class="carta" id="cat2"></div>
+  <div class="pila"><button class="sec" id="ferma" data-t>Ferma il giro</button></div>
+</section>
+
+<section id="vBum" hidden>
+  <p class="bumT" data-t>BUM!</p>
+  <p class="chi" data-t>Chi ha la bomba in mano paga pegno.</p>
+  <div class="pen" id="penBox"></div>
+  <div class="pila">
+    <button class="pri" id="nuovo" data-t>Nuovo giro</button>
+    <button class="sec" id="altraPen" data-t>Un'altra penitenza</button>
+    <button class="sec" id="casa2" data-t>Torna all'inizio</button>
+  </div>
+</section>
+</main>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const QS=new URLSearchParams(location.search);
+/* ?prova=1 accorcia la miccia a pochi secondi, ?muto=1 spegne suoni e voce: servono solo per le prove */
+const PROVA=QS.get('prova')==='1',MUTO=QS.get('muto')==='1';
+const KEY='bomba-2027';
+
+/* ---------- categorie: [italiano, inglese, 1 = piccante] ---------- */
+const C=[
+["Cose che trovi in cucina","Things you find in a kitchen"],
+["Scuse per arrivare in ritardo","Excuses for being late"],
+["Cose che si dicono a Capodanno","Things people say on New Year's Eve"],
+["Buoni propositi che nessuno mantiene","New Year's resolutions nobody keeps"],
+["Cose che fa un lupo","Things a wolf does"],
+["Cose che trovi in un villaggio","Things you find in a village"],
+["Animali con quattro zampe","Four-legged animals"],
+["Cose rosse","Red things"],
+["Cose che porti in spiaggia","Things you take to the beach"],
+["Città italiane","Italian cities"],
+["Cose che si mangiano a Natale","Things people eat at Christmas"],
+["Cose che perdi sempre","Things you always lose"],
+["Cose che fai appena sveglio","Things you do as soon as you wake up"],
+["Mestieri","Jobs"],
+["Cose che trovi in una borsa","Things you find in a handbag"],
+["Cose che fanno rumore","Things that make noise"],
+["Gusti di gelato","Ice cream flavours"],
+["Marche di automobili","Car brands"],
+["Cantanti famosi","Famous singers"],
+["Personaggi dei cartoni animati","Cartoon characters"],
+["Cose che ti fanno arrabbiare quando guidi","Things that make you angry when you drive"],
+["Cose che trovi in bagno","Things you find in a bathroom"],
+["Sport","Sports"],
+["Cose che puzzano","Things that stink"],
+["Frutta e verdura","Fruit and vegetables"],
+["Tipi di pasta","Types of pasta"],
+["Cose che si rompono sempre","Things that always break"],
+["Cose che costano troppo","Things that cost too much"],
+["Cocktail e bevande alcoliche","Cocktails and alcoholic drinks"],
+["Cose che si fanno a una festa","Things people do at a party"],
+["Cose che trovi in frigo dopo le feste","Things in the fridge after the holidays"],
+["Regali brutti","Terrible gifts"],
+["Film famosi","Famous films"],
+["Cose gialle","Yellow things"],
+["Paesi del mondo","Countries of the world"],
+["Cose che non diresti mai a tua suocera","Things you'd never say to your mother-in-law"],
+["Cose che dici al cane o al gatto","Things you say to your dog or cat"],
+["Cose che non mancano mai in valigia","Things that are always in your suitcase"],
+["Cose che si comprano e non si usano mai","Things people buy and never use"],
+["Motivi per litigare a tavola","Reasons to argue at the dinner table"],
+["Cose che dici dopo troppi bicchieri","Things you say after too many drinks",1],
+["Modi per dire che sei ubriaco","Ways of saying you're drunk",1],
+["Cose che si fanno di nascosto","Things people do in secret",1],
+["Cose che fai quando nessuno ti guarda","Things you do when nobody's watching",1],
+["Parti del corpo","Body parts",1],
+["Cose che si gonfiano","Things that swell up",1],
+["Cose da non fare al primo appuntamento","Things not to do on a first date",1],
+["Posti dove ci si bacia","Places where people kiss",1],
+["Nomignoli tra innamorati","Pet names between lovers",1],
+["Cose che ci si toglie","Things you take off",1],
+["Scuse per dire «stasera no»","Excuses for saying \"not tonight\"",1],
+["Frasi per rimorchiare","Pick-up lines",1],
+["Cose che si fanno in due","Things you do as a couple",1],
+["Cose che trovi in camera da letto","Things you find in a bedroom",1],
+["Posti strani dove farlo","Unusual places to do it",1],
+["Motivi per lasciare qualcuno","Reasons to dump someone",1],
+["Cose che non si dicono a letto","Things you shouldn't say in bed",1],
+["Cose dure","Hard things",1],
+["Cose che vibrano","Things that vibrate",1],
+["Cose lunghe","Long things",1],
+["Cose che si leccano","Things you lick",1],
+["Cose bagnate","Wet things",1],
+["Cose che si fanno sotto le coperte","Things people do under the covers",1],
+["Cose che nascondi ai tuoi genitori","Things you hide from your parents",1],
+["Capi di biancheria intima","Types of underwear",1],
+["Cose che si fanno al buio","Things people do in the dark",1],
+["Bugie che si dicono al partner","Lies people tell their partner",1],
+["Rumori che arrivano dalla stanza accanto","Noises coming from the room next door",1],
+["Complimenti da fare a letto","Compliments to pay in bed",1],
+["Cose che fai solo dopo mezzanotte","Things you only do after midnight",1]
+];
+/* ---------- penitenze: [italiano, inglese] ---------- */
+const P=[
+["Bevi un sorso.","Take a sip."],
+["Fai un brindisi in rima.","Make a toast that rhymes."],
+["Ulula alla luna, con convinzione.","Howl at the moon, and mean it."],
+["Parla con un accento straniero fino al prossimo scoppio.","Speak with a foreign accent until the next explosion."],
+["Imita un altro abitante: il villaggio deve indovinare chi è.","Imitate another villager: the village has to guess who."],
+["Racconta la tua figuraccia del 2026.","Tell us your most embarrassing moment of 2026."],
+["Scegli un compagno di brindisi: bevete insieme.","Pick a toasting partner: you drink together."],
+["Canta il ritornello di una canzone scelta dal villaggio.","Sing the chorus of a song chosen by the village."],
+["Fino al prossimo scoppio chiama tutti «Eccellenza».","Until the next explosion, address everyone as \"Your Excellency\"."],
+["Balla dieci secondi senza musica.","Dance for ten seconds with no music."],
+["Dichiara il tuo buon proposito per il 2027.","Announce your New Year's resolution for 2027."],
+["Fai un complimento sincero a chi sta alla tua sinistra.","Pay a sincere compliment to the person on your left."],
+["Di' tre parole della categoria in cinque secondi, oppure bevi.","Say three words from the category in five seconds, or drink."],
+["Racconta il tuo primo bacio in dieci parole.","Describe your first kiss in ten words."],
+["Fai il verso di un animale scelto dal villaggio.","Make the sound of an animal chosen by the village."],
+["Il villaggio ti fa una domanda: rispondi sinceramente oppure bevi.","The village asks you one question: answer honestly or drink."]
+];
+const EN={"Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","La bomba del villaggio":"The village bomb","La voce dice una categoria. Di' una parola e passa il telefono, prima che scoppi.":"The voice calls a category. Say a word and pass the phone on, before it blows.","Estrai la categoria":"Draw a category","Come si gioca":"How to play","Mettetevi in cerchio. Alzate al massimo il volume del telefono e togliete il silenzioso.":"Sit in a circle. Turn the phone volume all the way up and switch off silent mode.","Premi «Estrai la categoria»: la voce la dice a tutti.":"Tap \"Draw a category\": the voice calls it out to everyone.","Premi «Accendi la miccia». Chi ha il telefono dice una parola della categoria e lo passa a sinistra.":"Tap \"Light the fuse\". Whoever holds the phone says a word from the category and passes it to the left.","Vietato ripetere una parola già detta. Finché non ti viene in mente niente, la bomba resta a te.":"No repeating a word already said. Until you think of one, the bomb stays with you.","Quando scoppia, chi ha il telefono in mano paga pegno. Il giro dopo riparte da lui.":"When it blows, whoever is holding the phone takes the dare. The next round starts from them.","Anche le categorie piccanti":"Include the spicy categories","Penitenza a chi salta in aria":"A dare for whoever gets blown up","La voce dice categoria e penitenza":"The voice reads the category and the dare","Lingua della voce":"Voice language","Quanto dura la miccia":"How long the fuse lasts","Corta: da 15 a 35 secondi":"Short: 15 to 35 seconds","Media: da 25 a 55 secondi":"Medium: 25 to 55 seconds","Lunga: da 40 a 80 secondi":"Long: 40 to 80 seconds","Categoria":"Category","Accendi la miccia":"Light the fuse","Ripeti a voce":"Say it again","Cambia categoria":"Change category","Torna all'inizio":"Back to start","Di' una parola e passa la bomba!":"Say a word and pass the bomb!","Ferma il giro":"Stop this round","BUM!":"BOOM!","Chi ha la bomba in mano paga pegno.":"Whoever is holding the bomb takes the dare.","Nuovo giro":"New round","Un'altra penitenza":"Another dare","Penitenza":"Dare"};
+let S={lang:'',picc:true,pen:true,voce:true,voceL:'due',dur:'m',usate:[],giri:0};
+const DUR={c:[15,35],m:[25,55],l:[40,80]};
+const T=s=>S.lang==='en'&&EN[s]||s;
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function carica(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}}
+const rnd=n=>Math.floor(Math.random()*n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat=null,penC=null,fine=0,tTic=0,inCorso=false,pari=false,blocco=null;
+
+function lingua(){
+  document.documentElement.lang=S.lang;
+  for(const e of document.querySelectorAll('[data-t]')){e._o??=e.innerHTML;e.innerHTML=T(e._o)}
+  $('lIt').setAttribute('aria-pressed',S.lang!=='en');$('lEn').setAttribute('aria-pressed',S.lang==='en');
+  document.title=T('La bomba del villaggio');
+  disegna();
+}
+function mostra(v){for(const s of['vCasa','vCat','vTic','vBum'])$(s).hidden=s!==v;window.scrollTo(0,0)}
+const dueLingue=(x,clA,clB)=>{const a=S.lang==='en'?1:0;return `<div class="${clA}">${esc(x[a])}</div><div class="${clB}">${esc(x[1-a])}</div>`};
+function restano(){return C.filter((c,i)=>(S.picc||!c[2])&&!S.usate.includes(i)).length}
+function disegna(){
+  $('picc').checked=S.picc;$('pen').checked=S.pen;$('voce').checked=S.voce;$('voceL').value=S.voceL;$('dur').value=S.dur;
+  $('conta').textContent=S.lang==='en'?`Rounds played: ${S.giri} · Categories left: ${restano()}`:`Giri fatti: ${S.giri} · Categorie rimaste: ${restano()}`;
+  if(cat){$('cat1').innerHTML=dueLingue(cat,'a','b');$('cat2').innerHTML=dueLingue(cat,'a','b')}
+  $('penBox').hidden=!penC;
+  if(penC)$('penBox').innerHTML=`<small>${T('Penitenza')}</small>`+dueLingue(penC,'a','b');
+}
+
+/* ---------- suoni, voce, vibrazione ---------- */
+let actx=null;
+function audio(){
+  if(MUTO)return null;
+  if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)try{actx=new A()}catch(e){}}
+  if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
+  return actx;
+}
+document.addEventListener('pointerdown',audio,true);
+function tic(alto){
+  const a=audio();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
+  o.type='square';o.frequency.value=alto?1250:900;
+  g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+.08);
+}
+function scoppio(){
+  const a=audio();if(!a)return;
+  const t=a.currentTime,n=a.sampleRate*1.6,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+  s.buffer=buf;f.type='lowpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(90,t+1.3);
+  g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);
+  s.connect(f).connect(g).connect(a.destination);s.start(t);
+  const o=a.createOscillator(),g2=a.createGain();
+  o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(35,t+.9);
+  g2.gain.setValueAtTime(.9,t);g2.gain.exponentialRampToValueAtTime(.001,t+1);
+  o.connect(g2).connect(a.destination);o.start(t);o.stop(t+1.05);
+}
+function vibra(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+function zitto(){if('speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}}
+function dici(testo,lin){
+  if(MUTO||!S.voce||!('speechSynthesis' in window))return;
+  try{const u=new SpeechSynthesisUtterance(testo);u.lang=lin==='en'?'en-GB':'it-IT';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+function parla(x,preIt,preEn){
+  zitto();
+  if(S.voceL!=='en')dici(preIt+x[0],'it');
+  if(S.voceL!=='it')dici(preEn+x[1],'en');
+}
+async function sveglio(si){
+  try{
+    if(si&&navigator.wakeLock&&!blocco){blocco=await navigator.wakeLock.request('screen');blocco.addEventListener('release',()=>{blocco=null})}
+    else if(!si&&blocco){blocco.release();blocco=null}
+  }catch(e){}
+}
+
+/* ---------- fuochi ---------- */
+const FERMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let scie=[],giro=0;
+function fuochi(){
+  if(FERMO)return;
+  const cv=$('cielo'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1);
+  cv.width=W*k;cv.height=H*k;
+  for(let i=0;i<7;i++){
+    const x=W*(.15+Math.random()*.7),y=H*(.12+Math.random()*.5),col=['#ffd84a','#ff9a6b','#d8453a','#fff3c9'][i%4],v=2.6+Math.random()*2.6;
+    for(let j=0;j<30;j++){const a=j/30*Math.PI*2,q=v*(j%2?.62:1);scie.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,t:-i*6,col})}
+  }
+  if(!giro)giro=requestAnimationFrame(passo);
+}
+function passo(){
+  const cv=$('cielo'),c=cv.getContext('2d'),k=cv.width/innerWidth;
+  c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,innerWidth,innerHeight);c.lineWidth=3;c.lineCap='round';
+  for(const p of scie){
+    if(++p.t<0)continue;
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.035;
+    c.globalAlpha=Math.max(0,1-p.t/70);c.strokeStyle=p.col;
+    c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*5,p.y-p.vy*5);c.stroke();
+  }
+  scie=scie.filter(p=>p.t<70);
+  giro=scie.length?requestAnimationFrame(passo):0;
+  if(!giro)c.clearRect(0,0,innerWidth,innerHeight);
+}
+
+/* ---------- il gioco ---------- */
+function estrai(){
+  let pool=C.map((c,i)=>i).filter(i=>(S.picc||!C[i][2])&&!S.usate.includes(i));
+  if(!pool.length){S.usate=[];pool=C.map((c,i)=>i).filter(i=>S.picc||!C[i][2])}
+  const i=pool[rnd(pool.length)];S.usate.push(i);cat=C[i];penC=null;
+  salva();disegna();mostra('vCat');
+  parla(cat,'Categoria: ','Category: ');
+}
+function accendi(){
+  if(!cat||inCorso)return;
+  audio();zitto();
+  const[lo,hi]=PROVA?[3,5]:DUR[S.dur]||DUR.m;
+  fine=performance.now()+(lo+Math.random()*(hi-lo))*1000;
+  inCorso=true;mostra('vTic');sveglio(true);batti();
+}
+function batti(){
+  clearTimeout(tTic);
+  if(!inCorso)return;
+  const resto=fine-performance.now();
+  if(resto<=0){bum();return}
+  pari=!pari;tic(pari);vibra(35);
+  const b=$('bomba');b.classList.add('t');document.body.classList.toggle('tac',pari);
+  setTimeout(()=>b.classList.remove('t'),110);
+  /* fino a 8 secondi dalla fine il ticchettio è regolare, poi accelera */
+  const passo=resto>8000?850:190+resto/8000*660;
+  tTic=setTimeout(batti,Math.min(passo,resto));
+}
+function pesca(){
+  let p;do{p=P[rnd(P.length)]}while(penC&&p[0]===penC[0]);
+  penC=p;
+}
+function bum(){
+  inCorso=false;clearTimeout(tTic);sveglio(false);
+  S.giri++;salva();
+  document.body.classList.remove('tac');document.body.classList.remove('bum');void document.body.offsetWidth;document.body.classList.add('bum');
+  scoppio();vibra([500,120,500,120,900]);fuochi();
+  if(S.pen)pesca();else penC=null;
+  disegna();mostra('vBum');
+  if(S.pen)setTimeout(()=>{if(!inCorso&&penC)parla(penC,'Bum! Penitenza: ','Boom! Dare: ')},1500);
+}
+function ferma(){inCorso=false;clearTimeout(tTic);sveglio(false);document.body.classList.remove('tac');mostra('vCat')}
+function casa(){inCorso=false;clearTimeout(tTic);sveglio(false);zitto();document.body.classList.remove('tac');disegna();mostra('vCasa')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&inCorso)batti()});
+
+/* ---------- eventi ---------- */
+$('via').onclick=estrai;
+$('nuovo').onclick=estrai;
+$('cambia').onclick=estrai;
+$('accendi').onclick=accendi;
+$('ripeti').onclick=()=>{if(cat)parla(cat,'Categoria: ','Category: ')};
+$('ferma').onclick=ferma;
+$('casa1').onclick=casa;$('casa2').onclick=casa;
+$('altraPen').onclick=()=>{pesca();disegna();parla(penC,'Penitenza: ','Dare: ')};
+$('picc').onchange=e=>{S.picc=e.target.checked;salva();disegna()};
+$('pen').onchange=e=>{S.pen=e.target.checked;salva()};
+$('voce').onchange=e=>{S.voce=e.target.checked;salva()};
+$('voceL').onchange=e=>{S.voceL=e.target.value;salva()};
+$('dur').onchange=e=>{S.dur=e.target.value;salva()};
+$('lIt').onclick=()=>{S.lang='it';salva();lingua()};
+$('lEn').onclick=()=>{S.lang='en';salva();lingua()};
+
+carica();
+if(!S.lang)S.lang=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en';
+lingua();
+}
+</script>
+</body>
+</html>
