@@ -3,107 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tombola</title>
-<meta name="description" content="Tombola da giocare in gruppo con i telefoni: un telefono fa da tabellone, ognuno segna i numeri sulle sue cartelle e il tabellone vede i premi.">
+<title>Il Tombolone di Capodanno</title>
+<meta name="theme-color" content="#213a7a">
+<meta property="og:title" content="Il Tombolone di Capodanno 2027">
+<meta property="og:description" content="Prendi le tue cartelle sul telefono e segna i numeri.">
+<meta name="description" content="Tombola di Capodanno da giocare in gruppo con i telefoni: un telefono fa da tabellone, ognuno segna i numeri sulle sue cartelle e il tabellone vede i premi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#c8102e,#3b0910);--bg2:light-dark(#a50d26,#2a060b);
---card:light-dark(#fffdf8,#1d1a19);--ink:light-dark(#1a1414,#f5eeee);--on:#fff;
---line:light-dark(#e3d6d6,#3a3232);--gold:#ffc72c;--mute:light-dark(#7a6a6a,#a99a9a);--chip:#c8102e}
+:root{color-scheme:dark;--notte:#0b1a3a;--notte2:#213a7a;--fondo:#132650;--oro:#e9b949;--oro2:#f6dc92;--bruno:#8a5f12;
+--crema:#fbf7ee;--ink:#16233f;--mute:#596178;--casella:#efe6d2;--fuoco:#b93a1f;--on:#fff;--tit:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,.big{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,9vw,52px)}
-h2{font-size:22px}
-main{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+body{margin:0;background:var(--notte) radial-gradient(130% 620px at 50% 0,var(--notte2),var(--notte)) no-repeat;color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:var(--tit);font-weight:800;font-style:italic;line-height:1.08;margin:0}
+h1{font-size:28px;color:var(--oro2)}
+h2{font-size:25px;color:var(--oro2)}
+main{position:relative;max-width:860px;margin:0 auto;padding:16px 16px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.stato{font-size:14px;background:var(--bg2);padding:6px 12px;border-radius:99px}
+.casa header{display:none}
+.stato{font-size:14px;background:rgba(6,14,34,.6);padding:6px 12px;border-radius:99px}
 .stato::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbb;margin-right:7px}
 .stato.ok::before{background:#5fe08a}
-.stato.ko::before{background:var(--gold)}
+.stato.ko::before{background:var(--oro)}
 button,input,select{font:inherit;font-size:16px}
-button{min-height:44px;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--card);color:var(--ink)}
-button.pri{background:var(--gold);color:#1a1414}
-button.sec{background:transparent;color:var(--on);border:2px solid rgba(255,255,255,.55)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input,select{min-height:44px;border-radius:12px;border:0;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
+button{min-height:44px;border:0;border-radius:14px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--crema);color:var(--ink)}
+button.pri{background:linear-gradient(#f8e3a4,var(--oro));color:#2a1c02;box-shadow:0 4px 0 #a87a1c}
+button.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #a87a1c}
+button.sec{background:transparent;color:var(--oro2);border:1.5px solid rgba(233,185,73,.6)}
+button:disabled{cursor:default}
+button.pri:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select{min-height:48px;border-radius:12px;border:2px solid var(--oro);padding:8px 12px;background:var(--crema);color:var(--ink);width:100%;color-scheme:light}
+input::placeholder{color:#7d8291}
 #codice{text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px}
 label{display:block;font-weight:700;margin:14px 0 6px}
-.scelta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
-.scelta button{text-align:left;padding:20px;min-height:140px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
-.scelta button b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:26px}
-.scelta button span{font-weight:500;color:var(--mute)}
-.pan{background:var(--bg2);border-radius:18px;padding:16px;margin:14px 0}
+/* copertina */
+.cop{text-align:center;margin:0 -16px}
+.cop svg{display:block;width:100%;height:auto}
+.cop .data{color:var(--oro);font-weight:800;font-size:17px;margin:-4px 0 0}
+.cop .big{font-size:clamp(50px,14.5vw,96px);color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.cop p{max-width:34em;margin:10px auto 0;padding:0 20px}
+.fuochi .f{transform-box:fill-box;transform-origin:center;animation:sboccia 5s ease-out infinite}
+@keyframes sboccia{0%{transform:scale(.15);opacity:0}14%{transform:scale(1);opacity:1}70%{opacity:.85}100%{transform:scale(1.06);opacity:.25}}
+.scelta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.scelta button{position:relative;text-align:left;padding:18px 20px;min-height:112px;display:grid;grid-template-columns:76px 1fr;gap:4px 16px;align-content:center;align-items:center;border-radius:6px;border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-8px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.scelta button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.scelta svg{grid-row:1/3;width:76px;height:76px}
+.scelta b{font-family:var(--tit);font-style:italic;font-weight:800;font-size:24px;line-height:1.1;align-self:end}
+.scelta span{font-weight:700;font-size:15px;line-height:1.35;color:var(--mute);align-self:start}
+.falo{display:block;width:150px;margin:26px auto 0}
+.falo .fi{transform-box:fill-box;transform-origin:50% 100%;animation:fiamma 1.1s ease-in-out infinite alternate}
+.falo .fi:nth-child(2n){animation-duration:.8s}
+@keyframes fiamma{from{transform:scale(1,.9) skewX(-3deg)}to{transform:scale(.95,1.06) skewX(3deg)}}
+.auguri{text-align:center;font-family:var(--tit);font-style:italic;font-weight:800;font-size:30px;color:var(--oro);margin:6px 0 0}
+/* pannelli */
+.pan{background:rgba(6,14,34,.5);border:1px solid rgba(233,185,73,.45);border-radius:18px;padding:16px;margin:14px 0}
 .riga{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .riga>*{flex:1 1 auto}
-.nota{font-size:14px;opacity:.85;margin:8px 0 0}
+.nota{font-size:14px;color:#d5dcec;margin:8px 0 0}
 .sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:10px 0 0}
-.sw input{width:24px;height:24px;min-height:0;accent-color:var(--gold);flex:none}
+.sw input{width:24px;height:24px;min-height:0;accent-color:var(--oro);flex:none}
 /* cartelle */
-.cart{background:var(--card);color:var(--ink);border-radius:16px;padding:10px;margin:14px 0;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.cart h3{margin:2px 4px 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
-.cart h3 em{font-style:normal;color:var(--chip);font-weight:800}
+.cart{background:var(--crema);color:var(--ink);border-radius:8px;border:2px solid var(--oro);padding:10px;margin:18px 0;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cart h3{margin:2px 4px 8px;font:italic 800 19px/1.2 var(--tit);display:flex;justify-content:space-between;gap:8px}
+.cart h3 em{color:var(--fuoco)}
 .griglia{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
-.c{aspect-ratio:1/1.15;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:clamp(15px,4.6vw,24px);background:light-dark(#f4ecec,#2a2525);border:0;padding:0;min-height:0;color:var(--ink)}
-.c.v{background:transparent}
-.c.x{background:var(--chip);color:#fff;border-radius:50%;transform:scale(.92)}
+.c{aspect-ratio:1/1.15;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:clamp(16px,4.8vw,26px);background:var(--casella);border:0;padding:0;min-height:0;color:var(--ink)}
+.c.v{background:repeating-linear-gradient(135deg,rgba(185,138,46,.2) 0 1px,transparent 1px 6px)}
+.c.x,.blk .n div.x{background:radial-gradient(circle at 35% 28%,#d9582f,var(--fuoco) 70%);color:#fff;border-radius:50%;box-shadow:0 0 0 2px var(--oro)}
+.c.x{transform:scale(.9)}
 .vinti{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.vinti i{font-style:normal;font-weight:800;font-size:14px;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px}
+.vinti i{font-style:normal;font-weight:800;font-size:14px;background:var(--oro);color:#2a1c02;border-radius:99px;padding:2px 10px}
 /* tabellone */
 .cod{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cod .big{font-size:40px;letter-spacing:.12em;color:var(--gold)}
-.palla{border-radius:50%;background:var(--gold);color:#1a1414;display:grid;place-items:center;font-family:"Alfa Slab One",Georgia,serif;flex:none;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12);width:min(46vw,190px);height:min(46vw,190px);font-size:min(22vw,92px)}
-.palla.vuota{background:rgba(255,255,255,.18);color:var(--on)}
+.cod .big{font-size:40px;font-style:normal;letter-spacing:.12em;color:var(--oro)}
+.palla{--d:min(54vw,220px);width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;flex:none;font:800 calc(var(--d)*.37)/1 Nunito,sans-serif;color:var(--ink);
+background:radial-gradient(circle,#fffdf6 0 41%,#c08d27 41.6% 43%,transparent 43.6%),radial-gradient(circle at 32% 24%,#fff3c9,var(--oro) 42%,#a5741a 100%);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 60px rgba(233,185,73,.28)}
+.palla.vuota{color:#a5741a}
+.palla.esce{animation:esce .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes esce{from{transform:translateY(-40px) rotate(-150deg) scale(.4)}}
+.ult{display:flex;gap:8px;justify-content:center;min-height:38px;align-items:center}
+.ult i{font-style:normal;font-weight:800;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--fondo);border:1.5px solid var(--oro);color:var(--oro2)}
 .estr{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.estr button.pri{font-size:22px;padding:16px 34px;min-height:64px}
-.tab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.blk{background:var(--card);color:var(--ink);border-radius:14px;padding:6px 6px 8px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.estr button.pri{font:italic 800 30px/1 var(--tit);padding:16px 54px;min-height:68px;border-radius:99px}
+.tab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.blk{background:var(--crema);color:var(--ink);border-radius:8px;border:2px solid var(--oro);padding:6px 6px 8px;box-shadow:0 5px 14px rgba(0,0,0,.3)}
 .blk h4{margin:0 3px 5px;font-size:13px;display:flex;justify-content:space-between;gap:6px;color:var(--mute)}
-.blk h4 em{font-style:normal;font-weight:800;color:var(--chip)}
-.blk .n{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
-.blk .n div{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,3.6vw,19px);color:var(--mute);border-radius:6px;background:light-dark(#f4ecec,#2a2525)}
-.blk .n div.x{background:var(--chip);color:#fff;border-radius:50%}
-.blk .n div.u{background:var(--gold);color:#1a1414;border-radius:50%}
-.premi{display:grid;gap:6px;margin-top:10px}
-.premi button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:rgba(255,255,255,.1);color:var(--on);font-weight:700}
-.premi button b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400}
-.premi button.si{background:var(--gold);color:#1a1414}
+.blk h4 em{font-style:normal;font-weight:800;color:var(--fuoco)}
+.blk .n{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.blk .n div{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,3.6vw,22px);color:var(--mute);border-radius:6px;background:var(--casella)}
+.blk .n div.u{background:radial-gradient(circle at 35% 28%,#fbe9b4,var(--oro));color:#2a1c02;border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
+.premi{display:grid;gap:7px;margin-top:10px}
+.premi button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.08);color:#d5dcec;font-weight:700}
+.premi button b{font:italic 800 19px/1.2 var(--tit);color:var(--oro2)}
+.premi button.si{background:linear-gradient(#f8e3a4,var(--oro));color:#2a1c02}
+.premi button.si b{color:#2a1c02}
 .gioc{display:grid;gap:8px;margin-top:10px}
-.g{background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px}
+.g{background:var(--crema);color:var(--ink);border-radius:10px;padding:10px 12px}
 .g .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .g .t b{font-size:18px;overflow-wrap:anywhere}
-.g .t em{font-style:normal;font-weight:800;color:var(--chip);white-space:nowrap}
+.g .t em{font-style:normal;font-weight:800;color:var(--fuoco);white-space:nowrap}
 .g .s{font-size:14px;color:var(--mute)}
-.g .w{font-size:14px;font-weight:800;color:#b25b00;margin-top:2px}
-.barra{height:8px;border-radius:99px;background:light-dark(#f0e4e4,#2a2525);margin-top:6px;overflow:hidden}
-.barra span{display:block;height:100%;background:var(--chip);border-radius:99px}
-.vuoto{opacity:.8;font-size:15px;margin:8px 0 0}
+.g .w{font-size:14px;font-weight:800;color:#97470a;margin-top:2px}
+.barra{height:8px;border-radius:99px;background:#e6dbc2;margin-top:6px;overflow:hidden}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--fuoco),var(--oro));border-radius:99px}
+.vuoto{color:#d5dcec;font-size:15px;margin:8px 0 0}
 /* avvisi */
-#toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:var(--gold);color:#1a1414;font-family:"Alfa Slab One",Georgia,serif;font-size:clamp(40px,13vw,72px);padding:18px 34px;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:.25s;z-index:9;text-align:center;max-width:92vw}
+#cielo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#toast{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:var(--notte);border:3px solid var(--oro);color:var(--oro);font:italic 800 clamp(40px,13vw,76px)/1.1 var(--tit);padding:16px 34px 20px;border-radius:16px;box-shadow:0 12px 50px rgba(0,0,0,.6);transition:.25s;z-index:9;text-align:center;max-width:92vw}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#toast small{display:block;font:800 17px Nunito,sans-serif}
-dialog{border:0;border-radius:18px;padding:20px;max-width:340px;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+#toast small{display:block;font:800 18px/1.3 Nunito,sans-serif;color:#fff;margin-top:6px}
+dialog{border:2px solid var(--oro);border-radius:14px;padding:20px;max-width:340px;background:var(--crema);color:var(--ink)}
+dialog::backdrop{background:rgba(4,9,24,.7)}
 dialog .riga{margin-top:16px}
+dialog button:not(.pri){background:var(--casella)}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="casa">
 <main>
 <header>
-  <h1>Tombola</h1>
+  <h1>Il Tombolone</h1>
   <span id="stato" class="stato" hidden></span>
 </header>
 
 <section id="vInizio">
+  <div class="cop">
+    <svg id="fuochi" class="fuochi" viewBox="0 0 400 150" aria-hidden="true"></svg>
+    <div class="data">Capodanno 2027</div>
+    <div class="big" role="heading" aria-level="1">Il Tombolone</div>
   <p>Un telefono fa da <b>tabellone</b> ed estrae i numeri. Tutti gli altri prendono le <b>cartelle</b> sul proprio telefono e segnano i numeri che sentono.</p>
-  <div class="scelta">
-    <button id="goGioca"><b>Gioco con le cartelle</b><span>Prendo da 1 a 6 cartelle e segno i numeri</span></button>
-    <button id="goTab"><b>Faccio il tabellone</b><span>Estraggo i numeri e vedo i premi di tutti (un solo telefono)</span></button>
   </div>
+  <div class="scelta">
+    <button id="goGioca"><svg viewBox="0 0 76 76" aria-hidden="true"><g transform="rotate(-8 38 38)"><rect x="5" y="17" width="66" height="44" rx="4" fill="#16233f"/><g fill="#fbf7ee"><rect x="10" y="22" width="12" height="10" rx="2"/><rect x="38" y="22" width="12" height="10" rx="2"/><rect x="24" y="34" width="12" height="10" rx="2"/><rect x="52" y="34" width="14" height="10" rx="2"/><rect x="10" y="46" width="12" height="10" rx="2"/></g><circle cx="59" cy="27" r="6" fill="#e9b949"/><circle cx="16" cy="39" r="6" fill="#b93a1f"/><circle cx="44" cy="51" r="6" fill="#b93a1f"/></g></svg><b>Gioco con le cartelle</b><span>Prendo da 1 a 6 cartelle e segno i numeri</span></button>
+    <button id="goTab"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" fill="#e9b949"/><path d="M38 71a33 33 0 0 0 28-50A38 38 0 0 1 14 61a33 33 0 0 0 24 10Z" fill="#b98a2e"/><circle cx="38" cy="38" r="20" fill="#fffdf6"/><text x="38" y="47" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="25" fill="#16233f">27</text></svg><b>Faccio il tabellone</b><span>Estraggo i numeri e vedo i premi di tutti (un solo telefono)</span></button>
+  </div>
+  <svg class="falo" viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="102" rx="56" ry="6" fill="#050d20"/><path class="fi" d="M75 4c6 20 32 32 26 58-3 14-14 20-26 20s-25-7-26-22c-1-14 10-18 12-30 5 4 7 9 7 14 7-9 10-24 7-40Z" fill="#c0492b"/><path class="fi" d="M77 28c3 14 18 22 14 38-2 10-9 15-17 15s-16-6-15-16c1-9 8-12 9-20 3 3 4 6 4 9 4-7 6-16 5-26Z" fill="#e9b949"/><path class="fi" d="M75 52c2 8 9 11 7 19-1 6-4 9-8 9s-8-3-7-9c0-6 7-10 8-19Z" fill="#fdf0c4"/><path d="M28 74h94c-3 17-20 25-47 25s-44-8-47-25Z" fill="#33415f"/><path d="M28 74h94l-1.500 6H29.500Z" fill="#55668c"/><path d="m45 94-8 12M105 94l8 12" stroke="#33415f" stroke-width="5" stroke-linecap="round"/></svg>
+  <p class="auguri">Buon 2027!</p>
 </section>
 
 <section id="vNuovo" hidden>
@@ -137,6 +174,7 @@ dialog .riga{margin-top:16px}
   </div>
   <div class="pan estr">
     <div id="tPalla" class="palla vuota">–</div>
+    <div id="tUlt" class="ult" aria-label="Numeri usciti prima"></div>
     <div id="tConta">Nessun numero estratto</div>
     <button class="pri" id="estrai">Estrai</button>
     <div class="riga" style="width:100%"><button class="sec" id="annulla">Annulla l'ultimo</button><button class="sec" id="nuova">Nuova partita</button></div>
@@ -159,14 +197,15 @@ dialog .riga{margin-top:16px}
 </section>
 </main>
 
-<div id="toast"></div>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
 <dialog id="dlg"><p id="dlgTxt"></p><div class="riga"><button id="dlgNo">No</button><button class="pri" id="dlgSi">Sì</button></div></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='tombola-v2';
+const KEY='tombolone-2027';
 const BROKER='wss://broker.hivemq.com:8884/mqtt';
 const RADICE='tombola-mb89/v1/';
 const NOMI=['','','Ambo','Terno','Quaterna','Cinquina','Tombola'];
@@ -234,8 +273,42 @@ let tt;
 function avviso(t,s){const e=$('toast');e.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
 function vibra(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 
+/* ---------- fuochi d'artificio ---------- */
+const FERMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{ /* quelli disegnati in copertina, come sul menù della serata */
+  const raggi=(cx,cy,r,n,col,rit)=>{let h='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,l=i%2===0,x=k=>(cx+Math.cos(a)*k).toFixed(1),y=k=>(cy+Math.sin(a)*k).toFixed(1),A=r*(l?.3:.42),B=r*(l?1:.7);
+    h+=`<line x1="${x(A)}" y1="${y(A)}" x2="${x(B)}" y2="${y(B)}" stroke="${col}" stroke-width="${l?2:1.4}" stroke-linecap="round"/>`+(l?`<circle cx="${x(r+5)}" cy="${y(r+5)}" r="2" fill="${col}"/>`:'')}
+    return `<g class="f" style="animation-delay:${rit}s">${h}</g>`};
+  const stelle=[[24,22,3],[128,20,4],[272,18,4],[378,26,3],[14,104,4],[388,112,4],[150,128,3],[252,130,3]].map(([x,y,s])=>`<path d="M${x} ${y-s}l${s*.3} ${s*.7} ${s*.7} ${s*.3} ${-s*.7} ${s*.3} ${-s*.3} ${s*.7} ${-s*.3} ${-s*.7} ${-s*.7} ${-s*.3} ${s*.7} ${-s*.3}Z" fill="#f6dc92"/>`).join('');
+  $('fuochi').innerHTML=stelle+raggi(200,74,58,28,'#e9b949',-1)+raggi(88,82,38,22,'#ff9a6b',-2.6)+raggi(314,80,38,22,'#a9c4ff',-3.8)+raggi(36,58,20,16,'#f6dc92',-.4)+raggi(364,62,20,16,'#f6dc92',-4.4);
+}
+let scie=[],giro=0;
+function fuochi(l){
+  if(FERMO)return;
+  const cv=$('cielo'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),n=l>=6?14:l;
+  cv.width=W*k;cv.height=H*k;
+  for(let i=0;i<n;i++){
+    const x=W*(.12+Math.random()*.76),y=H*(.1+Math.random()*.5),col=['#e9b949','#ff9a6b','#a9c4ff','#fff3c9'][i%4],v=2.4+Math.random()*2.4;
+    for(let j=0;j<34;j++){const a=j/34*Math.PI*2,q=v*(j%2?.62:1);scie.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,t:-i*(l>=6?15:9),col})}
+  }
+  if(!giro)giro=requestAnimationFrame(passo);
+}
+function passo(){
+  const cv=$('cielo'),c=cv.getContext('2d'),k=cv.width/innerWidth;
+  c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,innerWidth,innerHeight);c.lineWidth=2.4;c.lineCap='round';
+  for(const p of scie){
+    if(++p.t<0)continue;
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.035;
+    c.globalAlpha=Math.max(0,1-p.t/75);c.strokeStyle=p.col;
+    c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*5,p.y-p.vy*5);c.stroke();
+  }
+  scie=scie.filter(p=>p.t<75);
+  giro=scie.length?requestAnimationFrame(passo):0;
+  if(!giro)c.clearRect(0,0,innerWidth,innerHeight);
+}
+
 /* ---------- viste ---------- */
-function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;window.scrollTo(0,0)}
+function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;document.body.classList.toggle('casa',v==='vInizio');window.scrollTo(0,0)}
 function vai(){
   if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
   else if(S.ruolo==='gioca'&&S.cartelle.length){mostra('vGioco');disegnaGioco()}
@@ -316,7 +389,7 @@ function controllaPremio(daTocco){
     S.premio=l;
     if(l>=2){
       const gia=S.vinti[l]&&S.vinti[l].pid!==S.pid?'Già fatto da '+(S.vinti[l].nome||'un altro'):S.nome;
-      avviso(nomePremio(l),gia);vibra([80,60,80]);
+      avviso(nomePremio(l),gia);fuochi(l);vibra([80,60,80]);
       if(daTocco&&S.gSuono){suona(l);dici(NOMI[l]+'!',true)}
     }
   }else if(l<S.premio)S.premio=l;
@@ -352,11 +425,11 @@ function assegna(pid,nome,lv,chi){
   if(lv<=prima)return;
   S.visti[pid]=lv;
   const nuovi=[];
-  for(let l=Math.max(2,prima+1);l<=lv;l++)if(!S.premi[l]){S.premi[l]={pid,nome,t:Date.now()};nuovi.push(l)}
+  for(let l=Math.max(2,prima+1);l<=lv;l++)if(!S.premi[l]){S.premi[l]={pid,nome,t:Date.now(),n:S.estratti.length};nuovi.push(l)}
   pubblicaStato();
   if(nuovi.length){
     const l=nuovi[nuovi.length-1];
-    avviso(NOMI[l]+'!',nome);vibra([80,60,80]);
+    avviso(NOMI[l]+'!',nome);fuochi(l);vibra([80,60,80]);
     if(S.tSuono){suona(l);dici(nuovi.map(k=>`${chi} ha fatto ${NOMI[k].toLowerCase()}`).join('. '),false)}
   }
 }
@@ -402,6 +475,7 @@ function disegnaTab(){
     return `<div class="blk"><h4><span>Cartella ${i+1}</span><em>${nomePremio(l)}</em></h4><div class="n">${
       g.flat().map(n=>`<div class="${n===u?'u':set.has(n)?'x':''}">${n}</div>`).join('')}</div></div>`;
   }).join('');
+  $('tUlt').innerHTML=S.estratti.slice(-6,-1).reverse().map(n=>`<i>${n}</i>`).join('');
   const b=$('tPalla');b.textContent=u||'–';b.classList.toggle('vuota',!u);
   $('tConta').textContent=S.estratti.length?`${S.estratti.length} numeri estratti, ne restano ${90-S.estratti.length}`:'Nessun numero estratto';
   $('estrai').disabled=S.estratti.length>=90;
@@ -414,10 +488,20 @@ function estrai(){
   if(!resto.length)return;
   const n=resto[rnd(resto.length)];
   S.estratti=[...S.estratti,n];salva();disegnaTab();
+  const b=$('tPalla');b.classList.remove('esce');void b.offsetWidth;b.classList.add('esce');
   if(S.voce)dici(String(n),true);
   premiTab();
   pubblicaStato();
   Object.keys(G).forEach(premiDi);ridisegna();
+}
+function annullaUltimo(){
+  S.estratti=S.estratti.slice(0,-1);
+  /* via anche i premi nati con quel numero; chi li merita comunque li riprende subito */
+  for(const l in S.premi)if(S.premi[l].n>S.estratti.length)delete S.premi[l];
+  for(const pid in S.visti){const v=G[pid]&&valido(G[pid]);
+    if(pid==='tab')S.visti[pid]=Math.min(S.visti[pid],Math.max(0,...BLOCCHI.map(g=>livello(g,S.estratti))));
+    else if(v)S.visti[pid]=Math.min(S.visti[pid],v.l)}
+  salva();disegnaTab();pubblicaStato();
 }
 function linkGiocatori(){return location.origin+location.pathname+'?c='+S.tCodice}
 
@@ -460,7 +544,7 @@ $('gSuono').onchange=e=>{S.gSuono=e.target.checked;salva()};
 $('cambia').onclick=()=>chiedi('Vuoi buttare queste cartelle e prenderne di nuove?',()=>{S.cartelle=[];S.segni=[];S.premio=0;salva();vai();collega()});
 $('pulisci').onclick=()=>chiedi('Tolgo tutti i segni dalle tue cartelle?',()=>{S.segni=[];S.premio=0;salva();disegnaGioco();pubblicaGioc()});
 $('estrai').onclick=estrai;
-$('annulla').onclick=()=>{if(!S.estratti.length)return;chiedi(`Annullo l'ultimo numero estratto (${S.estratti[S.estratti.length-1]})?`,()=>{S.estratti=S.estratti.slice(0,-1);salva();disegnaTab();pubblicaStato()})};
+$('annulla').onclick=()=>{if(!S.estratti.length)return;chiedi(`Annullo l'ultimo numero estratto (${S.estratti[S.estratti.length-1]})?`,()=>{annullaUltimo()})};
 $('nuova').onclick=()=>chiedi('Inizio una nuova partita? Il tabellone si svuota, i premi si azzerano e i segni dei giocatori si tolgono.',()=>{partitaNuova();salva();disegnaTab();pubblicaStato()});
 $('voce').onchange=e=>{S.voce=e.target.checked;salva()};
 $('tSuono').onchange=e=>{S.tSuono=e.target.checked;salva()};
@@ -471,8 +555,8 @@ $('premi').onclick=e=>{
 };
 $('condividi').onclick=async()=>{
   const url=linkGiocatori();
-  const testo='Giochiamo a tombola: apri il link, scrivi il tuo nome e prendi le cartelle.';
-  if(navigator.share){try{await navigator.share({title:'Tombola',text:testo,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const testo='Il Tombolone di Capodanno: apri il link, scrivi il tuo nome e prendi le cartelle.';
+  if(navigator.share){try{await navigator.share({title:'Il Tombolone',text:testo,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(testo+' '+url);avviso('Link copiato','Incollalo nel gruppo')}
   catch(e){avviso(S.tCodice,'Fai aprire il sito e scrivere questo codice')}
 };
