@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi del villaggio…?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0b12">
+<meta property="og:title" content="Chi del villaggio…? · Lupus in fabula · Capodanno 2027">
+<meta property="og:description" content="Apri il link, scrivi il tuo nome e vota di nascosto dal telefono.">
+<meta name="description" content="Gioco di gruppo di Capodanno: una domanda sullo schermo grande, tutti votano di nascosto dal telefono chi del villaggio se la merita di più.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--notte:#1a0b12;--vino:#5a2430;--oro:#e2b96a;--oro2:#f1ddc9;--crema:#fffaf3;--ink:#3a2327;--mute:#7a5d52;--casella:#f1e4d3;--sangue:#a3201f;--on:#fff;--tit:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--notte);color:var(--on);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:var(--tit);font-weight:700;line-height:1.05;margin:0}
+h1{font-size:32px;color:var(--oro2)}
+h2{font-size:29px;color:var(--oro2)}
+main{position:relative;max-width:860px;margin:0 auto;padding:10px 16px 60px}
+.host main{max-width:1320px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.casa header{display:none}
+.lingua{display:flex;justify-content:flex-end;margin-bottom:8px}
+.lingua button{min-height:44px;padding:8px 16px;border-radius:99px 0 0 99px;background:transparent;color:var(--oro2);border:1.5px solid rgba(226,185,106,.6);font-size:15px}
+.lingua button+button{border-radius:0 99px 99px 0;border-left:0}
+.lingua button[aria-pressed=true]{background:var(--oro);color:#2a1218}
+.stato{font-size:14px;background:rgba(90,36,48,.7);padding:6px 12px;border-radius:99px}
+.stato::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbb;margin-right:7px}
+.stato.ok::before{background:#5fe08a}
+.stato.ko::before{background:var(--oro)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border:0;border-radius:14px;padding:10px 16px;font-weight:800;cursor:pointer;background:var(--crema);color:var(--ink)}
+button.pri{background:linear-gradient(#f3dca4,var(--oro));color:#2a1218;box-shadow:0 4px 0 #94702c}
+button.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #94702c}
+button.sec{background:transparent;color:var(--oro2);border:1.5px solid rgba(226,185,106,.6)}
+button:disabled{cursor:default}
+button.pri:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select{min-height:48px;border-radius:12px;border:2px solid var(--oro);padding:8px 12px;background:var(--crema);color:var(--ink);width:100%;color-scheme:light}
+input::placeholder{color:#8a7468}
+#codice{text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+/* copertina */
+.cop{text-align:center;margin:0 -16px}
+.cop svg{display:block;width:100%;height:auto}
+@media(min-width:700px){.cop svg{mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+.cop .data{color:var(--oro);font-weight:800;font-size:17px;margin:2px 0 0}
+.cop .big{font-size:clamp(46px,13vw,96px);color:#fff}
+.cop p{max-width:34em;margin:10px auto 0;padding:0 20px;color:var(--oro2)}
+.cop p b{color:#fff}
+.scena .st{animation:brilla 3s ease-in-out infinite alternate}
+.scena .st:nth-child(2n){animation-delay:-1.5s}
+@keyframes brilla{from{opacity:.25}to{opacity:1}}
+.scena .fin{animation:lume 2.4s ease-in-out infinite alternate}
+@keyframes lume{from{opacity:.75}to{opacity:1}}
+.scelta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.scelta button{text-align:left;padding:18px 20px;min-height:112px;display:grid;grid-template-columns:76px 1fr;gap:4px 16px;align-content:center;align-items:center;border-radius:6px;border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-8px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.scelta button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.scelta svg{grid-row:1/3;width:76px;height:76px}
+.scelta b{font-family:var(--tit);font-weight:700;font-size:28px;line-height:1.05;color:var(--vino);align-self:end}
+.scelta span{font-weight:700;font-size:15px;line-height:1.35;color:var(--mute);align-self:start}
+.come{margin-top:22px}
+.come summary{cursor:pointer;font:700 24px/1.2 var(--tit);color:var(--oro)}
+.come ol{margin:10px 0 0;padding-left:22px;color:var(--oro2)}
+.come li{margin:6px 0}
+.auguri{text-align:center;font-family:var(--tit);font-weight:700;font-size:34px;color:var(--oro);margin:22px 0 0}
+/* pannelli */
+.pan{background:rgba(90,36,48,.45);border:1px solid rgba(226,185,106,.45);border-radius:18px;padding:16px;margin:14px 0}
+.riga{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.riga>*{flex:1 1 auto}
+.nota{font-size:14px;color:var(--oro2);margin:8px 0 0}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:10px 0 0}
+.sw input{width:24px;height:24px;min-height:0;accent-color:var(--oro);flex:none}
+.cols{display:grid;gap:0 16px}
+@media(min-width:1000px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
+/* domanda */
+.dom{background:var(--crema);color:var(--ink);border-radius:8px;border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:-8px;padding:22px 22px 24px;box-shadow:0 8px 20px rgba(0,0,0,.45);text-align:center}
+.dom .k{font-weight:800;color:var(--sangue);font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dom .k span{color:var(--mute)}
+.dom .q{font:700 clamp(30px,8vw,44px)/1.08 var(--tit);color:var(--vino);margin:10px 0 0;overflow-wrap:anywhere}
+.host .dom .q{font-size:clamp(34px,4.6vw,72px)}
+.dom .q2{font-weight:700;color:var(--mute);margin:12px 0 0;font-size:clamp(16px,1.7vw,24px);font-style:italic}
+.nomi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
+.nomi button{min-height:62px;font-size:19px;overflow-wrap:anywhere;border:2px solid transparent}
+.nomi button.sel{background:linear-gradient(#f3dca4,var(--oro));color:#2a1218;border-color:#fff;box-shadow:0 0 0 3px var(--sangue)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{font-weight:800;font-size:15px;border-radius:99px;padding:5px 13px;background:rgba(255,255,255,.1);color:var(--oro2);border:1.5px solid rgba(226,185,106,.4);min-height:36px}
+.chip.ok{background:var(--oro);color:#2a1218;border-color:var(--oro)}
+.chip.man{border-style:dashed}
+.conta{font-weight:800;font-size:19px;margin:14px 0 0;color:var(--oro2)}
+.conta.tutti{color:#8df0ae}
+.vinc{text-align:center;margin:16px 0 6px}
+.vinc .eti{font-weight:800;color:var(--oro2);font-size:17px}
+.vinc .big{font-size:clamp(44px,11vw,92px);color:var(--oro);overflow-wrap:anywhere}
+.vinc .sub{font-weight:800;color:#fff;font-size:19px;margin-top:4px}
+.barre{display:grid;gap:8px;margin-top:14px}
+.br{display:grid;grid-template-columns:minmax(70px,30%) 1fr 34px;gap:10px;align-items:center}
+.br b{overflow-wrap:anywhere;color:var(--oro2)}
+.br em{font-style:normal;font-weight:800;text-align:right}
+.br.w b{color:var(--oro)}
+.barra{height:16px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.barra span{display:block;height:100%;background:linear-gradient(90deg,var(--sangue),var(--oro));border-radius:99px;animation:cresce .9s ease-out}
+@keyframes cresce{from{width:0!important}}
+.pen{background:#2a1218;border:2px dashed var(--oro);border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:800;font-size:19px;color:#fff;text-align:center}
+.pen small{display:block;color:var(--oro);font-size:14px}
+.host .pen{font-size:clamp(19px,2vw,30px)}
+.mio{background:var(--crema);color:var(--ink);border-radius:12px;padding:10px 14px;margin-top:14px;font-weight:700}
+.mio b{color:var(--sangue)}
+.cod{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.cod .big{font-size:52px;letter-spacing:.12em;color:var(--oro)}
+.cod .qr{width:150px;height:150px;border-radius:8px;overflow:hidden;background:var(--crema)}
+.cod .qr svg{display:block;width:100%;height:100%}
+.cod .lnk{font-size:14px;color:var(--oro2);overflow-wrap:anywhere;margin:4px 0 10px}
+.cls{display:grid;gap:14px}
+.cls h3{margin:0 0 6px;font:700 22px/1.1 var(--tit);color:var(--oro)}
+.cls ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.cls li{display:flex;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border-radius:8px;padding:5px 10px;font-weight:700}
+.cls li em{font-style:normal;font-weight:800;color:var(--oro);white-space:nowrap}
+.premi{display:grid;gap:12px;margin-top:8px}
+.premio{background:var(--crema);color:var(--ink);border:2px solid var(--oro);border-radius:10px;padding:14px;text-align:center}
+.premio .t{font:700 26px/1.1 var(--tit);color:var(--vino)}
+.premio .n{font:700 clamp(30px,6vw,54px)/1.05 var(--tit);color:var(--sangue);overflow-wrap:anywhere;margin:4px 0}
+.premio .d{font-weight:700;color:var(--mute);font-size:15px}
+.vuoto{color:var(--oro2);font-size:15px;margin:8px 0 0}
+/* avvisi */
+#cielo{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#toast{position:fixed;left:50%;top:26%;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:#2a1218;border:3px solid var(--oro);color:var(--oro);font:700 clamp(40px,11vw,76px)/1 var(--tit);padding:14px 30px 20px;border-radius:16px;box-shadow:0 12px 50px rgba(0,0,0,.7);transition:.25s;z-index:9;text-align:center;width:max-content;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast small{display:block;font:800 18px/1.3 Nunito,sans-serif;color:#fff;margin-top:8px}
+dialog{border:2px solid var(--oro);border-radius:14px;padding:20px;max-width:340px;background:var(--crema);color:var(--ink)}
+dialog::backdrop{background:rgba(14,5,9,.75)}
+dialog .riga{margin-top:16px}
+dialog button:not(.pri){background:var(--casella)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="casa">
+<main>
+<div class="lingua" role="group" aria-label="Lingua / Language"><button id="lIt">Italiano</button><button id="lEn">English</button></div>
+<header>
+  <h1 data-t>Chi del villaggio…?</h1>
+  <span id="stato" class="stato" hidden></span>
+</header>
+
+<section id="vInizio">
+  <div class="cop">
+    <svg class="scena" viewBox="0 0 400 230" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0b12"/><stop offset="1" stop-color="#7a3040"/></linearGradient></defs>
+      <rect width="400" height="230" fill="url(#sky)"/>
+      <g fill="#f1ddc9"><circle class="st" cx="30" cy="34" r="1.6"/><circle class="st" cx="84" cy="62" r="1.2"/><circle class="st" cx="132" cy="26" r="1.8"/><circle class="st" cx="186" cy="74" r="1.2"/><circle class="st" cx="214" cy="30" r="1.5"/><circle class="st" cx="372" cy="22" r="1.5"/><circle class="st" cx="56" cy="104" r="1.2"/><circle class="st" cx="160" cy="112" r="1.4"/><circle class="st" cx="384" cy="124" r="1.2"/></g>
+      <circle cx="292" cy="72" r="64" fill="#f6e7c1" opacity=".12"/><circle cx="292" cy="72" r="46" fill="#f6e7c1"/>
+      <g fill="#e3d0a2"><circle cx="274" cy="56" r="7"/><circle cx="310" cy="94" r="9"/><circle cx="302" cy="46" r="4"/><circle cx="268" cy="88" r="4"/></g>
+      <path d="M0 192C60 150 130 150 200 182S330 200 400 158V230H0Z" fill="#40171f"/>
+      <g fill="#1a0b12"><path d="M22 206v-35l18-16 18 16v35ZM62 206v-46l24-22 24 22v46ZM95 150v-16h7v22ZM116 206v-78l9-26 9 26v78ZM138 206v-31l19-17 19 17v31ZM196 148l13 58h-26ZM8 164l11 42H-3Z"/>
+      <path d="M0 205H180C232 205 250 168 300 163S380 176 400 186V230H0Z"/><ellipse cx="296" cy="172" rx="46" ry="10"/>
+      <path transform="translate(262 76) scale(1.15)" d="M12 80C4 80 0 72 4 64C6 70 12 72 16 70C14 54 18 40 28 32C32 26 34 18 34 8L39 13L54 1L57 5L47 15C50 24 50 36 48 46L49 76L54 80L40 80L39 60C36 68 32 76 30 80Z"/></g>
+      <g class="fin" fill="#f2b34c"><rect x="35" y="181" width="8" height="10"/><rect x="72" y="170" width="8" height="11"/><rect x="92" y="170" width="8" height="11"/><rect x="82" y="190" width="8" height="16"/><rect x="122" y="140" width="6" height="11"/><rect x="150" y="185" width="7" height="9"/><rect x="162" y="185" width="7" height="9"/></g>
+    </svg>
+    <div class="data" data-t>Lupus in fabula · Capodanno 2027</div>
+    <div class="big" role="heading" aria-level="1" data-t>Chi del villaggio…?</div>
+    <p data-t>Il <b>Narratore</b> fa una domanda sullo schermo grande. Ogni <b>abitante</b> vota di nascosto dal telefono chi del villaggio se la merita di più. Poi si svela il voto… e il più votato brinda.</p>
+  </div>
+  <div class="scelta">
+    <button id="goGioca"><svg viewBox="0 0 76 76" aria-hidden="true"><rect x="20" y="6" width="36" height="64" rx="7" fill="#5a2430"/><rect x="24" y="13" width="28" height="46" rx="2" fill="#fffaf3"/><circle cx="38" cy="65" r="2.500" fill="#e2b96a"/><rect x="28" y="18" width="20" height="8" rx="3" fill="#f1e4d3"/><rect x="28" y="30" width="20" height="8" rx="3" fill="#e2b96a"/><rect x="28" y="42" width="20" height="8" rx="3" fill="#f1e4d3"/><path d="m44 31 2 2 4-5" fill="none" stroke="#a3201f" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-t>Sono del villaggio</b><span data-t>Scrivo il mio nome e voto dal telefono</span></button>
+    <button id="goTab"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="#2a1218"/><circle cx="38" cy="38" r="27" fill="#f6e7c1"/><g fill="#e3d0a2"><circle cx="24" cy="26" r="4"/><circle cx="54" cy="52" r="5"/><circle cx="52" cy="22" r="2.500"/></g><text x="38" y="50" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" fill="#5a2430">?</text></svg><b data-t>Faccio il Narratore</b><span data-t>Tengo lo schermo grande: faccio le domande e svelo i voti (un solo schermo)</span></button>
+  </div>
+  <details class="come pan">
+    <summary data-t>Come si gioca</summary>
+    <ol>
+      <li data-t>Il Narratore apre il gioco sul PC collegato alla TV e manda il link (o fa inquadrare il codice QR).</li>
+      <li data-t>Ognuno apre il link sul telefono e scrive il suo nome.</li>
+      <li data-t>A ogni domanda tutti votano un abitante. Il voto è segreto e si può cambiare finché il Narratore non lo svela.</li>
+      <li data-t>Il più votato fa un brindisi, o pesca una penitenza. Chi ha votato il più votato prende un punto.</li>
+      <li data-t>Alla fine c'è la premiazione: il Lupo della serata, il Veggente e il Santo del villaggio.</li>
+    </ol>
+  </details>
+  <p class="auguri" data-t>Buon 2027!</p>
+</section>
+
+<section id="vNuovo" hidden>
+  <div class="pan">
+    <h2 data-t>Entra nel villaggio</h2>
+    <label for="nome" data-t>Come ti chiami?</label>
+    <input id="nome" maxlength="24" autocomplete="off" placeholder="Il tuo nome" data-tp>
+    <label for="codice" data-t>Codice del Narratore</label>
+    <input id="codice" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
+    <p class="nota" data-t>Lo trovi sullo schermo del Narratore. Se hai aperto il link o inquadrato il codice QR, è già scritto.</p>
+    <div class="riga" style="margin-top:16px"><button class="sec" id="indietro1" data-t>Indietro</button><button class="pri" id="entra" data-t>Entra</button></div>
+  </div>
+</section>
+
+<section id="vGioco" hidden>
+  <div id="gCorpo"></div>
+  <label class="sw"><input type="checkbox" id="gSuono" checked> <span data-t>Suoni e vibrazione</span></label>
+  <div class="riga" style="margin-top:18px"><button class="sec" id="esci" data-t>Esci dal villaggio</button></div>
+</section>
+
+<section id="vTab" hidden>
+  <div class="cols">
+    <div>
+      <div id="tGiro"></div>
+      <div class="pan">
+        <h2 data-t>Fai una domanda tua</h2>
+        <label for="mia" data-t>Chi del villaggio…</label>
+        <div class="riga"><input id="mia" maxlength="140" autocomplete="off" placeholder="…ha rotto più bicchieri quest'anno?" data-tp style="flex:4 1 220px"><button class="pri" id="miaVai" data-t>Fai questa</button></div>
+        <p class="nota" data-t>Per le battute che capite solo voi. Compare a tutti così come la scrivi.</p>
+      </div>
+    </div>
+    <div>
+      <div class="pan">
+        <div class="cod">
+          <div>
+            <div class="nota" style="margin:0" data-t>Codice del villaggio</div>
+            <div id="tCodice" class="big">----</div>
+            <div id="tLink" class="lnk"></div>
+            <button class="pri" id="condividi" data-t>Manda il link al villaggio</button>
+          </div>
+          <div id="tQr" class="qr"></div>
+        </div>
+      </div>
+      <div class="pan">
+        <h2 id="gTitolo"></h2>
+        <div id="gioc" class="chips"></div>
+        <label for="man" data-t>Qualcuno è senza telefono?</label>
+        <div class="riga"><input id="man" maxlength="24" autocomplete="off" placeholder="Il suo nome" data-tp style="flex:3 1 140px"><button class="sec" id="manVai" data-t>Aggiungi</button></div>
+        <p class="nota" data-t>Chi viene aggiunto a mano può essere votato ma non vota. Tocca un nome per toglierlo dal villaggio.</p>
+      </div>
+      <div class="pan">
+        <h2 data-t>Classifica</h2>
+        <div id="cls" class="cls"></div>
+      </div>
+      <div class="pan">
+        <label class="sw" style="margin-top:0"><input type="checkbox" id="picc"> <span data-t>Anche le domande piccanti</span></label>
+        <label class="sw"><input type="checkbox" id="voce"> <span data-t>Leggi la domanda ad alta voce</span></label>
+        <select id="voceL" aria-label="Lingua della voce / Voice language" style="margin-top:8px"><option value="due">Italiano + English</option><option value="it">Italiano</option><option value="en">English</option></select>
+        <label class="sw"><input type="checkbox" id="tSuono"> <span data-t>Suoni quando si svela il voto</span></label>
+      </div>
+      <div class="riga"><button class="sec" id="finale" data-t>Premiazione finale</button><button class="sec" id="nuova" data-t>Nuova partita</button><button class="sec" id="esciTab" data-t>Torna all'inizio</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<canvas id="cielo" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><p id="dlgTxt"></p><div class="riga"><button id="dlgNo">No</button><button class="pri" id="dlgSi" data-t>Sì</button></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.1/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const QS=new URLSearchParams(location.search);
+/* ?prova=x tiene separati i salvataggi: serve solo per provare più giocatori sullo stesso computer */
+const PROVA=(QS.get('prova')||'').replace(/[^a-z0-9]/gi,'').slice(0,8);
+const KEY='villaggio-2027'+(PROVA?'-'+PROVA:'');
+const BROKER='wss://broker.hivemq.com:8884/mqtt';
+const RADICE='villaggio-mb89/v1/';
+const FRESCO=8*3600e3;
+
+/* ---------- le domande: [italiano, inglese, 1 = piccante] ---------- */
+const D=[
+["si addormenta prima di mezzanotte?","falls asleep before midnight?"],
+["sopravviverebbe più a lungo in un'apocalisse zombie?","would survive longest in a zombie apocalypse?"],
+["verrebbe sbranato per primo dai lupi?","would be the first one eaten by the wolves?"],
+["sarebbe il lupo perfetto, perché mente senza battere ciglio?","would make the perfect werewolf, lying without blinking?"],
+["non sa mentire nemmeno per sbaglio?","couldn't tell a lie to save their life?"],
+["arriva sempre in ritardo?","is always late?"],
+["mangerà gli avanzi del cenone fino all'Epifania?","will be eating tonight's leftovers until January 6th?"],
+["abbandona i buoni propositi entro il 3 gennaio?","will drop their New Year's resolutions by January 3rd?"],
+["diventerà famoso nel 2027?","will become famous in 2027?"],
+["vincerebbe un reality show?","would win a reality show?"],
+["verrebbe eliminato per primo da un reality show?","would be voted off a reality show first?"],
+["si perde anche con il navigatore?","gets lost even with a sat nav?"],
+["risponde ai messaggi dopo tre giorni?","replies to messages three days later?"],
+["ha sempre il telefono al 2% di batteria?","always has their phone on 2% battery?"],
+["piange guardando un film?","cries at movies?"],
+["canta sotto la doccia come se fosse a Sanremo?","sings in the shower as if it were a sold-out stadium?"],
+["ballerà sul tavolo prima della fine della serata?","will be dancing on the table before the night is over?"],
+["spenderebbe tutta la vincita della lotteria in un mese?","would blow a lottery win in a month?"],
+["ha la casa più ordinata?","has the tidiest home?"],
+["ha la macchina più disordinata?","has the messiest car?"],
+["dovrebbe fare il sindaco del villaggio?","should be mayor of the village?"],
+["sarebbe il coinquilino peggiore?","would be the worst flatmate?"],
+["parla da solo?","talks to themselves?"],
+["si mette a discutere con l'arbitro, con il vigile o con il cameriere?","would argue with the referee, the traffic warden or the waiter?"],
+["ride nei momenti meno adatti?","laughs at the worst possible moments?"],
+["si dimentica i compleanni?","forgets birthdays?"],
+["prenota un viaggio il giorno prima di partire?","would book a trip the day before leaving?"],
+["sopravviverebbe una settimana senza telefono?","could survive a week without their phone?"],
+["non resisterebbe un giorno senza caffè?","wouldn't last a day without coffee?"],
+["ordina per tutti al ristorante?","orders for the whole table at restaurants?"],
+["\"assaggia\" dal piatto degli altri?","\"just tastes\" food from everyone else's plate?"],
+["cucina meglio?","is the best cook?"],
+["brucerebbe anche l'acqua?","could burn water?"],
+["ha fatto la figuraccia più grossa del 2026?","had the most embarrassing moment of 2026?"],
+["si trasferirà all'estero?","will move abroad?"],
+["manderà gli auguri a tutta la rubrica a mezzanotte in punto?","will text \"Happy New Year\" to their entire contact list at midnight sharp?"],
+["sarebbe il Narratore più crudele?","would make the cruellest Narrator?"],
+["crede all'oroscopo?","believes in horoscopes?"],
+["ha più app inutili sul telefono?","has the most useless apps on their phone?"],
+["sarebbe capace di adottare un lupo?","would actually adopt a wolf?"],
+["compra cose inutili online alle tre di notte?","buys useless stuff online at 3 a.m.?"],
+["si porta un segreto nella tomba?","would take a secret to the grave?"],
+["spiffera un segreto in cinque minuti?","would spill a secret within five minutes?"],
+["si lamenta di più del freddo?","complains the most about the cold?"],
+["stanotte resterà sveglio fino all'alba?","will stay up until dawn tonight?"],
+["ha bevuto di più stasera?","has had the most to drink tonight?",1],
+["domani avrà il mal di testa peggiore?","will have the worst hangover tomorrow?",1],
+["scrive all'ex dopo il terzo bicchiere?","texts their ex after the third drink?",1],
+["ha più ex di tutti?","has the most exes?",1],
+["bacia meglio, secondo te?","is the best kisser, in your opinion?",1],
+["ha avuto il primo appuntamento più disastroso?","has had the most disastrous first date?",1],
+["flirta senza nemmeno accorgersene?","flirts without even noticing?",1],
+["ha la cronologia del telefono più imbarazzante?","has the most embarrassing browser history?",1],
+["ha mandato un messaggio alla persona sbagliata… e che messaggio?","has sent a text to the wrong person… and what a text?",1],
+["farebbe il bagno nudo nel lago a mezzanotte?","would go skinny-dipping in the lake at midnight?",1],
+["ha mandato uno screenshot proprio alla persona di cui parlava?","has sent a screenshot to the very person it was about?",1],
+["è la persona più gelosa?","is the most jealous person?",1],
+["ha fatto la cosa più folle per amore?","has done the craziest thing for love?",1],
+["si è svegliato almeno una volta senza sapere dove fosse?","has woken up at least once not knowing where they were?",1],
+["darà il bacio di mezzanotte più lungo?","will have the longest midnight kiss?",1],
+["ha già detto una bugia stasera?","has already told a lie tonight?",1],
+["resisterebbe meno in un villaggio senza vino?","would last the shortest in a village with no wine?",1],
+["sbircia i profili social degli ex?","checks up on their exes' social media?",1]
+];
+/* ---------- le penitenze: [italiano, inglese] ---------- */
+const PEN=[
+["Fai un brindisi in rima.","Make a toast that rhymes."],
+["Ulula alla luna, con convinzione.","Howl at the moon, and mean it."],
+["Parla con un accento straniero fino alla prossima domanda.","Speak with a foreign accent until the next question."],
+["Imita un altro abitante: il villaggio deve indovinare chi è.","Imitate another villager: the village has to guess who."],
+["Racconta la tua figuraccia del 2026.","Tell us your most embarrassing moment of 2026."],
+["Bevi un sorso con il mignolo alzato, da nobile del villaggio.","Take a sip with your pinky up, like village nobility."],
+["Scegli un compagno di brindisi: bevete insieme.","Pick a toasting partner: you drink together."],
+["Canta il ritornello di una canzone scelta dal villaggio.","Sing the chorus of a song chosen by the village."],
+["Fino alla prossima domanda chiama tutti \"Eccellenza\".","Until the next question, address everyone as \"Your Excellency\"."],
+["Balla dieci secondi senza musica.","Dance for ten seconds with no music."],
+["Scambia il posto con chi sta alla tua destra.","Swap seats with the person on your right."],
+["Dichiara il tuo buon proposito per il 2027.","Announce your New Year's resolution for 2027."],
+["Fai un complimento sincero a chi sta alla tua sinistra.","Pay a sincere compliment to the person on your left."],
+["Difenditi: hai trenta secondi per convincere il villaggio che non è vero.","Defend yourself: you have thirty seconds to convince the village it isn't true."]
+];
+const EN={"Chi del villaggio…?":"Who in the village…?","Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","Il <b>Narratore</b> fa una domanda sullo schermo grande. Ogni <b>abitante</b> vota di nascosto dal telefono chi del villaggio se la merita di più. Poi si svela il voto… e il più votato brinda.":"The <b>Narrator</b> puts a question on the big screen. Every <b>villager</b> secretly votes from their phone for whoever in the village deserves it most. Then the vote is revealed… and the most voted raises a glass.","Sono del villaggio":"I'm a villager","Scrivo il mio nome e voto dal telefono":"I type my name and vote from my phone","Faccio il Narratore":"I'm the Narrator","Tengo lo schermo grande: faccio le domande e svelo i voti (un solo schermo)":"I run the big screen: I ask the questions and reveal the votes (one screen only)","Come si gioca":"How to play","Il Narratore apre il gioco sul PC collegato alla TV e manda il link (o fa inquadrare il codice QR).":"The Narrator opens the game on the computer connected to the TV and sends the link (or lets everyone scan the QR code).","Ognuno apre il link sul telefono e scrive il suo nome.":"Everyone opens the link on their phone and types their name.","A ogni domanda tutti votano un abitante. Il voto è segreto e si può cambiare finché il Narratore non lo svela.":"For each question everyone votes for a villager. The vote is secret and can be changed until the Narrator reveals it.","Il più votato fa un brindisi, o pesca una penitenza. Chi ha votato il più votato prende un punto.":"The most voted raises a glass, or draws a dare. Whoever voted for the most voted scores a point.","Alla fine c'è la premiazione: il Lupo della serata, il Veggente e il Santo del villaggio.":"At the end come the awards: the Wolf of the night, the Seer and the Saint of the village.","Buon 2027!":"Happy 2027!","Entra nel villaggio":"Enter the village","Come ti chiami?":"What's your name?","Il tuo nome":"Your name","Codice del Narratore":"Narrator's code","Lo trovi sullo schermo del Narratore. Se hai aperto il link o inquadrato il codice QR, è già scritto.":"You'll find it on the Narrator's screen. If you opened the link or scanned the QR code, it's already filled in.","Indietro":"Back","Entra":"Enter","Suoni e vibrazione":"Sounds and vibration","Esci dal villaggio":"Leave the village","Fai una domanda tua":"Ask your own question","Chi del villaggio…":"Who in the village…","…ha rotto più bicchieri quest'anno?":"…broke the most glasses this year?","Fai questa":"Ask this one","Per le battute che capite solo voi. Compare a tutti così come la scrivi.":"For your inside jokes. Everyone sees it exactly as you type it.","Codice del villaggio":"Village code","Manda il link al villaggio":"Send the link to the village","Qualcuno è senza telefono?":"Someone without a phone?","Il suo nome":"Their name","Aggiungi":"Add","Chi viene aggiunto a mano può essere votato ma non vota. Tocca un nome per toglierlo dal villaggio.":"People added by hand can be voted for but don't vote. Tap a name to remove it from the village.","Classifica":"Scoreboard","Anche le domande piccanti":"Include the spicy questions","Leggi la domanda ad alta voce":"Read the question aloud","Suoni quando si svela il voto":"Sounds when the vote is revealed","Premiazione finale":"Final awards","Nuova partita":"New game","Torna all'inizio":"Back to start","Sì":"Yes","Collegato":"Connected","Mi collego":"Connecting","Senza nome":"No name","Domanda":"Question","Il villaggio":"The village","Nessuno ancora. Manda il link o fai inquadrare il codice QR: gli abitanti compaiono qui.":"Nobody yet. Send the link or let people scan the QR code: villagers show up here.","Mi sto collegando…":"Connecting…","Mi sto collegando al villaggio…":"Connecting to the village…","Quando ci siete tutti, parti con la prima domanda.":"When everyone is in, start with the first question.","Prima domanda":"First question","Servono almeno due abitanti.":"You need at least two villagers.","Svela il voto":"Reveal the vote","Salta la domanda":"Skip this question","Hanno votato tutti!":"Everyone has voted!","Prossima domanda":"Next question","Pesca una penitenza":"Draw a dare","Penitenza":"Dare","Brindisi per":"A toast to","Il villaggio ha scelto":"The village has chosen","Pari merito: brindate insieme!":"It's a tie: raise your glasses together!","Nessun voto":"No votes","Aspetta che qualcuno voti":"Wait for someone to vote","I più votati":"Most voted","Chi conosce meglio il villaggio":"Who knows the village best","Ancora nessun voto svelato.":"No votes revealed yet.","Il Lupo della serata":"The Wolf of the night","Il Veggente del villaggio":"The Seer of the village","Il Santo del villaggio":"The Saint of the village","il più votato di tutti":"the most voted of all","ha indovinato più volte il voto del villaggio":"guessed the village's vote most often","il meno votato":"the least voted","La premiazione":"The awards","Sei nel villaggio":"You're in the village","Aspetta che il Narratore faccia la prima domanda.":"Wait for the Narrator to ask the first question.","Nel villaggio ci sono":"In the village","Tocca il nome di chi voti. Il voto è segreto: puoi cambiarlo finché il Narratore non lo svela.":"Tap the name you vote for. Your vote is secret: you can change it until the Narrator reveals it.","Hai votato":"You voted for","io":"me","Tocca a te!":"It's you!","Brindisi!":"Cheers!","Avevi votato":"You voted for","come la maggioranza: +1 punto":"with the majority: +1 point","Questa volta non hai votato.":"You didn't vote this time.","I tuoi punti":"Your points","Aspetta la prossima domanda…":"Wait for the next question…","Il nome?":"Your name?","Serve al villaggio per votarti":"The village needs it to vote for you","Il codice?":"The code?","Sono le 4 lettere sullo schermo del Narratore":"It's the 4 letters on the Narrator's screen","Esci dal villaggio? Il tuo nome sparisce dallo schermo del Narratore.":"Leave the village? Your name disappears from the Narrator's screen.","C'è una domanda in corso: la sostituisco con la tua?":"There's a question in progress: replace it with yours?","Chiudo la partita e faccio la premiazione?":"End the game and show the awards?","Inizio una nuova partita? Punti e classifica si azzerano; gli abitanti restano.":"Start a new game? Points and scoreboard are reset; the villagers stay.","Chi del villaggio…? Apri il link, scrivi il tuo nome e vota dal telefono.":"Who in the village…? Open the link, type your name and vote from your phone.","Link copiato":"Link copied","Incollalo nel gruppo":"Paste it in the group","Fai aprire il sito e scrivere questo codice":"Ask them to open the site and type this code","Nuova domanda":"New question","Partita finita":"Game over","Grazie di aver giocato. Buon 2027!":"Thanks for playing. Happy 2027!"};
+const T=s=>S.lang==='en'&&EN[s]||s;
+const PRE=l=>l==='en'?'Who in the village…':'Chi del villaggio…';
+const nVoti=n=>S.lang==='en'?`${n} vote${n===1?'':'s'}`:`${n} vot${n===1?'o':'i'}`;
+const nPunti=n=>S.lang==='en'?`${n} point${n===1?'':'s'}`:`${n} punt${n===1?'o':'i'}`;
+const elenco=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(S.lang==='en'?' and ':' e ')+a[a.length-1];
+function lingua(){
+  document.documentElement.lang=S.lang;
+  for(const e of document.querySelectorAll('[data-t]')){e._o??=e.innerHTML;e.innerHTML=T(e._o)}
+  for(const e of document.querySelectorAll('[data-tp]')){e._p??=e.placeholder;e.placeholder=T(e._p)}
+  $('lIt').setAttribute('aria-pressed',S.lang!=='en');$('lEn').setAttribute('aria-pressed',S.lang==='en');
+  document.title=T('Chi del villaggio…?');
+}
+let S={ruolo:'',nome:'',pid:'',codice:'',lang:'',partita:'',voto:null,eff:'',gSuono:true,
+       tCodice:'',tPartita:'',usate:[],fase:'attesa',rid:'',q:null,esito:null,pen:null,fine:null,manuali:[],esclusi:[],punti:{},nDom:0,picc:true,voce:true,voceL:'due',tSuono:true};
+let cli=null,collegato=false,G={},ST=null;
+
+/* ---------- salvataggio locale ---------- */
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function carica(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}}
+const rnd=n=>Math.floor(Math.random()*n);
+const id8=()=>Math.random().toString(36).slice(2,10).padEnd(8,'0');
+function nuovoCodice(){const L='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[rnd(L.length)];return c}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PID=/^[a-z0-9]{1,12}$/;
+
+/* ---------- suono e voce ---------- */
+let actx=null;
+function audio(){
+  if(!actx){const A=window.AudioContext||window.webkitAudioContext;if(A)try{actx=new A()}catch(e){}}
+  if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});
+  return actx;
+}
+document.addEventListener('pointerdown',audio,true);
+function ulula(){
+  const a=audio();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+1;
+  o.type='sine';o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(620,t+.45);o.frequency.setValueAtTime(620,t+1.2);o.frequency.exponentialRampToValueAtTime(380,t+2);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.3);g.gain.setValueAtTime(.35,t+1.3);g.gain.exponentialRampToValueAtTime(.001,t+2.1);
+  o.connect(g).connect(a.destination);o.start(t);o.stop(t+2.2);
+}
+function suona(l){
+  const a=audio();if(!a)return;
+  if(l>=6)ulula();
+  const note=l>=6?[523,659,784,1047,784,1047,1319]:[523,659,784,1047,1319].slice(0,Math.max(2,l));
+  let t=a.currentTime+.03;
+  note.forEach((f,i)=>{
+    const o=a.createOscillator(),g=a.createGain(),d=i===note.length-1?.5:.22;
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02);t+=.15;
+  });
+}
+function dici(testo,taglia,lin){
+  if(!('speechSynthesis' in window))return;
+  try{if(taglia)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(testo);u.lang=(lin||S.lang)==='en'?'en-GB':'it-IT';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+function leggi(){
+  if(!S.voce||!S.q||!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel()}catch(e){}
+  if(S.q.mia){dici('Chi del villaggio '+S.q.it,false,'it');return}
+  if(S.voceL!=='en')dici('Chi del villaggio '+S.q.it,false,'it');
+  if(S.voceL!=='it')dici('Who in the village '+S.q.en,false,'en');
+}
+let tt;
+function avviso(t,s){const e=$('toast');e.innerHTML=esc(t)+(s?'<small>'+esc(s)+'</small>':'');e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3000)}
+function vibra(ms){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+
+/* ---------- fuochi d'artificio ---------- */
+const FERMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let scie=[],giro=0;
+function fuochi(l){
+  if(FERMO)return;
+  const cv=$('cielo'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),n=l>=6?14:l;
+  cv.width=W*k;cv.height=H*k;
+  for(let i=0;i<n;i++){
+    const x=W*(.12+Math.random()*.76),y=H*(.1+Math.random()*.5),col=['#e2b96a','#ff9a6b','#d8453a','#fff3c9'][i%4],v=2.4+Math.random()*2.4;
+    for(let j=0;j<34;j++){const a=j/34*Math.PI*2,q=v*(j%2?.62:1);scie.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,t:-i*(l>=6?15:9),col})}
+  }
+  if(!giro)giro=requestAnimationFrame(passo);
+}
+function passo(){
+  const cv=$('cielo'),c=cv.getContext('2d'),k=cv.width/innerWidth;
+  c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,innerWidth,innerHeight);c.lineWidth=2.4;c.lineCap='round';
+  for(const p of scie){
+    if(++p.t<0)continue;
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.035;
+    c.globalAlpha=Math.max(0,1-p.t/75);c.strokeStyle=p.col;
+    c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*5,p.y-p.vy*5);c.stroke();
+  }
+  scie=scie.filter(p=>p.t<75);
+  giro=scie.length?requestAnimationFrame(passo):0;
+  if(!giro)c.clearRect(0,0,innerWidth,innerHeight);
+}
+
+/* ---------- viste ---------- */
+const dentro=()=>S.ruolo==='gioca'&&S.nome&&S.codice.length===4;
+function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;document.body.classList.toggle('casa',v==='vInizio');document.body.classList.toggle('host',v==='vTab');window.scrollTo(0,0)}
+function vai(){
+  if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
+  else if(dentro()){mostra('vGioco');disegnaGioco()}
+  else if(S.ruolo==='gioca'){mostra('vNuovo');$('nome').value=S.nome||'';$('codice').value=S.codice||''}
+  else mostra('vInizio');
+  stato();
+}
+function stato(){
+  const s=$('stato'),cod=S.ruolo==='tab'?S.tCodice:dentro()?S.codice:'';
+  s.hidden=!cod;
+  s.classList.toggle('ok',collegato);s.classList.toggle('ko',!collegato&&!!cli);
+  s.textContent=!cod?'':collegato?`${T('Collegato')} · ${cod}`:`${T('Mi collego')} · ${cod}`;
+}
+
+/* ---------- collegamento (senza account) ---------- */
+function collega(){
+  if(cli){try{cli.end(true)}catch(e){}cli=null}
+  collegato=false;G={};ST=null;
+  const cod=S.ruolo==='tab'?S.tCodice:dentro()?S.codice:'';
+  if(!cod||!window.mqtt){stato();return}
+  const base=RADICE+cod+'/';
+  try{cli=mqtt.connect(BROKER,{clientId:'vl'+id8(),keepalive:30,reconnectPeriod:2500,connectTimeout:10000,clean:true})}catch(e){cli=null;stato();return}
+  const mio=cli;
+  mio.on('connect',()=>{
+    if(mio!==cli)return;
+    collegato=true;stato();
+    if(S.ruolo==='tab'){mio.subscribe(base+'g/+',{qos:0});pubblicaStato();ridisegna()}
+    else{mio.subscribe(base+'stato',{qos:0});pubblicaGioc();disegnaGioco()}
+  });
+  mio.on('close',()=>{if(mio!==cli)return;collegato=false;stato()});
+  mio.on('offline',()=>{if(mio!==cli)return;collegato=false;stato()});
+  mio.on('message',(top,msg)=>{
+    if(mio!==cli)return;
+    if(S.ruolo==='tab'&&top.startsWith(base+'g/')){
+      const pid=top.slice((base+'g/').length);
+      if(!msg.length){if(G[pid]){delete G[pid];cambiato()}return}
+      let d;try{d=JSON.parse(msg.toString())}catch(e){return}
+      if(d&&typeof d==='object')riceviGioc(pid,d);
+    }else if(S.ruolo==='gioca'&&top===base+'stato'){
+      let d;try{d=JSON.parse(msg.toString())}catch(e){return}
+      if(d&&typeof d==='object')riceviStato(d);
+    }
+  });
+}
+function pubblica(sotto,d,cod){
+  if(!cli)return;
+  cod=cod||(S.ruolo==='tab'?S.tCodice:S.codice);
+  try{cli.publish(RADICE+cod+'/'+sotto,d===''?'':JSON.stringify(d),{qos:0,retain:true})}catch(e){}
+}
+
+/* ---------- pezzi comuni ---------- */
+function cartaDom(q,due){
+  const a=S.lang==='en'?'en':'it',b=a==='it'?'en':'it';
+  return `<div class="dom"><div class="k"><b>${PRE(a)}</b><span>${T('Domanda')} ${+q.n||''}</span></div><div class="q">…${esc(q[a])}</div>${due&&!q.mia?`<div class="q2">${PRE(b)} ${esc(q[b])}</div>`:''}</div>`;
+}
+function barre(e){
+  const m=e.max||1;
+  return `<div class="barre">${e.righe.map(r=>`<div class="br${e.vinc.includes(r.pid)?' w':''}"><b>${esc(r.nome)}</b><div class="barra"><span style="width:${Math.round(r.n/m*100)}%"></span></div><em>${r.n}</em></div>`).join('')}</div>`;
+}
+const nomiVinc=e=>e.righe.filter(r=>e.vinc.includes(r.pid)).map(r=>r.nome);
+function vincHtml(e,eti){
+  return `<div class="vinc"><div class="eti">${eti}</div><div class="big">${esc(elenco(nomiVinc(e)))}</div><div class="sub">${S.lang==='en'?`${nVoti(e.max)} out of ${e.tot}`:`${nVoti(e.max)} su ${e.tot}`}${e.vinc.length>1?' · '+T('Pari merito: brindate insieme!'):''}</div></div>`;
+}
+const penHtml=p=>p?`<div class="pen"><small>${T('Penitenza')}</small>${esc(p[S.lang==='en'?'en':'it'])}</div>`:'';
+function fineHtml(f){
+  const p=(t,x,d,v)=>`<div class="premio"><div class="t">${T(t)}</div><div class="n">${esc(elenco(x.nomi))}</div><div class="d">${T(d)} · ${v(x.n)}</div></div>`;
+  return `<h2>${T('La premiazione')}</h2><div class="premi">${p('Il Lupo della serata',f.lupo,'il più votato di tutti',nVoti)}${p('Il Veggente del villaggio',f.vegg,'ha indovinato più volte il voto del villaggio',nPunti)}${p('Il Santo del villaggio',f.santo,'il meno votato',nVoti)}</div>`;
+}
+
+/* ---------- abitante ---------- */
+function pubblicaGioc(){
+  if(!dentro())return;
+  const v=S.voto||{};
+  pubblica('g/'+S.pid,{nome:S.nome,rid:v.rid||'',voto:v.pid||'',t:Date.now()});
+}
+const str=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+function pulisciStato(d){
+  const lista=(Array.isArray(d.lista)?d.lista:[]).slice(0,60).filter(x=>x&&PID.test(x.pid)).map(x=>({pid:x.pid,nome:str(x.nome,24)}));
+  const q=d.q&&typeof d.q==='object'?{it:str(d.q.it,200),en:str(d.q.en,200),n:+d.q.n||0,mia:!!d.q.mia}:null;
+  let esito=null;
+  if(d.esito&&Array.isArray(d.esito.righe)&&Array.isArray(d.esito.vinc)){
+    const righe=d.esito.righe.slice(0,60).filter(x=>x&&PID.test(x.pid)).map(x=>({pid:x.pid,nome:str(x.nome,24),n:+x.n||0}));
+    if(righe.length)esito={righe,vinc:d.esito.vinc.filter(x=>PID.test(x)),max:+d.esito.max||0,tot:+d.esito.tot||0};
+  }
+  const pen=Array.isArray(d.pen)?{it:str(d.pen[0],200),en:str(d.pen[1],200)}:null;
+  let fine=null;
+  if(d.fine&&typeof d.fine==='object'){
+    const v=x=>({n:+(x&&x.n)||0,nomi:(x&&Array.isArray(x.nomi)?x.nomi:[]).slice(0,60).map(s=>str(s,24))});
+    fine={lupo:v(d.fine.lupo),vegg:v(d.fine.vegg),santo:v(d.fine.santo)};
+  }
+  const punti={};
+  if(d.punti&&typeof d.punti==='object')for(const k in d.punti)if(PID.test(k)&&Array.isArray(d.punti[k]))punti[k]=d.punti[k].slice(0,3).map(n=>+n||0);
+  return{partita:str(d.partita,12),fase:['attesa','voto','esito','fine'].includes(d.fase)?d.fase:'attesa',rid:str(d.rid,12),q,lista,nv:+d.nv||0,nt:+d.nt||lista.length,esito,pen,fine,punti};
+}
+function riceviStato(d){
+  const st=pulisciStato(d);
+  if(st.partita!==S.partita){S.partita=st.partita;S.voto=null}
+  if(S.voto&&S.voto.rid!==st.rid){S.voto=null;pubblicaGioc()}
+  ST=st;
+  const chiave=st.partita+':'+st.rid+':'+st.fase+(st.pen?':p':'');
+  if(chiave!==S.eff){
+    S.eff=chiave;
+    if(st.fase==='voto'){vibra(60);if(S.gSuono)suona(2)}
+    else if(st.fase==='esito'&&st.esito&&!st.pen){
+      if(st.esito.vinc.includes(S.pid)){avviso(T('Tocca a te!'),T('Brindisi!'));fuochi(5);vibra([120,80,120,80,200]);if(S.gSuono)suona(6)}
+      else if(S.gSuono)suona(3);
+    }
+    else if(st.fase==='fine'){fuochi(6);if(S.gSuono)suona(5)}
+  }
+  salva();
+  if(!$('vGioco').hidden)disegnaGioco();
+}
+function disegnaGioco(){
+  const c=$('gCorpo'),d=ST;
+  $('gSuono').checked=S.gSuono;
+  if(!d){c.innerHTML=`<div class="pan"><h2>${esc(S.nome)}</h2><p class="vuoto">${T('Mi sto collegando al villaggio…')}</p></div>`;return}
+  const nomeDi=pid=>{const x=d.lista.find(x=>x.pid===pid);return x?x.nome:''};
+  const io=` (${T('io')})`;
+  if(d.fase==='voto'&&d.q){
+    const sel=S.voto&&S.voto.rid===d.rid?S.voto.pid:'';
+    c.innerHTML=cartaDom(d.q,false)+
+      `<div class="nomi">${d.lista.map(x=>`<button data-p="${x.pid}" class="${x.pid===sel?'sel':''}" aria-pressed="${x.pid===sel}">${esc(x.nome||T('Senza nome'))}${x.pid===S.pid?io:''}</button>`).join('')}</div>`+
+      `<p class="nota">${sel&&nomeDi(sel)?`<b>${T('Hai votato')} ${esc(nomeDi(sel))}.</b> `:''}${T('Tocca il nome di chi voti. Il voto è segreto: puoi cambiarlo finché il Narratore non lo svela.')}</p>`+
+      `<p class="conta">${S.lang==='en'?`${d.nv} of ${d.nt} have voted`:`Hanno votato ${d.nv} su ${d.nt}`}</p>`;
+    return;
+  }
+  if(d.fase==='esito'&&d.esito&&d.q){
+    const e=d.esito,mio=S.voto&&S.voto.rid===d.rid?S.voto.pid:'',ok=mio&&e.vinc.includes(mio),tocca=e.vinc.includes(S.pid);
+    const p=d.punti[S.pid];
+    c.innerHTML=cartaDom(d.q,false)+
+      `<div class="pan">${vincHtml(e,tocca?`🍷 ${T('Tocca a te!')} ${T('Brindisi!')}`:T('Il villaggio ha scelto'))}${barre(e)}${penHtml(d.pen)}`+
+      `<div class="mio">${mio&&nomeDi(mio)?`${T('Avevi votato')} <b>${esc(nomeDi(mio))}</b>${ok?' · '+T('come la maggioranza: +1 punto'):''}`:T('Questa volta non hai votato.')}${p?`<br>${T('I tuoi punti')}: <b>${p[2]}</b>`:''}</div></div>`+
+      `<p class="vuoto">${T('Aspetta la prossima domanda…')}</p>`;
+    return;
+  }
+  if(d.fase==='fine'&&d.fine){
+    c.innerHTML=`<div class="pan">${fineHtml(d.fine)}<p class="nota" style="text-align:center">${T('Grazie di aver giocato. Buon 2027!')}</p></div>`;
+    return;
+  }
+  c.innerHTML=`<div class="pan"><h2>${T('Sei nel villaggio')}, ${esc(S.nome)}</h2><p>${T('Aspetta che il Narratore faccia la prima domanda.')}</p>`+
+    (d.lista.length?`<p class="nota">${T('Nel villaggio ci sono')} (${d.lista.length}): ${esc(d.lista.map(x=>x.nome).join(', '))}</p>`:'')+`</div>`;
+}
+
+/* ---------- Narratore ---------- */
+function lista(){
+  const ora=Date.now();
+  const l=Object.entries(G).filter(([pid,p])=>p.nome&&!S.esclusi.includes(pid)&&ora-p.t<FRESCO).map(([pid,p])=>({pid,nome:p.nome}));
+  for(const m of S.manuali)l.push({pid:m.pid,nome:m.nome,man:1});
+  return l.sort((a,b)=>a.nome.localeCompare(b.nome,'it',{sensitivity:'base'})||a.pid.localeCompare(b.pid));
+}
+function voti(){
+  const l=lista(),ok=new Set(l.map(x=>x.pid)),v={};
+  for(const{pid}of l){const p=G[pid];if(p&&S.rid&&p.rid===S.rid&&ok.has(p.voto))v[pid]=p.voto}
+  return v;
+}
+function pubblicaStato(){
+  salva();
+  pubblica('stato',{partita:S.tPartita,fase:S.fase,rid:S.rid,q:S.q,lista:lista().map(x=>({pid:x.pid,nome:x.nome})),nv:S.fase==='voto'?Object.keys(voti()).length:0,nt:lista().filter(x=>!x.man).length,
+    esito:S.esito,pen:S.pen,fine:S.fine,punti:Object.fromEntries(Object.entries(S.punti).map(([k,p])=>[k,[p.ric,p.vit,p.ok]])),t:Date.now()});
+}
+let tSt=0,rf=0;
+function cambiato(){ridisegna();clearTimeout(tSt);tSt=setTimeout(pubblicaStato,250)}
+function riceviGioc(pid,d){
+  if(!PID.test(pid))return;
+  G[pid]={nome:str(d.nome,24).trim(),rid:str(d.rid,12),voto:str(d.voto,12),t:+d.t||0};
+  cambiato();
+}
+function ridisegna(){if(rf)return;rf=requestAnimationFrame(()=>{rf=0;if(!$('vTab').hidden){disegnaGiro();disegnaVillaggio()}})}
+function restano(){return D.filter((d,i)=>(S.picc||!d[2])&&!S.usate.includes(i)).length}
+function prossima(mia){
+  let q;
+  if(mia)q={it:mia,en:mia,mia:1};
+  else{
+    let pool=D.map((d,i)=>i).filter(i=>(S.picc||!D[i][2])&&!S.usate.includes(i));
+    if(!pool.length){S.usate=[];pool=D.map((d,i)=>i).filter(i=>S.picc||!D[i][2])}
+    const i=pool[rnd(pool.length)];S.usate.push(i);q={it:D[i][0],en:D[i][1]};
+  }
+  S.nDom++;q.n=S.nDom;S.q=q;S.rid=id8();S.fase='voto';S.esito=null;S.pen=null;S.fine=null;
+  disegnaTab();pubblicaStato();leggi();
+}
+function svela(){
+  if(S.fase!=='voto')return;
+  const l=lista(),v=voti(),conti={},tot=Object.keys(v).length;
+  if(!tot){avviso(T('Nessun voto'),T('Aspetta che qualcuno voti'));return}
+  for(const k in v)conti[v[k]]=(conti[v[k]]||0)+1;
+  const righe=l.map(x=>({pid:x.pid,nome:x.nome,n:conti[x.pid]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n||a.nome.localeCompare(b.nome));
+  const max=righe[0].n,vinc=righe.filter(x=>x.n===max).map(x=>x.pid);
+  for(const x of l){const p=(S.punti[x.pid]??={nome:x.nome,ric:0,vit:0,ok:0});p.nome=x.nome}
+  for(const r of righe)S.punti[r.pid].ric+=r.n;
+  for(const pid of vinc)S.punti[pid].vit++;
+  for(const k in v)if(vinc.includes(v[k]))S.punti[k].ok++;
+  S.esito={righe,max,vinc,tot};S.fase='esito';
+  disegnaTab();pubblicaStato();
+  fuochi(5);if(S.tSuono)suona(6);
+  if(S.voce){const n=elenco(nomiVinc(S.esito));dici(S.lang==='en'?`The village has chosen ${n}`:`Il villaggio ha scelto ${n}`,true)}
+}
+function penitenza(){
+  if(S.fase!=='esito')return;
+  let p;do{p=PEN[rnd(PEN.length)]}while(S.pen&&p[0]===S.pen[0]);
+  S.pen=p;disegnaTab();pubblicaStato();
+  if(S.voce){try{speechSynthesis.cancel()}catch(e){}
+    if(S.voceL!=='en')dici(p[0],false,'it');if(S.voceL!=='it')dici(p[1],false,'en')}
+}
+function premiazione(){
+  const l=lista().map(x=>Object.assign({ric:0,vit:0,ok:0},S.punti[x.pid],{nome:x.nome}));
+  if(!l.length)return;
+  const top=(k,min)=>{const n=(min?Math.min:Math.max)(...l.map(x=>x[k]));return{n,nomi:l.filter(x=>x[k]===n).map(x=>x.nome)}};
+  S.fine={lupo:top('ric'),vegg:top('ok'),santo:top('ric',true)};S.fase='fine';
+  disegnaTab();pubblicaStato();fuochi(6);if(S.tSuono)suona(6);
+}
+function partitaNuova(){S.tPartita=id8();S.fase='attesa';S.rid='';S.q=null;S.esito=null;S.pen=null;S.fine=null;S.punti={};S.nDom=0;S.esclusi=[]}
+function linkGiocatori(){return location.origin+location.pathname+'?c='+S.tCodice}
+function qrSvg(testo){
+  if(!window.qrcode)return'';
+  try{
+    const q=qrcode(0,'M');q.addData(testo);q.make();
+    const n=q.getModuleCount();let p='';
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="QR"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fffaf3"/><path d="${p}" fill="#1a0b12"/></svg>`;
+  }catch(e){return''}
+}
+function disegnaGiro(){
+  const c=$('tGiro'),l=lista();
+  if(S.fase==='voto'&&S.q){
+    const v=voti(),nv=Object.keys(v).length,chi=l.filter(x=>!x.man),tutti=chi.length>0&&nv>=chi.length;
+    c.innerHTML=cartaDom(S.q,true)+
+      `<p class="conta${tutti?' tutti':''}">${tutti?T('Hanno votato tutti!'):S.lang==='en'?`${nv} of ${chi.length} have voted`:`Hanno votato ${nv} su ${chi.length}`}</p>`+
+      `<div class="chips">${chi.map(x=>`<span class="chip${v[x.pid]?' ok':''}">${v[x.pid]?'✓ ':''}${esc(x.nome)}</span>`).join('')}</div>`+
+      `<div class="riga" style="margin-top:16px"><button class="pri" data-a="svela" style="flex:3 1 200px;font-size:20px;min-height:58px">${T('Svela il voto')}</button><button class="sec" data-a="salta">${T('Salta la domanda')}</button></div>`+
+      `<p class="nota">${S.lang==='en'?`${restano()} questions left`:`Restano ${restano()} domande`}</p>`;
+    return;
+  }
+  if(S.fase==='esito'&&S.esito&&S.q){
+    c.innerHTML=cartaDom(S.q,true)+
+      `<div class="pan">${vincHtml(S.esito,'🍷 '+T('Brindisi per'))}${barre(S.esito)}${penHtml(S.pen&&{it:S.pen[0],en:S.pen[1]})}</div>`+
+      `<div class="riga"><button class="pri" data-a="prossima" style="flex:3 1 200px;font-size:20px;min-height:58px">${T('Prossima domanda')}</button><button class="sec" data-a="pen">${T('Pesca una penitenza')}</button></div>`+
+      `<p class="nota">${S.lang==='en'?`${restano()} questions left`:`Restano ${restano()} domande`}</p>`;
+    return;
+  }
+  if(S.fase==='fine'&&S.fine){
+    c.innerHTML=`<div class="pan">${fineHtml(S.fine)}</div><div class="riga"><button class="pri" data-a="nuova">${T('Nuova partita')}</button></div>`;
+    return;
+  }
+  c.innerHTML=`<div class="dom"><div class="q" style="margin:0">${T('Chi del villaggio…?')}</div><div class="q2" style="font-style:normal">${T('Quando ci siete tutti, parti con la prima domanda.')}</div></div>`+
+    `<div class="riga" style="margin-top:16px"><button class="pri" data-a="prossima" style="font-size:20px;min-height:58px" ${l.length<2?'disabled':''}>${T('Prima domanda')}</button></div>`+
+    (l.length<2?`<p class="nota">${T('Servono almeno due abitanti.')}</p>`:'');
+}
+function disegnaVillaggio(){
+  const l=lista();
+  $('gTitolo').textContent=T('Il villaggio')+(l.length?` (${l.length})`:'');
+  $('gioc').innerHTML=l.length?l.map(x=>`<button class="chip${x.man?' man':''}" data-p="${x.pid}">${esc(x.nome)}</button>`).join(''):
+    `<p class="vuoto" style="margin:0">${T(collegato?'Nessuno ancora. Manda il link o fai inquadrare il codice QR: gli abitanti compaiono qui.':'Mi sto collegando…')}</p>`;
+}
+function disegnaClassifica(){
+  const p=Object.values(S.punti);
+  if(!p.some(x=>x.ric||x.ok)){$('cls').innerHTML=`<p class="vuoto" style="margin:0">${T('Ancora nessun voto svelato.')}</p>`;return}
+  const col=(t,k,f)=>`<div><h3>${T(t)}</h3><ol>${p.filter(x=>x[k]).sort((a,b)=>b[k]-a[k]||a.nome.localeCompare(b.nome)).slice(0,8).map(x=>`<li><span>${esc(x.nome)}${k==='ric'&&x.vit?' '+'🍷'.repeat(Math.min(x.vit,6)):''}</span><em>${f(x[k])}</em></li>`).join('')}</ol></div>`;
+  $('cls').innerHTML=col('I più votati','ric',nVoti)+col('Chi conosce meglio il villaggio','ok',nPunti);
+}
+function disegnaTab(){
+  const url=linkGiocatori();
+  $('tCodice').textContent=S.tCodice;
+  $('tLink').textContent=url.replace(/^https?:\/\//,'');
+  if($('tQr').dataset.u!==url){const s=qrSvg(url);$('tQr').innerHTML=s;$('tQr').hidden=!s;$('tQr').dataset.u=url}
+  $('picc').checked=S.picc;$('voce').checked=S.voce;$('voceL').value=S.voceL;$('tSuono').checked=S.tSuono;
+  disegnaGiro();disegnaVillaggio();disegnaClassifica();
+}
+
+/* ---------- conferma ---------- */
+function chiedi(t,ok){
+  const d=$('dlg');$('dlgTxt').textContent=t;
+  $('dlgSi').onclick=()=>{d.close();ok()};$('dlgNo').onclick=()=>d.close();
+  if(d.showModal)d.showModal();else if(confirm(t))ok();
+}
+
+/* ---------- eventi ---------- */
+$('goGioca').onclick=()=>{S.ruolo='gioca';salva();vai();collega()};
+$('goTab').onclick=()=>{
+  S.ruolo='tab';
+  if(!S.tCodice)S.tCodice=nuovoCodice();
+  if(!S.tPartita)partitaNuova();
+  salva();vai();collega();
+};
+$('indietro1').onclick=()=>{S.ruolo='';salva();vai()};
+$('codice').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)};
+$('entra').onclick=()=>{
+  const nome=$('nome').value.trim().slice(0,24),cod=$('codice').value.trim().toUpperCase();
+  if(!nome){$('nome').focus();avviso(T('Il nome?'),T('Serve al villaggio per votarti'));return}
+  if(cod.length!==4){$('codice').focus();avviso(T('Il codice?'),T('Sono le 4 lettere sullo schermo del Narratore'));return}
+  if(cod!==S.codice){S.partita='';S.voto=null;S.eff=''}
+  S.nome=nome;S.codice=cod;if(!S.pid)S.pid=id8();
+  salva();vai();collega();
+};
+$('nome').onkeydown=$('codice').onkeydown=e=>{if(e.key==='Enter')$('entra').click()};
+$('gCorpo').onclick=e=>{
+  const b=e.target.closest('button[data-p]');if(!b||!ST||ST.fase!=='voto')return;
+  S.voto={rid:ST.rid,pid:b.dataset.p};salva();vibra(30);disegnaGioco();pubblicaGioc();
+};
+$('gSuono').onchange=e=>{S.gSuono=e.target.checked;salva()};
+$('esci').onclick=()=>chiedi(T('Esci dal villaggio? Il tuo nome sparisce dallo schermo del Narratore.'),()=>{
+  pubblica('g/'+S.pid,'');
+  S.ruolo='';S.codice='';S.voto=null;S.partita='';S.eff='';salva();
+  setTimeout(()=>{vai();collega()},300);
+});
+$('tGiro').onclick=e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='prossima')prossima();
+  else if(a==='svela')svela();
+  else if(a==='salta'){S.nDom--;prossima()}
+  else if(a==='pen')penitenza();
+  else if(a==='nuova'){partitaNuova();disegnaTab();pubblicaStato()}
+};
+function domandaMia(){
+  let t=$('mia').value.trim().replace(/^…+\s*/,'').slice(0,140);
+  if(!t){$('mia').focus();return}
+  const fai=()=>{if(S.fase==='voto')S.nDom--;$('mia').value='';prossima(t)};
+  if(S.fase==='voto')chiedi(T("C'è una domanda in corso: la sostituisco con la tua?"),fai);else fai();
+}
+$('miaVai').onclick=domandaMia;
+$('mia').onkeydown=e=>{if(e.key==='Enter')domandaMia()};
+function aggiungiMan(){
+  const n=$('man').value.trim().slice(0,24);if(!n){$('man').focus();return}
+  S.manuali.push({pid:'m'+id8(),nome:n});$('man').value='';disegnaVillaggio();disegnaGiro();pubblicaStato();
+}
+$('manVai').onclick=aggiungiMan;
+$('man').onkeydown=e=>{if(e.key==='Enter')aggiungiMan()};
+$('gioc').onclick=e=>{
+  const b=e.target.closest('button[data-p]');if(!b)return;
+  const pid=b.dataset.p,x=lista().find(x=>x.pid===pid);if(!x)return;
+  chiedi(S.lang==='en'?`Remove ${x.nome} from the village?`:`Tolgo ${x.nome} dal villaggio?`,()=>{
+    if(x.man)S.manuali=S.manuali.filter(m=>m.pid!==pid);
+    else{S.esclusi.push(pid);pubblica('g/'+pid,'')}
+    disegnaVillaggio();disegnaGiro();pubblicaStato();
+  });
+};
+$('picc').onchange=e=>{S.picc=e.target.checked;salva();disegnaGiro()};
+$('voce').onchange=e=>{S.voce=e.target.checked;salva()};
+$('voceL').onchange=e=>{S.voceL=e.target.value;salva()};
+$('tSuono').onchange=e=>{S.tSuono=e.target.checked;salva()};
+$('finale').onclick=()=>chiedi(T('Chiudo la partita e faccio la premiazione?'),premiazione);
+$('nuova').onclick=()=>chiedi(T('Inizio una nuova partita? Punti e classifica si azzerano; gli abitanti restano.'),()=>{partitaNuova();disegnaTab();pubblicaStato()});
+$('lIt').onclick=()=>{S.lang='it';salva();lingua();vai()};
+$('lEn').onclick=()=>{S.lang='en';salva();lingua();vai()};
+$('condividi').onclick=async()=>{
+  const url=linkGiocatori();
+  const testo=T('Chi del villaggio…? Apri il link, scrivi il tuo nome e vota dal telefono.');
+  if(navigator.share){try{await navigator.share({title:T('Chi del villaggio…?'),text:testo,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(testo+' '+url);avviso(T('Link copiato'),T('Incollalo nel gruppo'))}
+  catch(e){avviso(S.tCodice,T('Fai aprire il sito e scrivere questo codice'))}
+};
+$('esciTab').onclick=()=>{S.ruolo='';salva();vai();collega()};
+
+/* ---------- avvio ---------- */
+carica();
+if(!S.lang)S.lang=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en';
+lingua();
+const qc=QS.get('c');
+if(qc&&/^[A-Za-z]{4}$/.test(qc)&&S.ruolo!=='tab'){
+  const c=qc.toUpperCase();
+  if(c!==S.codice){S.codice=c;S.partita='';S.voto=null;S.eff=''}
+  if(!S.ruolo)S.ruolo='gioca';
+  salva();
+}
+vai();collega();
+}
+</script>
+</body>
+</html>
