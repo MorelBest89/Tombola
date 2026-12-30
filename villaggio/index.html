@@ -22,7 +22,12 @@ main{position:relative;max-width:860px;margin:0 auto;padding:10px 16px 60px}
 .host main{max-width:1320px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .casa header{display:none}
-.lingua{display:flex;justify-content:flex-end;margin-bottom:8px}
+.cima{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lingua{display:flex;justify-content:flex-end;margin-left:auto}
+#aa{min-height:44px;padding:8px 16px;border-radius:99px;font-size:15px}
+#aa[aria-pressed=true]{background:var(--oro);color:#2a1218}
+.host #aa{display:none}
+.ascolta{width:100%;margin-top:12px}
 .lingua button{min-height:44px;padding:8px 16px;border-radius:99px 0 0 99px;background:transparent;color:var(--oro2);border:1.5px solid rgba(226,185,106,.6);font-size:15px}
 .lingua button+button{border-radius:0 99px 99px 0;border-left:0}
 .lingua button[aria-pressed=true]{background:var(--oro);color:#2a1218}
@@ -133,13 +138,60 @@ dialog{border:2px solid var(--oro);border-radius:14px;padding:20px;max-width:340
 dialog::backdrop{background:rgba(14,5,9,.75)}
 dialog .riga{margin-top:16px}
 dialog button:not(.pri){background:var(--casella)}
+/* testo grande: per chi vede poco */
+.grande{font-size:22px}
+.grande main{padding-left:10px;padding-right:10px}
+.grande button,.grande input,.grande select{font-size:24px}
+.grande #aa,.grande .lingua button{font-size:20px;min-height:56px}
+.grande header h1{display:none}
+.grande h2{font:800 34px/1.15 Nunito,sans-serif;color:#fff}
+.grande .nota,.grande .vuoto{font-size:22px;line-height:1.4;color:#fff}
+.grande .stato{font-size:18px}
+.grande label{font-size:24px}
+.grande input{min-height:72px;font-size:30px;border-width:3px;font-weight:800;color:#000}
+.grande #codice{font-size:36px}
+.grande .sw input{width:36px;height:36px}
+.grande .cop p{font-size:23px;color:#fff}
+.grande .scelta button{grid-template-columns:1fr}
+.grande .scelta svg{display:none}
+.grande .scelta b{font:800 34px/1.1 Nunito,sans-serif;color:#000}
+.grande .scelta span{font-size:22px;color:var(--ink)}
+.grande .come li{font-size:22px;color:#fff}
+.grande .pan{padding:14px 12px}
+.grande .dom{padding:18px 12px 20px;outline:0;border-width:4px}
+.grande .dom .k{font-size:24px;justify-content:center}
+.grande .dom .k span{display:none}
+.grande .dom .q{font:800 clamp(38px,11.5vw,62px)/1.14 Nunito,sans-serif;color:#000}
+.grande .ascolta{min-height:72px;font-size:26px;color:#fff;border-width:3px}
+.grande .nomi{grid-template-columns:1fr;gap:14px}
+.grande .nomi button{min-height:92px;font-size:clamp(34px,10vw,48px);line-height:1.1;border-width:4px;border-radius:18px;color:#000;background:#fff}
+.grande .nomi button.sel{background:#ffd84a;color:#000;border-color:#fff;box-shadow:0 0 0 6px var(--sangue)}
+.grande .nomi button.sel::before{content:"✓ "}
+.grande .conta{font-size:26px;color:#fff}
+.grande .vinc .eti{font-size:26px;color:#fff}
+.grande .vinc .big{font:800 clamp(50px,15vw,84px)/1.05 Nunito,sans-serif;color:#ffd84a}
+.grande .vinc .sub{font-size:26px}
+.grande .br{grid-template-columns:1fr 56px;gap:4px 10px}
+.grande .br b{grid-column:1/3;font-size:30px;color:#fff}
+.grande .br.w b{color:#ffd84a}
+.grande .br em{font-size:30px}
+.grande .barra{height:22px}
+.grande .pen{font-size:30px;line-height:1.25}
+.grande .pen small{font-size:21px}
+.grande .mio{font-size:26px;color:#000}
+.grande .premio .t{font:800 26px/1.15 Nunito,sans-serif;color:#000}
+.grande .premio .n{font:800 clamp(38px,11vw,58px)/1.1 Nunito,sans-serif}
+.grande .premio .d{font-size:21px;color:var(--ink)}
+.grande dialog{max-width:94vw;font-size:26px;font-weight:700}
+.grande dialog button{min-height:68px;font-size:26px}
+.grande #toast small{font-size:26px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="casa">
 <main>
-<div class="lingua" role="group" aria-label="Lingua / Language"><button id="lIt">Italiano</button><button id="lEn">English</button></div>
+<div class="cima"><button id="aa" class="sec" aria-pressed="false"><span aria-hidden="true">Aa</span> <span data-t>Testo grande</span></button><div class="lingua" role="group" aria-label="Lingua / Language"><button id="lIt">Italiano</button><button id="lEn">English</button></div></div>
 <header>
   <h1 data-t>Chi del villaggio…?</h1>
   <span id="stato" class="stato" hidden></span>
@@ -344,7 +396,7 @@ const PEN=[
 ["Fai un complimento sincero a chi sta alla tua sinistra.","Pay a sincere compliment to the person on your left."],
 ["Difenditi: hai trenta secondi per convincere il villaggio che non è vero.","Defend yourself: you have thirty seconds to convince the village it isn't true."]
 ];
-const EN={"Chi del villaggio…?":"Who in the village…?","Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","Il <b>Narratore</b> fa una domanda sullo schermo grande. Ogni <b>abitante</b> vota di nascosto dal telefono chi del villaggio se la merita di più. Poi si svela il voto… e il più votato brinda.":"The <b>Narrator</b> puts a question on the big screen. Every <b>villager</b> secretly votes from their phone for whoever in the village deserves it most. Then the vote is revealed… and the most voted raises a glass.","Sono del villaggio":"I'm a villager","Scrivo il mio nome e voto dal telefono":"I type my name and vote from my phone","Faccio il Narratore":"I'm the Narrator","Tengo lo schermo grande: faccio le domande e svelo i voti (un solo schermo)":"I run the big screen: I ask the questions and reveal the votes (one screen only)","Come si gioca":"How to play","Il Narratore apre il gioco sul PC collegato alla TV e manda il link (o fa inquadrare il codice QR).":"The Narrator opens the game on the computer connected to the TV and sends the link (or lets everyone scan the QR code).","Ognuno apre il link sul telefono e scrive il suo nome.":"Everyone opens the link on their phone and types their name.","A ogni domanda tutti votano un abitante. Il voto è segreto e si può cambiare finché il Narratore non lo svela.":"For each question everyone votes for a villager. The vote is secret and can be changed until the Narrator reveals it.","Il più votato fa un brindisi, o pesca una penitenza. Chi ha votato il più votato prende un punto.":"The most voted raises a glass, or draws a dare. Whoever voted for the most voted scores a point.","Alla fine c'è la premiazione: il Lupo della serata, il Veggente e il Santo del villaggio.":"At the end come the awards: the Wolf of the night, the Seer and the Saint of the village.","Buon 2027!":"Happy 2027!","Entra nel villaggio":"Enter the village","Come ti chiami?":"What's your name?","Il tuo nome":"Your name","Codice del Narratore":"Narrator's code","Lo trovi sullo schermo del Narratore. Se hai aperto il link o inquadrato il codice QR, è già scritto.":"You'll find it on the Narrator's screen. If you opened the link or scanned the QR code, it's already filled in.","Indietro":"Back","Entra":"Enter","Suoni e vibrazione":"Sounds and vibration","Esci dal villaggio":"Leave the village","Fai una domanda tua":"Ask your own question","Chi del villaggio…":"Who in the village…","…ha rotto più bicchieri quest'anno?":"…broke the most glasses this year?","Fai questa":"Ask this one","Per le battute che capite solo voi. Compare a tutti così come la scrivi.":"For your inside jokes. Everyone sees it exactly as you type it.","Codice del villaggio":"Village code","Manda il link al villaggio":"Send the link to the village","Qualcuno è senza telefono?":"Someone without a phone?","Il suo nome":"Their name","Aggiungi":"Add","Chi viene aggiunto a mano può essere votato ma non vota. Tocca un nome per toglierlo dal villaggio.":"People added by hand can be voted for but don't vote. Tap a name to remove it from the village.","Classifica":"Scoreboard","Anche le domande piccanti":"Include the spicy questions","Leggi la domanda ad alta voce":"Read the question aloud","Suoni quando si svela il voto":"Sounds when the vote is revealed","Premiazione finale":"Final awards","Nuova partita":"New game","Torna all'inizio":"Back to start","Sì":"Yes","Collegato":"Connected","Mi collego":"Connecting","Senza nome":"No name","Domanda":"Question","Il villaggio":"The village","Nessuno ancora. Manda il link o fai inquadrare il codice QR: gli abitanti compaiono qui.":"Nobody yet. Send the link or let people scan the QR code: villagers show up here.","Mi sto collegando…":"Connecting…","Mi sto collegando al villaggio…":"Connecting to the village…","Quando ci siete tutti, parti con la prima domanda.":"When everyone is in, start with the first question.","Prima domanda":"First question","Servono almeno due abitanti.":"You need at least two villagers.","Svela il voto":"Reveal the vote","Salta la domanda":"Skip this question","Hanno votato tutti!":"Everyone has voted!","Prossima domanda":"Next question","Pesca una penitenza":"Draw a dare","Penitenza":"Dare","Brindisi per":"A toast to","Il villaggio ha scelto":"The village has chosen","Pari merito: brindate insieme!":"It's a tie: raise your glasses together!","Nessun voto":"No votes","Aspetta che qualcuno voti":"Wait for someone to vote","I più votati":"Most voted","Chi conosce meglio il villaggio":"Who knows the village best","Ancora nessun voto svelato.":"No votes revealed yet.","Il Lupo della serata":"The Wolf of the night","Il Veggente del villaggio":"The Seer of the village","Il Santo del villaggio":"The Saint of the village","il più votato di tutti":"the most voted of all","ha indovinato più volte il voto del villaggio":"guessed the village's vote most often","il meno votato":"the least voted","La premiazione":"The awards","Sei nel villaggio":"You're in the village","Aspetta che il Narratore faccia la prima domanda.":"Wait for the Narrator to ask the first question.","Nel villaggio ci sono":"In the village","Tocca il nome di chi voti. Il voto è segreto: puoi cambiarlo finché il Narratore non lo svela.":"Tap the name you vote for. Your vote is secret: you can change it until the Narrator reveals it.","Hai votato":"You voted for","io":"me","Tocca a te!":"It's you!","Brindisi!":"Cheers!","Avevi votato":"You voted for","come la maggioranza: +1 punto":"with the majority: +1 point","Questa volta non hai votato.":"You didn't vote this time.","I tuoi punti":"Your points","Aspetta la prossima domanda…":"Wait for the next question…","Il nome?":"Your name?","Serve al villaggio per votarti":"The village needs it to vote for you","Il codice?":"The code?","Sono le 4 lettere sullo schermo del Narratore":"It's the 4 letters on the Narrator's screen","Esci dal villaggio? Il tuo nome sparisce dallo schermo del Narratore.":"Leave the village? Your name disappears from the Narrator's screen.","C'è una domanda in corso: la sostituisco con la tua?":"There's a question in progress: replace it with yours?","Chiudo la partita e faccio la premiazione?":"End the game and show the awards?","Inizio una nuova partita? Punti e classifica si azzerano; gli abitanti restano.":"Start a new game? Points and scoreboard are reset; the villagers stay.","Chi del villaggio…? Apri il link, scrivi il tuo nome e vota dal telefono.":"Who in the village…? Open the link, type your name and vote from your phone.","Link copiato":"Link copied","Incollalo nel gruppo":"Paste it in the group","Fai aprire il sito e scrivere questo codice":"Ask them to open the site and type this code","Nuova domanda":"New question","Partita finita":"Game over","Grazie di aver giocato. Buon 2027!":"Thanks for playing. Happy 2027!"};
+const EN={"Chi del villaggio…?":"Who in the village…?","Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","Il <b>Narratore</b> fa una domanda sullo schermo grande. Ogni <b>abitante</b> vota di nascosto dal telefono chi del villaggio se la merita di più. Poi si svela il voto… e il più votato brinda.":"The <b>Narrator</b> puts a question on the big screen. Every <b>villager</b> secretly votes from their phone for whoever in the village deserves it most. Then the vote is revealed… and the most voted raises a glass.","Sono del villaggio":"I'm a villager","Scrivo il mio nome e voto dal telefono":"I type my name and vote from my phone","Faccio il Narratore":"I'm the Narrator","Tengo lo schermo grande: faccio le domande e svelo i voti (un solo schermo)":"I run the big screen: I ask the questions and reveal the votes (one screen only)","Come si gioca":"How to play","Il Narratore apre il gioco sul PC collegato alla TV e manda il link (o fa inquadrare il codice QR).":"The Narrator opens the game on the computer connected to the TV and sends the link (or lets everyone scan the QR code).","Ognuno apre il link sul telefono e scrive il suo nome.":"Everyone opens the link on their phone and types their name.","A ogni domanda tutti votano un abitante. Il voto è segreto e si può cambiare finché il Narratore non lo svela.":"For each question everyone votes for a villager. The vote is secret and can be changed until the Narrator reveals it.","Il più votato fa un brindisi, o pesca una penitenza. Chi ha votato il più votato prende un punto.":"The most voted raises a glass, or draws a dare. Whoever voted for the most voted scores a point.","Alla fine c'è la premiazione: il Lupo della serata, il Veggente e il Santo del villaggio.":"At the end come the awards: the Wolf of the night, the Seer and the Saint of the village.","Buon 2027!":"Happy 2027!","Entra nel villaggio":"Enter the village","Come ti chiami?":"What's your name?","Il tuo nome":"Your name","Codice del Narratore":"Narrator's code","Lo trovi sullo schermo del Narratore. Se hai aperto il link o inquadrato il codice QR, è già scritto.":"You'll find it on the Narrator's screen. If you opened the link or scanned the QR code, it's already filled in.","Indietro":"Back","Entra":"Enter","Suoni e vibrazione":"Sounds and vibration","Esci dal villaggio":"Leave the village","Fai una domanda tua":"Ask your own question","Chi del villaggio…":"Who in the village…","…ha rotto più bicchieri quest'anno?":"…broke the most glasses this year?","Fai questa":"Ask this one","Per le battute che capite solo voi. Compare a tutti così come la scrivi.":"For your inside jokes. Everyone sees it exactly as you type it.","Codice del villaggio":"Village code","Manda il link al villaggio":"Send the link to the village","Qualcuno è senza telefono?":"Someone without a phone?","Il suo nome":"Their name","Aggiungi":"Add","Chi viene aggiunto a mano può essere votato ma non vota. Tocca un nome per toglierlo dal villaggio.":"People added by hand can be voted for but don't vote. Tap a name to remove it from the village.","Classifica":"Scoreboard","Anche le domande piccanti":"Include the spicy questions","Leggi la domanda ad alta voce":"Read the question aloud","Suoni quando si svela il voto":"Sounds when the vote is revealed","Premiazione finale":"Final awards","Nuova partita":"New game","Torna all'inizio":"Back to start","Sì":"Yes","Collegato":"Connected","Mi collego":"Connecting","Senza nome":"No name","Domanda":"Question","Il villaggio":"The village","Nessuno ancora. Manda il link o fai inquadrare il codice QR: gli abitanti compaiono qui.":"Nobody yet. Send the link or let people scan the QR code: villagers show up here.","Mi sto collegando…":"Connecting…","Mi sto collegando al villaggio…":"Connecting to the village…","Quando ci siete tutti, parti con la prima domanda.":"When everyone is in, start with the first question.","Prima domanda":"First question","Servono almeno due abitanti.":"You need at least two villagers.","Svela il voto":"Reveal the vote","Salta la domanda":"Skip this question","Hanno votato tutti!":"Everyone has voted!","Prossima domanda":"Next question","Pesca una penitenza":"Draw a dare","Penitenza":"Dare","Brindisi per":"A toast to","Il villaggio ha scelto":"The village has chosen","Pari merito: brindate insieme!":"It's a tie: raise your glasses together!","Nessun voto":"No votes","Aspetta che qualcuno voti":"Wait for someone to vote","I più votati":"Most voted","Chi conosce meglio il villaggio":"Who knows the village best","Ancora nessun voto svelato.":"No votes revealed yet.","Il Lupo della serata":"The Wolf of the night","Il Veggente del villaggio":"The Seer of the village","Il Santo del villaggio":"The Saint of the village","il più votato di tutti":"the most voted of all","ha indovinato più volte il voto del villaggio":"guessed the village's vote most often","il meno votato":"the least voted","La premiazione":"The awards","Sei nel villaggio":"You're in the village","Aspetta che il Narratore faccia la prima domanda.":"Wait for the Narrator to ask the first question.","Nel villaggio ci sono":"In the village","Tocca il nome di chi voti. Il voto è segreto: puoi cambiarlo finché il Narratore non lo svela.":"Tap the name you vote for. Your vote is secret: you can change it until the Narrator reveals it.","Hai votato":"You voted for","io":"me","Tocca a te!":"It's you!","Brindisi!":"Cheers!","Avevi votato":"You voted for","come la maggioranza: +1 punto":"with the majority: +1 point","Questa volta non hai votato.":"You didn't vote this time.","I tuoi punti":"Your points","Aspetta la prossima domanda…":"Wait for the next question…","Il nome?":"Your name?","Serve al villaggio per votarti":"The village needs it to vote for you","Il codice?":"The code?","Sono le 4 lettere sullo schermo del Narratore":"It's the 4 letters on the Narrator's screen","Esci dal villaggio? Il tuo nome sparisce dallo schermo del Narratore.":"Leave the village? Your name disappears from the Narrator's screen.","C'è una domanda in corso: la sostituisco con la tua?":"There's a question in progress: replace it with yours?","Chiudo la partita e faccio la premiazione?":"End the game and show the awards?","Inizio una nuova partita? Punti e classifica si azzerano; gli abitanti restano.":"Start a new game? Points and scoreboard are reset; the villagers stay.","Chi del villaggio…? Apri il link, scrivi il tuo nome e vota dal telefono.":"Who in the village…? Open the link, type your name and vote from your phone.","Link copiato":"Link copied","Incollalo nel gruppo":"Paste it in the group","Fai aprire il sito e scrivere questo codice":"Ask them to open the site and type this code","Nuova domanda":"New question","Partita finita":"Game over","Testo grande":"Large text","Ascolta la domanda":"Listen to the question","Ascolta il risultato":"Listen to the result","Grazie di aver giocato. Buon 2027!":"Thanks for playing. Happy 2027!"};
 const T=s=>S.lang==='en'&&EN[s]||s;
 const PRE=l=>l==='en'?'Who in the village…':'Chi del villaggio…';
 const nVoti=n=>S.lang==='en'?`${n} vote${n===1?'':'s'}`:`${n} vot${n===1?'o':'i'}`;
@@ -354,10 +406,10 @@ function lingua(){
   document.documentElement.lang=S.lang;
   for(const e of document.querySelectorAll('[data-t]')){e._o??=e.innerHTML;e.innerHTML=T(e._o)}
   for(const e of document.querySelectorAll('[data-tp]')){e._p??=e.placeholder;e.placeholder=T(e._p)}
-  $('lIt').setAttribute('aria-pressed',S.lang!=='en');$('lEn').setAttribute('aria-pressed',S.lang==='en');
+  $('lIt').setAttribute('aria-pressed',S.lang!=='en');$('lEn').setAttribute('aria-pressed',S.lang==='en');$('aa').setAttribute('aria-pressed',!!S.grande);
   document.title=T('Chi del villaggio…?');
 }
-let S={ruolo:'',nome:'',pid:'',codice:'',lang:'',partita:'',voto:null,eff:'',gSuono:true,
+let S={ruolo:'',nome:'',pid:'',codice:'',lang:'',partita:'',voto:null,eff:'',gSuono:true,grande:false,
        tCodice:'',tPartita:'',usate:[],fase:'attesa',rid:'',q:null,esito:null,pen:null,fine:null,manuali:[],esclusi:[],punti:{},nDom:0,picc:true,voce:true,voceL:'due',tSuono:true};
 let cli=null,collegato=false,G={},ST=null;
 
@@ -441,7 +493,7 @@ function passo(){
 
 /* ---------- viste ---------- */
 const dentro=()=>S.ruolo==='gioca'&&S.nome&&S.codice.length===4;
-function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;document.body.classList.toggle('casa',v==='vInizio');document.body.classList.toggle('host',v==='vTab');window.scrollTo(0,0)}
+function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;document.body.classList.toggle('casa',v==='vInizio');document.body.classList.toggle('host',v==='vTab');document.body.classList.toggle('grande',!!S.grande&&v!=='vTab');window.scrollTo(0,0)}
 function vai(){
   if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
   else if(dentro()){mostra('vGioco');disegnaGioco()}
@@ -562,7 +614,7 @@ function disegnaGioco(){
   const io=` (${T('io')})`;
   if(d.fase==='voto'&&d.q){
     const sel=S.voto&&S.voto.rid===d.rid?S.voto.pid:'';
-    c.innerHTML=cartaDom(d.q,false)+
+    c.innerHTML=cartaDom(d.q,false)+(S.grande?`<button class="sec ascolta" data-leggi>🔊 ${T('Ascolta la domanda')}</button>`:'')+
       `<div class="nomi">${d.lista.map(x=>`<button data-p="${x.pid}" class="${x.pid===sel?'sel':''}" aria-pressed="${x.pid===sel}">${esc(x.nome||T('Senza nome'))}${x.pid===S.pid?io:''}</button>`).join('')}</div>`+
       `<p class="nota">${sel&&nomeDi(sel)?`<b>${T('Hai votato')} ${esc(nomeDi(sel))}.</b> `:''}${T('Tocca il nome di chi voti. Il voto è segreto: puoi cambiarlo finché il Narratore non lo svela.')}</p>`+
       `<p class="conta">${S.lang==='en'?`${d.nv} of ${d.nt} have voted`:`Hanno votato ${d.nv} su ${d.nt}`}</p>`;
@@ -571,9 +623,9 @@ function disegnaGioco(){
   if(d.fase==='esito'&&d.esito&&d.q){
     const e=d.esito,mio=S.voto&&S.voto.rid===d.rid?S.voto.pid:'',ok=mio&&e.vinc.includes(mio),tocca=e.vinc.includes(S.pid);
     const p=d.punti[S.pid];
-    c.innerHTML=cartaDom(d.q,false)+
+    c.innerHTML=(S.grande?`<button class="sec ascolta" data-leggi style="margin-top:0">🔊 ${T('Ascolta il risultato')}</button>`:cartaDom(d.q,false))+
       `<div class="pan">${vincHtml(e,tocca?`🍷 ${T('Tocca a te!')} ${T('Brindisi!')}`:T('Il villaggio ha scelto'))}${barre(e)}${penHtml(d.pen)}`+
-      `<div class="mio">${mio&&nomeDi(mio)?`${T('Avevi votato')} <b>${esc(nomeDi(mio))}</b>${ok?' · '+T('come la maggioranza: +1 punto'):''}`:T('Questa volta non hai votato.')}${p?`<br>${T('I tuoi punti')}: <b>${p[2]}</b>`:''}</div></div>`+
+      `<div class="mio">${mio&&nomeDi(mio)?`${T('Avevi votato')} <b>${esc(nomeDi(mio))}</b>${ok?' · '+T('come la maggioranza: +1 punto'):''}`:T('Questa volta non hai votato.')}${p?`<br>${T('I tuoi punti')}: <b>${p[2]}</b>`:''}</div></div>`+(S.grande?cartaDom(d.q,false):'')+
       `<p class="vuoto">${T('Aspetta la prossima domanda…')}</p>`;
     return;
   }
@@ -736,10 +788,23 @@ $('entra').onclick=()=>{
   salva();vai();collega();
 };
 $('nome').onkeydown=$('codice').onkeydown=e=>{if(e.key==='Enter')$('entra').click()};
+function leggiMio(){
+  const d=ST;if(!d||!d.q)return;
+  const a=S.lang==='en'?'en':'it';
+  let t=PRE(a).replace('…','')+' '+d.q[a];
+  if(d.fase==='esito'&&d.esito){
+    t=`${T('Il villaggio ha scelto')} ${elenco(nomiVinc(d.esito))}. ${nVoti(d.esito.max)}.`;
+    if(d.pen)t+=` ${T('Penitenza')}: ${d.pen[a]}`;
+  }
+  dici(t,true,a);
+}
 $('gCorpo').onclick=e=>{
+  if(e.target.closest('[data-leggi]')){leggiMio();return}
   const b=e.target.closest('button[data-p]');if(!b||!ST||ST.fase!=='voto')return;
   S.voto={rid:ST.rid,pid:b.dataset.p};salva();vibra(30);disegnaGioco();pubblicaGioc();
+  if(S.grande){const x=ST.lista.find(x=>x.pid===S.voto.pid);if(x)avviso('✓ '+x.nome,T('Hai votato'))}
 };
+$('aa').onclick=()=>{S.grande=!S.grande;salva();lingua();vai()};
 $('gSuono').onchange=e=>{S.gSuono=e.target.checked;salva()};
 $('esci').onclick=()=>chiedi(T('Esci dal villaggio? Il tuo nome sparisce dallo schermo del Narratore.'),()=>{
   pubblica('g/'+S.pid,'');
@@ -798,6 +863,7 @@ $('esciTab').onclick=()=>{S.ruolo='';salva();vai();collega()};
 /* ---------- avvio ---------- */
 carica();
 if(!S.lang)S.lang=(navigator.language||'it').toLowerCase().startsWith('it')?'it':'en';
+if(QS.get('g')==='1'&&!S.grande){S.grande=true;salva()}
 lingua();
 const qc=QS.get('c');
 if(qc&&/^[A-Za-z]{4}$/.test(qc)&&S.ruolo!=='tab'){
