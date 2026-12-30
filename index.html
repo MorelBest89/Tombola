@@ -128,6 +128,27 @@ dialog .riga{margin-top:16px}
 dialog button:not(.pri){background:var(--casella)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* schermo TV */
+#tvCod{text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px}
+body.tv main{max-width:none;padding:1.5vh 2vw}
+body.tv .lingua{position:absolute;right:2vw;top:1.5vh;margin:0}
+body.tv header{padding-right:230px;min-height:44px;margin-bottom:1vh}
+#vTv{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:2vw;align-items:center}
+.tvS{display:flex;flex-direction:column;align-items:center;gap:1.3vh;text-align:center}
+#vTv .palla{--d:min(22vw,32vh)}
+#vTv .ult i{width:max(38px,5.4vh);height:max(38px,5.4vh);font-size:max(16px,2.6vh)}
+#vConta{font-size:max(16px,2.4vh)}
+.tvP{display:grid;gap:.7vh;width:100%}
+.tvP div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:.7vh 14px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--oro2);font-weight:700;font-size:max(15px,2.3vh)}
+.tvP b{font:700 max(19px,3vh)/1.1 var(--tit);color:var(--oro)}
+.tvP div.si{background:linear-gradient(#f3dca4,var(--oro));color:#2a1218}
+.tvP div.si b{color:#2a1218}
+.tvC{width:100%}
+#vTab2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4vh 1vw}
+#vTab2 .blk{padding:.8vh}
+#vTab2 .n div{aspect-ratio:auto;height:calc((100vh - 140px)/9 - 1.1vh);min-height:22px;font-size:min(5vh,3.2vw)}
+#vTab2 .n div.x,#vTab2 .n div.u{border-radius:99px}
+@media(orientation:portrait){#vTv{grid-template-columns:minmax(0,1fr)}#vTv .palla{--d:min(54vw,220px)}#vTab2 .n div{height:auto;aspect-ratio:1;font-size:clamp(13px,3.6vw,22px)}}
 </style>
 </head>
 <body class="casa">
@@ -159,6 +180,7 @@ dialog button:not(.pri){background:var(--casella)}
   <div class="scelta">
     <button id="goGioca"><svg viewBox="0 0 76 76" aria-hidden="true"><g transform="rotate(-8 38 38)"><rect x="5" y="17" width="66" height="44" rx="4" fill="#5a2430"/><g fill="#fffaf3"><rect x="10" y="22" width="12" height="10" rx="2"/><rect x="38" y="22" width="12" height="10" rx="2"/><rect x="24" y="34" width="12" height="10" rx="2"/><rect x="52" y="34" width="14" height="10" rx="2"/><rect x="10" y="46" width="12" height="10" rx="2"/></g><circle cx="59" cy="27" r="6" fill="#e2b96a"/><circle cx="16" cy="39" r="6" fill="#a3201f"/><circle cx="44" cy="51" r="6" fill="#a3201f"/></g></svg><b data-t>Sono del villaggio</b><span data-t>Prendo da 1 a 6 cartelle e segno i numeri</span></button>
     <button id="goTab"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="#2a1218"/><circle cx="38" cy="38" r="27" fill="#f6e7c1"/><g fill="#e3d0a2"><circle cx="24" cy="26" r="4"/><circle cx="54" cy="52" r="5"/><circle cx="52" cy="22" r="2.500"/></g><text x="38" y="47" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="25" fill="#2a1218">27</text></svg><b data-t>Faccio il Narratore</b><span data-t>Tengo il tabellone: estraggo i numeri e vedo i premi di tutti (un solo telefono)</span></button>
+    <button id="goTv"><svg viewBox="0 0 76 76" aria-hidden="true"><rect x="5" y="13" width="66" height="44" rx="5" fill="#2a1218"/><rect x="9" y="17" width="58" height="36" rx="2" fill="#5a2430"/><circle cx="38" cy="35" r="12" fill="#f6e7c1"/><circle cx="33" cy="31" r="2.500" fill="#e3d0a2"/><circle cx="43" cy="40" r="3" fill="#e3d0a2"/><path d="M38 57v8M24 66h28" stroke="#2a1218" stroke-width="5" stroke-linecap="round"/></svg><b data-t>Schermo TV</b><span data-t>Mostro a tutti in grande i numeri usciti e i premi</span></button>
   </div>
   <svg class="falo" viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="102" rx="56" ry="6" fill="#0d0508"/><path class="fi" d="M75 4c6 20 32 32 26 58-3 14-14 20-26 20s-25-7-26-22c-1-14 10-18 12-30 5 4 7 9 7 14 7-9 10-24 7-40Z" fill="#c0392b"/><path class="fi" d="M77 28c3 14 18 22 14 38-2 10-9 15-17 15s-16-6-15-16c1-9 8-12 9-20 3 3 4 6 4 9 4-7 6-16 5-26Z" fill="#e9b949"/><path class="fi" d="M75 52c2 8 9 11 7 19-1 6-4 9-8 9s-8-3-7-9c0-6 7-10 8-19Z" fill="#fdf0c4"/><path d="M28 74h94c-3 17-20 25-47 25s-44-8-47-25Z" fill="#4a2a30"/><path d="M28 74h94l-1.500 6H29.500Z" fill="#6e444a"/><path d="m45 94-8 12M105 94l8 12" stroke="#4a2a30" stroke-width="5" stroke-linecap="round"/></svg>
   <p class="auguri" data-t>Buon 2027!</p>
@@ -192,6 +214,7 @@ dialog button:not(.pri){background:var(--casella)}
   <div class="pan cod">
     <div><div class="nota" style="margin:0" data-t>Codice partita</div><div id="tCodice" class="big">----</div></div>
     <button class="pri" id="condividi" data-t>Manda il link al villaggio</button>
+    <p class="nota" style="flex-basis:100%;margin:0" data-t>Per la TV: apri questo sito sulla TV o su un PC collegato, scegli «Schermo TV» e scrivi questo codice.</p>
   </div>
   <div class="pan estr">
     <div id="tPalla" class="palla vuota">–</div>
@@ -217,6 +240,27 @@ dialog button:not(.pri){background:var(--casella)}
   </div>
   <div class="riga" style="margin-top:14px"><button class="sec" id="esciTab" data-t>Torna all'inizio</button></div>
 </section>
+<section id="vTvN" hidden>
+  <div class="pan">
+    <h2 data-t>Il Tombolone sulla TV</h2>
+    <p class="nota" data-t>Apri questa pagina sulla TV, o su un PC collegato alla TV, e scrivi il codice che vedi sul telefono del Narratore.</p>
+    <label for="tvCod" data-t>Codice del Narratore</label>
+    <input id="tvCod" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
+    <div class="riga" style="margin-top:16px"><button class="sec" id="tvInd" data-t>Indietro</button><button class="pri" id="tvVai" data-t>Mostra sulla TV</button></div>
+  </div>
+</section>
+
+<section id="vTv" hidden>
+  <div class="tvS">
+    <div id="vPalla" class="palla vuota">–</div>
+    <div id="vUlt" class="ult"></div>
+    <div id="vConta"></div>
+    <div id="vPremi" class="tvP"></div>
+    <div class="riga tvC"><button class="sec" id="tvPieno" data-t>Schermo intero</button><button class="sec" id="tvEsci" data-t>Esci</button></div>
+    <label class="sw" style="margin:0"><input type="checkbox" id="tvVoce"> <span data-t>Voce e suoni dalla TV</span></label>
+  </div>
+  <div id="vTab2"></div>
+</section>
 </main>
 
 <canvas id="cielo" aria-hidden="true"></canvas>
@@ -232,9 +276,10 @@ const BROKER='wss://broker.hivemq.com:8884/mqtt';
 const RADICE='tombola-mb89/v1/';
 const NOMI_L={it:['','','Ambo','Terno','Quaterna','Cinquina','Tombola'],en:['','','Two in a row','Three in a row','Four in a row','Five in a row','Tombola']};
 const NOMI=new Proxy([],{get:(_,k)=>NOMI_L[S.lang==='en'?'en':'it'][k]});
-const EN={"Lupus in fabula · Capodanno 2027": "Lupus in fabula · New Year's Eve 2027", "La notte cala sul villaggio… e si gioca a tombola. Il <b>Narratore</b> tiene il tabellone ed estrae i numeri; gli <b>abitanti</b> prendono le cartelle sul telefono e segnano i numeri che sentono.": "Night falls on the village… and it's time for tombola, the Italian bingo. The <b>Narrator</b> runs the board and draws the numbers; the <b>villagers</b> get their cards on their phones and mark the numbers they hear.", "Sono del villaggio": "I'm a villager", "Prendo da 1 a 6 cartelle e segno i numeri": "I get 1 to 6 cards and mark the numbers", "Faccio il Narratore": "I'm the Narrator", "Tengo il tabellone: estraggo i numeri e vedo i premi di tutti (un solo telefono)": "I run the board: I draw the numbers and see everyone's prizes (one phone only)", "Buon 2027!": "Happy 2027!", "Le tue cartelle": "Your cards", "Come ti chiami?": "What's your name?", "Il tuo nome": "Your name", "Codice del Narratore": "Narrator's code", "Lo trovi sul telefono del Narratore. Se hai aperto il link che ti hanno mandato, è già scritto.": "You'll find it on the Narrator's phone. If you opened the link you were sent, it's already filled in.", "Quante cartelle vuoi?": "How many cards do you want?", "Indietro": "Back", "Dammi le cartelle": "Give me my cards", "<b>Ascolta i numeri chiamati dal Narratore e tocca quelli che hai.</b> Toccali di nuovo per togliere il segno.": "<b>Listen to the numbers the Narrator calls and tap the ones you have.</b> Tap again to remove the mark.", "Suono e voce quando fai un premio": "Sound and voice when you win a prize", "Cambia cartelle": "Change cards", "Togli tutti i segni": "Clear all marks", "Codice partita": "Game code", "Manda il link al villaggio": "Send the link to the village", "Estrai": "Draw", "Annulla l'ultimo": "Undo last", "Nuova partita": "New game", "Leggi il numero ad alta voce": "Read the number aloud", "Suono e voce quando qualcuno fa un premio": "Sound and voice when someone wins a prize", "Le 6 cartelle del Narratore": "The Narrator's 6 cards", "Si segnano da sole con i numeri estratti: anche il Narratore vince i premi.": "They mark themselves as numbers are drawn: the Narrator can win prizes too.", "Premi": "Prizes", "Tocca un premio vinto se lo vuoi togliere (per esempio dopo un controllo).": "Tap a won prize to take it away (for example after a check).", "Torna all'inizio": "Back to start", "Sì": "Yes", "Collegato": "Connected", "Mi collego": "Connecting", "I segni sono stati tolti": "Marks have been cleared", "Cartella": "Card", "Senza nome": "No name", "Narratore": "Narrator", "Il Narratore": "The Narrator", "Già fatto da ": "Already won by ", "Qualcuno": "Someone", "ha fatto": "got", "ancora nessuno": "nobody yet", "Il villaggio": "The village", "Nessuno ancora. Manda il link: gli abitanti compaiono qui appena prendono le cartelle.": "Nobody yet. Send the link: villagers show up here as soon as they get their cards.", "Mi sto collegando…": "Connecting…", "aspetto che si aggiorni alla nuova partita": "waiting for it to update to the new game", "1 numero in riga": "1 number in a row", "Ha segnato numeri non ancora usciti:": "Marked numbers not drawn yet:", "Il nome?": "Your name?", "Serve al Narratore per sapere chi sei": "The Narrator needs it to know who you are", "Senza il codice di 4 lettere il Narratore non vede le tue cartelle. Giochi lo stesso?": "Without the 4-letter code the Narrator can't see your cards. Play anyway?", "Vuoi buttare queste cartelle e prenderne di nuove?": "Throw away these cards and get new ones?", "Tolgo tutti i segni dalle tue cartelle?": "Clear all marks from your cards?", "Annullo l'ultimo numero estratto": "Undo the last number drawn", "Inizio una nuova partita? Il tabellone si svuota, i premi si azzerano e i segni degli abitanti si tolgono.": "Start a new game? The board is emptied, prizes are reset and the villagers' marks are cleared.", "Il Tombolone di Capodanno: apri il link, scrivi il tuo nome e prendi le cartelle.": "The New Year's Tombolone: open the link, type your name and get your cards.", "Link copiato": "Link copied", "Incollalo nel gruppo": "Paste it in the group", "Fai aprire il sito e scrivere questo codice": "Ask them to open the site and type this code", "Nessun numero estratto": "No numbers drawn yet"};
+const EN={"Schermo TV": "TV screen", "Mostro a tutti in grande i numeri usciti e i premi": "Shows everyone the drawn numbers and the prizes, nice and big", "Il Tombolone sulla TV": "The Tombolone on TV", "Apri questa pagina sulla TV, o su un PC collegato alla TV, e scrivi il codice che vedi sul telefono del Narratore.": "Open this page on the TV, or on a computer plugged into the TV, and type the code shown on the Narrator's phone.", "Mostra sulla TV": "Show on TV", "Schermo intero": "Full screen", "Voce e suoni dalla TV": "Voice and sounds from the TV", "Esci": "Exit", "Per la TV: apri questo sito sulla TV o su un PC collegato, scegli «Schermo TV» e scrivi questo codice.": "For the TV: open this site on the TV or on a computer plugged into it, choose \"TV screen\" and type this code.", "Il codice?": "The code?", "Sono 4 lettere, sul telefono del Narratore": "It's 4 letters, on the Narrator's phone","Lupus in fabula · Capodanno 2027": "Lupus in fabula · New Year's Eve 2027", "La notte cala sul villaggio… e si gioca a tombola. Il <b>Narratore</b> tiene il tabellone ed estrae i numeri; gli <b>abitanti</b> prendono le cartelle sul telefono e segnano i numeri che sentono.": "Night falls on the village… and it's time for tombola, the Italian bingo. The <b>Narrator</b> runs the board and draws the numbers; the <b>villagers</b> get their cards on their phones and mark the numbers they hear.", "Sono del villaggio": "I'm a villager", "Prendo da 1 a 6 cartelle e segno i numeri": "I get 1 to 6 cards and mark the numbers", "Faccio il Narratore": "I'm the Narrator", "Tengo il tabellone: estraggo i numeri e vedo i premi di tutti (un solo telefono)": "I run the board: I draw the numbers and see everyone's prizes (one phone only)", "Buon 2027!": "Happy 2027!", "Le tue cartelle": "Your cards", "Come ti chiami?": "What's your name?", "Il tuo nome": "Your name", "Codice del Narratore": "Narrator's code", "Lo trovi sul telefono del Narratore. Se hai aperto il link che ti hanno mandato, è già scritto.": "You'll find it on the Narrator's phone. If you opened the link you were sent, it's already filled in.", "Quante cartelle vuoi?": "How many cards do you want?", "Indietro": "Back", "Dammi le cartelle": "Give me my cards", "<b>Ascolta i numeri chiamati dal Narratore e tocca quelli che hai.</b> Toccali di nuovo per togliere il segno.": "<b>Listen to the numbers the Narrator calls and tap the ones you have.</b> Tap again to remove the mark.", "Suono e voce quando fai un premio": "Sound and voice when you win a prize", "Cambia cartelle": "Change cards", "Togli tutti i segni": "Clear all marks", "Codice partita": "Game code", "Manda il link al villaggio": "Send the link to the village", "Estrai": "Draw", "Annulla l'ultimo": "Undo last", "Nuova partita": "New game", "Leggi il numero ad alta voce": "Read the number aloud", "Suono e voce quando qualcuno fa un premio": "Sound and voice when someone wins a prize", "Le 6 cartelle del Narratore": "The Narrator's 6 cards", "Si segnano da sole con i numeri estratti: anche il Narratore vince i premi.": "They mark themselves as numbers are drawn: the Narrator can win prizes too.", "Premi": "Prizes", "Tocca un premio vinto se lo vuoi togliere (per esempio dopo un controllo).": "Tap a won prize to take it away (for example after a check).", "Torna all'inizio": "Back to start", "Sì": "Yes", "Collegato": "Connected", "Mi collego": "Connecting", "I segni sono stati tolti": "Marks have been cleared", "Cartella": "Card", "Senza nome": "No name", "Narratore": "Narrator", "Il Narratore": "The Narrator", "Già fatto da ": "Already won by ", "Qualcuno": "Someone", "ha fatto": "got", "ancora nessuno": "nobody yet", "Il villaggio": "The village", "Nessuno ancora. Manda il link: gli abitanti compaiono qui appena prendono le cartelle.": "Nobody yet. Send the link: villagers show up here as soon as they get their cards.", "Mi sto collegando…": "Connecting…", "aspetto che si aggiorni alla nuova partita": "waiting for it to update to the new game", "1 numero in riga": "1 number in a row", "Ha segnato numeri non ancora usciti:": "Marked numbers not drawn yet:", "Il nome?": "Your name?", "Serve al Narratore per sapere chi sei": "The Narrator needs it to know who you are", "Senza il codice di 4 lettere il Narratore non vede le tue cartelle. Giochi lo stesso?": "Without the 4-letter code the Narrator can't see your cards. Play anyway?", "Vuoi buttare queste cartelle e prenderne di nuove?": "Throw away these cards and get new ones?", "Tolgo tutti i segni dalle tue cartelle?": "Clear all marks from your cards?", "Annullo l'ultimo numero estratto": "Undo the last number drawn", "Inizio una nuova partita? Il tabellone si svuota, i premi si azzerano e i segni degli abitanti si tolgono.": "Start a new game? The board is emptied, prizes are reset and the villagers' marks are cleared.", "Il Tombolone di Capodanno: apri il link, scrivi il tuo nome e prendi le cartelle.": "The New Year's Tombolone: open the link, type your name and get your cards.", "Link copiato": "Link copied", "Incollalo nel gruppo": "Paste it in the group", "Fai aprire il sito e scrivere questo codice": "Ask them to open the site and type this code", "Nessun numero estratto": "No numbers drawn yet"};
 const T=s=>S.lang==='en'&&EN[s]||s;
 const chiE=p=>p.pid==='tab'?T('Narratore'):(p.nome||T('Senza nome'));
+const nEstr=n=>S.lang==='en'?`${n} number${n===1?'':'s'} drawn, ${90-n} left`:`${n} numer${n===1?'o estratto':'i estratti'}, ne restano ${90-n}`;
 const nCart=n=>S.lang==='en'?`${n} card${n===1?'':'s'}`:`${n} cartell${n===1?'a':'e'}`;
 function lingua(){
   document.documentElement.lang=S.lang;
@@ -242,9 +287,9 @@ function lingua(){
   for(const e of document.querySelectorAll('[data-tp]')){e._p??=e.placeholder;e.placeholder=T(e._p)}
   $('lIt').setAttribute('aria-pressed',S.lang!=='en');$('lEn').setAttribute('aria-pressed',S.lang==='en');
 }
-let S={ruolo:'',nome:'',pid:'',codice:'',cartelle:[],segni:[],premio:0,partita:'',gSuono:true,lang:'',voceL:'due',
+let S={ruolo:'',nome:'',pid:'',codice:'',cartelle:[],segni:[],premio:0,partita:'',gSuono:true,lang:'',voceL:'due',tvCodice:'',tvVoce:false,
        tCodice:'',estratti:[],tPartita:'',premi:{},visti:{},voce:true,tSuono:true,vinti:{}};
-let cli=null,collegato=false,G={};
+let cli=null,collegato=false,G={},TV={partita:'',estratti:[],premi:{}},tvPrimo=true;
 
 /* ---------- salvataggio locale ---------- */
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -348,16 +393,17 @@ function passo(){
 }
 
 /* ---------- viste ---------- */
-function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab'])$(s).hidden=s!==v;document.body.classList.toggle('casa',v==='vInizio');window.scrollTo(0,0)}
+function mostra(v){for(const s of['vInizio','vNuovo','vGioco','vTab','vTvN','vTv'])$(s).hidden=s!==v;document.body.classList.toggle('tv',v==='vTv');document.body.classList.toggle('casa',v==='vInizio');window.scrollTo(0,0)}
 function vai(){
-  if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
+  if(S.ruolo==='tv'){if(S.tvCodice){mostra('vTv');disegnaTv()}else{mostra('vTvN');$('tvCod').value=''}}
+  else if(S.ruolo==='tab'){mostra('vTab');disegnaTab()}
   else if(S.ruolo==='gioca'&&S.cartelle.length){mostra('vGioco');disegnaGioco()}
   else if(S.ruolo==='gioca'){mostra('vNuovo');$('nome').value=S.nome||'';$('codice').value=S.codice||''}
   else mostra('vInizio');
   stato();
 }
 function stato(){
-  const s=$('stato'),cod=S.ruolo==='tab'?S.tCodice:S.ruolo==='gioca'&&S.cartelle.length?S.codice:'';
+  const s=$('stato'),cod=S.ruolo==='tab'?S.tCodice:S.ruolo==='tv'?S.tvCodice:S.ruolo==='gioca'&&S.cartelle.length?S.codice:'';
   s.hidden=!cod;
   s.classList.toggle('ok',collegato);s.classList.toggle('ko',!collegato&&!!cli);
   s.textContent=!cod?'':collegato?`${T('Collegato')} · ${cod}`:`${T('Mi collego')} · ${cod}`;
@@ -367,7 +413,7 @@ function stato(){
 function collega(){
   if(cli){try{cli.end(true)}catch(e){}cli=null}
   collegato=false;G={};
-  const cod=S.ruolo==='tab'?S.tCodice:S.ruolo==='gioca'&&S.cartelle.length?S.codice:'';
+  const cod=S.ruolo==='tab'?S.tCodice:S.ruolo==='tv'?S.tvCodice:S.ruolo==='gioca'&&S.cartelle.length?S.codice:'';
   if(!cod||!window.mqtt){stato();return}
   const base=RADICE+cod+'/';
   try{cli=mqtt.connect(BROKER,{clientId:'tb'+id8(),keepalive:30,reconnectPeriod:2500,connectTimeout:10000,clean:true})}catch(e){cli=null;stato();return}
@@ -376,6 +422,7 @@ function collega(){
     if(mio!==cli)return;
     collegato=true;stato();
     if(S.ruolo==='tab'){mio.subscribe(base+'g/+',{qos:0});pubblicaStato();ridisegna()}
+    else if(S.ruolo==='tv')mio.subscribe(base+'tv',{qos:0});
     else{mio.subscribe(base+'stato',{qos:0});pubblicaGioc()}
   });
   mio.on('close',()=>{if(mio!==cli)return;collegato=false;stato()});
@@ -386,6 +433,7 @@ function collega(){
     if(!d||typeof d!=='object')return;
     if(S.ruolo==='tab'&&top.startsWith(base+'g/'))riceviGioc(top.slice((base+'g/').length),d);
     else if(S.ruolo==='gioca'&&top===base+'stato')riceviStato(d);
+    else if(S.ruolo==='tv'&&top===base+'tv')riceviTv(d);
   });
 }
 function pubblica(sotto,d){
@@ -440,6 +488,7 @@ function partitaNuova(){S.tPartita=id8();S.estratti=[];S.premi={};S.visti={}}
 function pubblicaStato(){
   salva();
   pubblica('stato',{partita:S.tPartita,n:S.estratti.length,premi:S.premi,t:Date.now()});
+  pubblica('tv',{partita:S.tPartita,estratti:S.estratti,premi:S.premi,t:Date.now()});
 }
 const numeri=a=>Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=1&&n<=90):[];
 function riceviGioc(pid,d){
@@ -517,7 +566,7 @@ function disegnaTab(){
   }).join('');
   $('tUlt').innerHTML=S.estratti.slice(-6,-1).reverse().map(n=>`<i>${n}</i>`).join('');
   const b=$('tPalla');b.textContent=u||'–';b.classList.toggle('vuota',!u);
-  $('tConta').textContent=!S.estratti.length?T('Nessun numero estratto'):S.lang==='en'?`${S.estratti.length} numbers drawn, ${90-S.estratti.length} left`:`${S.estratti.length} numeri estratti, ne restano ${90-S.estratti.length}`;
+  $('tConta').textContent=!S.estratti.length?T('Nessun numero estratto'):nEstr(S.estratti.length);
   $('estrai').disabled=S.estratti.length>=90;
   $('voce').checked=S.voce;$('tSuono').checked=S.tSuono;$('voceL').value=S.voceL;
   $('tCodice').textContent=S.tCodice;
@@ -543,6 +592,31 @@ function annullaUltimo(){
     else if(v)S.visti[pid]=Math.min(S.visti[pid],v.l)}
   salva();disegnaTab();pubblicaStato();
 }
+/* ---------- schermo TV: riceve dal Narratore numeri e premi ---------- */
+function riceviTv(d){
+  const es=numeri(d.estratti),pr=d.premi&&typeof d.premi==='object'?d.premi:{},pa=String(d.partita||'');
+  const nuovoN=!tvPrimo&&pa===TV.partita&&es.length===TV.estratti.length+1;
+  const nuoviP=tvPrimo?[]:[2,3,4,5,6].filter(l=>pr[l]&&!(pa===TV.partita&&TV.premi[l]));
+  TV={partita:pa,estratti:es,premi:pr};tvPrimo=false;
+  disegnaTv(nuovoN);
+  if(nuovoN&&S.tvVoce)chiama(es[es.length-1]);
+  if(nuoviP.length){
+    const l=nuoviP[nuoviP.length-1];
+    avviso(NOMI[l]+'!',chiE(pr[l]));fuochi(l);
+    if(S.tvVoce){suona(l);dici(nuoviP.map(k=>`${pr[k].pid==='tab'?T('Il Narratore'):(pr[k].nome||T('Qualcuno'))} ${T('ha fatto')} ${NOMI[k].toLowerCase()}`).join('. '),false)}
+  }
+}
+function disegnaTv(nuovo){
+  const set=new Set(TV.estratti),u=TV.estratti[TV.estratti.length-1],n=TV.estratti.length;
+  $('vTab2').innerHTML=BLOCCHI.map(g=>`<div class="blk"><div class="n">${g.flat().map(k=>`<div class="${k===u?'u':set.has(k)?'x':''}">${k}</div>`).join('')}</div></div>`).join('');
+  const b=$('vPalla');b.textContent=u||'–';b.classList.toggle('vuota',!u);
+  if(nuovo){b.classList.remove('esce');void b.offsetWidth;b.classList.add('esce')}
+  $('vUlt').innerHTML=TV.estratti.slice(-6,-1).reverse().map(k=>`<i>${k}</i>`).join('');
+  $('vConta').textContent=!n?T('Nessun numero estratto'):nEstr(n);
+  $('vPremi').innerHTML=[2,3,4,5,6].map(l=>{const p=TV.premi[l];return `<div class="${p?'si':''}"><b>${NOMI[l]}</b><span>${p?esc(chiE(p)):'–'}</span></div>`}).join('');
+  $('tvVoce').checked=S.tvVoce;
+}
+function sveglio(){try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}}
 function linkGiocatori(){return location.origin+location.pathname+'?c='+S.tCodice}
 
 /* ---------- conferma ---------- */
@@ -554,6 +628,17 @@ function chiedi(t,ok){
 
 /* ---------- eventi ---------- */
 $('goGioca').onclick=()=>{S.ruolo='gioca';salva();vai()};
+$('goTv').onclick=()=>{S.ruolo='tv';S.tvCodice='';salva();vai()};
+$('tvCod').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)};
+$('tvInd').onclick=()=>{S.ruolo='';salva();vai()};
+$('tvVai').onclick=()=>{
+  const c=$('tvCod').value.trim().toUpperCase();
+  if(c.length!==4){$('tvCod').focus();avviso(T('Il codice?'),T('Sono 4 lettere, sul telefono del Narratore'));return}
+  S.tvCodice=c;salva();TV={partita:'',estratti:[],premi:{}};tvPrimo=true;sveglio();vai();collega();
+};
+$('tvPieno').onclick=()=>{sveglio();try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch(e){}};
+$('tvEsci').onclick=()=>{S.ruolo='';S.tvCodice='';salva();vai();collega()};
+$('tvVoce').onchange=e=>{S.tvVoce=e.target.checked;salva()};
 $('goTab').onclick=()=>{
   S.ruolo='tab';
   if(!S.tCodice)S.tCodice=nuovoCodice();
@@ -616,6 +701,8 @@ if(qc&&/^[A-Za-z]{4}$/.test(qc)&&S.ruolo!=='tab'){
   if(!S.ruolo)S.ruolo='gioca';
   salva();
 }
+const qt=new URLSearchParams(location.search).get('tv');
+if(qt&&/^[A-Za-z]{4}$/.test(qt)){S.ruolo='tv';S.tvCodice=qt.toUpperCase();salva()}
 vai();collega();
 }
 </script>
