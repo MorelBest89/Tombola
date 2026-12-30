@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1a0b12">
 <meta property="og:title" content="Il giro dei brindisi · Lupus in fabula · Capodanno 2027">
 <meta property="og:description" content="Pesca una carta, la voce la legge a tutti, poi passa il telefono.">
-<meta name="description" content="Gioco di brindisi per adulti con un telefono solo: si pesca una carta, la voce la legge a tutti e il telefono passa di mano. Con carte piccanti e modalità senza alcol.">
+<meta name="description" content="Gioco di brindisi per adulti con un telefono solo: si pesca una carta, la voce la legge a tutti e il telefono passa di mano. Con carte piccanti ogni tanto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -94,13 +94,11 @@ select{width:100%;min-height:64px;border-radius:14px;border:3px solid var(--oro)
     </ol>
   </details>
   <div class="pan">
-    <label class="sw" style="margin-top:0"><input type="checkbox" id="picc"> <span data-t>Anche le carte piccanti</span></label>
-    <label class="sw"><input type="checkbox" id="noalc"> <span data-t>Senza alcol: pegni al posto dei sorsi</span></label>
+    <label class="sw" style="margin-top:0"><input type="checkbox" id="picc"> <span data-t>Ogni tanto una carta piccante</span></label>
     <label class="sw"><input type="checkbox" id="voce"> <span data-t>La voce legge le carte</span></label>
     <label class="l" for="voceL" data-t>Lingua della voce</label>
     <select id="voceL"><option value="due">Italiano + English</option><option value="it">Italiano</option><option value="en">English</option></select>
   </div>
-  <p class="nota" data-t>Sorsi piccoli. Chi guida gioca con acqua o analcolico: le carte valgono lo stesso.</p>
 </section>
 
 <section id="vCarta" hidden>
@@ -286,14 +284,14 @@ const TOK={
  en:{b1:["takes a sip","does a forfeit"],bp:["take a sip","do a forfeit"],b2:["take a sip","do a forfeit"],bv:["take a sip","do a forfeit"],d1:["takes two sips","does a forfeit"],d2:["take two sips","do a forfeit"],tre:["three sips","three forfeits"]}
 };
 const TIPI={chi:["Tocca a chi…","It's on whoever…"],sce:["Scegli tu","Your choice"],sfi:["Sfida","Challenge"],reg:["Regola","Rule"],tut:["Tutti insieme","Everyone"],mai:["Non ho mai","Never have I ever"]};
-const EN={"Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","Il giro dei brindisi":"The toasting round","Pesca una carta: la voce la legge a tutti. Poi passa il telefono a sinistra.":"Draw a card: the voice reads it to everyone. Then pass the phone to the left.","Pesca una carta":"Draw a card","Ricomincia da capo":"Start over","Come si gioca":"How to play","Mettetevi in cerchio, ognuno con il suo bicchiere. Volume del telefono al massimo, silenzioso tolto.":"Sit in a circle, each with a glass. Phone volume all the way up, silent mode off.","Chi ha il telefono preme «Pesca una carta»: la voce la legge a tutti.":"Whoever holds the phone taps \"Draw a card\": the voice reads it to everyone.","Si fa quello che dice la carta. «Tu» è sempre chi ha il telefono in mano.":"Do what the card says. \"You\" is always whoever is holding the phone.","Le carte Regola valgono per le sei carte successive e restano scritte in basso.":"Rule cards last for the next six cards and stay listed at the bottom.","Poi il telefono passa a sinistra e si pesca la carta dopo.":"Then the phone goes to the left and the next card is drawn.","Anche le carte piccanti":"Include the spicy cards","Senza alcol: pegni al posto dei sorsi":"Alcohol-free: forfeits instead of sips","La voce legge le carte":"The voice reads the cards","Lingua della voce":"Voice language","Sorsi piccoli. Chi guida gioca con acqua o analcolico: le carte valgono lo stesso.":"Small sips. Anyone driving plays with water or a soft drink: the cards still count.","Prossima carta":"Next card","Ripeti a voce":"Say it again","Torna all'inizio":"Back to start"};
+const EN={"Lupus in fabula · Capodanno 2027":"Lupus in fabula · New Year's Eve 2027","Il giro dei brindisi":"The toasting round","Pesca una carta: la voce la legge a tutti. Poi passa il telefono a sinistra.":"Draw a card: the voice reads it to everyone. Then pass the phone to the left.","Pesca una carta":"Draw a card","Ricomincia da capo":"Start over","Come si gioca":"How to play","Mettetevi in cerchio, ognuno con il suo bicchiere. Volume del telefono al massimo, silenzioso tolto.":"Sit in a circle, each with a glass. Phone volume all the way up, silent mode off.","Chi ha il telefono preme «Pesca una carta»: la voce la legge a tutti.":"Whoever holds the phone taps \"Draw a card\": the voice reads it to everyone.","Si fa quello che dice la carta. «Tu» è sempre chi ha il telefono in mano.":"Do what the card says. \"You\" is always whoever is holding the phone.","Le carte Regola valgono per le sei carte successive e restano scritte in basso.":"Rule cards last for the next six cards and stay listed at the bottom.","Poi il telefono passa a sinistra e si pesca la carta dopo.":"Then the phone goes to the left and the next card is drawn.","Ogni tanto una carta piccante":"A spicy card every now and then","Senza alcol: pegni al posto dei sorsi":"Alcohol-free: forfeits instead of sips","La voce legge le carte":"The voice reads the cards","Lingua della voce":"Voice language","Sorsi piccoli. Chi guida gioca con acqua o analcolico: le carte valgono lo stesso.":"Small sips. Anyone driving plays with water or a soft drink: the cards still count.","Prossima carta":"Next card","Ripeti a voce":"Say it again","Torna all'inizio":"Back to start"};
 let S={lang:'',picc:true,noalc:false,voce:true,voceL:'due',usate:[],n:0,regole:[],cur:null,pegno:null};
 const T=s=>S.lang==='en'&&EN[s]||s;
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 function carica(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
   if(!Array.isArray(S.usate))S.usate=[];if(!Array.isArray(S.regole))S.regole=[];
   S.regole=S.regole.filter(r=>r&&K[r.i]&&K[r.i][2]==='reg'&&r.rest>0);
-  if(!K[S.cur])S.cur=null;if(!PG[S.pegno])S.pegno=null}
+  S.noalc=false;if(!K[S.cur])S.cur=null;if(!PG[S.pegno])S.pegno=null}
 const rnd=n=>Math.floor(Math.random()*n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let finite=[];
@@ -317,7 +315,7 @@ function mostra(v){for(const s of['vCasa','vCarta'])$(s).hidden=s!==v;window.scr
 function restano(){return K.filter((c,i)=>(S.picc||!c[3])&&!S.usate.includes(i)).length}
 function disegna(){
   const en=S.lang==='en';
-  $('picc').checked=S.picc;$('noalc').checked=S.noalc;$('voce').checked=S.voce;$('voceL').value=S.voceL;
+  $('picc').checked=S.picc;$('voce').checked=S.voce;$('voceL').value=S.voceL;
   $('capo').hidden=!S.n;
   $('conta').textContent=en?`Cards drawn: ${S.n} · Cards left: ${restano()}`:`Carte pescate: ${S.n} · Carte rimaste: ${restano()}`;
   if(S.cur==null)return;
@@ -381,6 +379,9 @@ function pesca(){
   finite=S.regole.filter(r=>r.rest<=0).map(r=>r.i);
   S.regole=S.regole.filter(r=>r.rest>0);
   if(S.regole.length>=MAXREG){const p=pool.filter(i=>K[i][2]!=='reg');if(p.length)pool=p}
+  /* piccanti ogni tanto: mai due di fila, e sparse lungo tutto il mazzo invece che a caso */
+  const pp=pool.filter(i=>K[i][3]),pn=pool.filter(i=>!K[i][3]),ult=K[S.usate[S.usate.length-1]];
+  if(pp.length&&pn.length)pool=!(ult&&ult[3])&&Math.random()<pp.length/pn.length?pp:pn;
   const i=pool[rnd(pool.length)];
   S.usate.push(i);S.n++;S.cur=i;
   if(K[i][2]==='reg')S.regole.push({i,rest:DURATA});
@@ -400,7 +401,6 @@ $('ripeti').onclick=parla;
 $('casa').onclick=casa;
 $('capo').onclick=daCapo;
 $('picc').onchange=e=>{S.picc=e.target.checked;salva();disegna()};
-$('noalc').onchange=e=>{S.noalc=e.target.checked;salva();disegna()};
 $('voce').onchange=e=>{S.voce=e.target.checked;salva()};
 $('voceL').onchange=e=>{S.voceL=e.target.value;salva()};
 $('lIt').onclick=()=>{S.lang='it';salva();lingua()};
